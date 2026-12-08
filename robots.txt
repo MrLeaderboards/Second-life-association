@@ -1,0 +1,6 @@
+# Second Life Association
+User-agent: *
+Allow: /
+Disallow: /main.html
+
+Sitemap: https://secondlifeassociation.org/sitemap.xml

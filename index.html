@@ -13,7 +13,55 @@
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>Second Life Association</title>
+    <title>Asociația Second Life – Salvare și adopție câini</title>
+    <!-- Search engines and link previews -->
+    <meta name="description" content="Asociația Second Life salvează, recuperează și dă spre adopție câini fără stăpân. Explorează sanctuarul, cunoaște câinii și află cum poți ajuta.">
+    <link rel="canonical" href="https://secondlifeassociation.org/">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Asociația Second Life">
+    <meta property="og:locale" content="ro_RO">
+    <meta property="og:locale:alternate" content="en_GB">
+    <meta property="og:locale:alternate" content="de_DE">
+    <meta property="og:title" content="Asociația Second Life – Salvare și adopție câini">
+    <meta property="og:description" content="Asociația Second Life salvează, recuperează și dă spre adopție câini fără stăpân. Explorează sanctuarul, cunoaște câinii și află cum poți ajuta.">
+    <meta property="og:url" content="https://secondlifeassociation.org/">
+    <meta property="og:image" content="https://secondlifeassociation.org/assets/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Asociația Second Life – sanctuarul pentru câini">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <script type="application/ld+json">
+{
+      "@context": "https://schema.org",
+      "@type": "NGO",
+      "name": "Asociația Second Life",
+      "alternateName": "Second Life Association",
+      "url": "https://secondlifeassociation.org/",
+      "logo": "https://secondlifeassociation.org/assets/logo.jpeg",
+      "image": "https://secondlifeassociation.org/assets/og-image.jpg",
+      "description": "Asociația Second Life salvează, recuperează și dă spre adopție câini fără stăpân. Explorează sanctuarul, cunoaște câinii și află cum poți ajuta.",
+      "telephone": "+40757325133",
+      "email": "JingaDragos31@gmail.com",
+      "sameAs": [
+        "https://www.facebook.com/alex.dragos.37/"
+      ],
+      "areaServed": {
+        "@type": "Country",
+        "name": "România"
+      },
+      "knowsLanguage": [
+        "ro",
+        "en",
+        "de"
+      ]
+    }
+    </script>
+
 
     <meta
         name="description"
@@ -28,7 +76,18 @@
         href="css/style.css"
     >
 
-    <link rel="preload" as="image" href="assets/logo.jpeg">
+    <!-- Start downloading the map and its signs straight away -->
+    <link rel="preload" as="image" href="assets/shelter-background-mobile.webp" media="(max-width: 1024px), (pointer: coarse)" fetchpriority="high">
+    <link rel="preload" as="image" href="assets/shelter-background.webp" media="(min-width: 1025px) and (pointer: fine)" fetchpriority="high">
+    <link rel="preload" as="image" href="assets/logo.webp">
+    <link rel="preload" as="image" href="assets/dogs.webp">
+    <link rel="preload" as="image" href="assets/adopt.webp">
+    <link rel="preload" as="image" href="assets/foster.webp">
+    <link rel="preload" as="image" href="assets/volunteer.webp">
+    <link rel="preload" as="image" href="assets/donate.webp">
+    <link rel="preload" as="image" href="assets/stories.webp">
+    <link rel="preload" as="image" href="assets/contact.webp">
+    <link rel="preload" as="image" href="assets/reviews.webp">
 
     <meta name="theme-color" content="#f8f2e4">
 
@@ -36,6 +95,9 @@
 
 
 <body>
+
+    <h1 class="sr-only">Asociația Second Life – sanctuar, salvare și adopție de câini</h1>
+
 
 
     <!-- ==================================================
@@ -57,7 +119,7 @@
 
             <div class="intro-brand">
 
-                <img src="assets/logo.jpeg" alt="" width="44" height="44">
+                <img src="assets/logo.webp" alt="" width="44" height="44">
 
                 <span class="intro-kicker" data-i18n="intro-kicker">
                     Second Life Association
@@ -70,21 +132,21 @@
                 <span class="intro-lang-label" id="introLangLabel">Limba · Language · Sprache</span>
                 <div class="intro-lang-options">
                     <button class="flag-btn intro-lang-btn active" data-lang="ro" type="button" lang="ro">
-                        <img src="assets/ro.png" alt="" width="20" height="20">
+                        <img src="assets/ro.webp" alt="" width="20" height="20">
                         <span>Română</span>
                     </button>
                     <button class="flag-btn intro-lang-btn" data-lang="en" type="button" lang="en">
-                        <img src="assets/en.png" alt="" width="20" height="20">
+                        <img src="assets/en.webp" alt="" width="20" height="20">
                         <span>English</span>
                     </button>
                     <button class="flag-btn intro-lang-btn" data-lang="de" type="button" lang="de">
-                        <img src="assets/de.png" alt="" width="20" height="20">
+                        <img src="assets/de.webp" alt="" width="20" height="20">
                         <span>Deutsch</span>
                     </button>
                 </div>
             </div>
 
-            <h1 class="intro-title" id="introTitle" data-i18n="intro-title">Bine ați venit în sanctuar</h1>
+            <h2 class="intro-title" id="introTitle" data-i18n="intro-title">Bine ați venit în sanctuar</h2>
 
             <p class="intro-text" data-i18n="intro-text">Fiecare indicator de pe hartă duce undeva: la câinii care își așteaptă o casă, la adopție, plasament temporar, voluntariat și altele.</p>
 
@@ -173,7 +235,7 @@
         >
 
             <img
-                src="assets/en.png"
+                src="assets/en.webp"
                 alt="English"
             >
 
@@ -190,7 +252,7 @@
         >
 
             <img
-                src="assets/ro.png"
+                src="assets/ro.webp"
                 alt="Romanian"
             >
 
@@ -207,7 +269,7 @@
         >
 
             <img
-                src="assets/de.png"
+                src="assets/de.webp"
                 alt="German"
             >
 
@@ -272,7 +334,7 @@
                 <div class="logo-image-wrap">
 
                     <img
-                        src="assets/logo.jpeg"
+                        src="assets/logo.webp"
                         alt="Second Life Association logo"
                     >
 
@@ -309,7 +371,7 @@
 
                 <img
                     class="custom-sign-image"
-                    src="assets/dogs.png"
+                    src="assets/dogs.webp" width="512" height="512" decoding="async" fetchpriority="high"
                     alt=""
                     draggable="false"
                 >
@@ -339,7 +401,7 @@
 
                 <img
                     class="custom-sign-image"
-                    src="assets/adopt.png"
+                    src="assets/adopt.webp" width="512" height="512" decoding="async" fetchpriority="high"
                     alt=""
                     draggable="false"
                 >
@@ -369,7 +431,7 @@
 
                 <img
                     class="custom-sign-image"
-                    src="assets/foster.png"
+                    src="assets/foster.webp" width="512" height="512" decoding="async" fetchpriority="high"
                     alt=""
                     draggable="false"
                 >
@@ -399,7 +461,7 @@
 
                 <img
                     class="custom-sign-image"
-                    src="assets/volunteer.png"
+                    src="assets/volunteer.webp" width="512" height="512" decoding="async" fetchpriority="high"
                     alt=""
                     draggable="false"
                 >
@@ -429,7 +491,7 @@
 
                 <img
                     class="custom-sign-image"
-                    src="assets/donate.png"
+                    src="assets/donate.webp" width="512" height="512" decoding="async" fetchpriority="high"
                     alt=""
                     draggable="false"
                 >
@@ -459,7 +521,7 @@
 
                 <img
                     class="custom-sign-image"
-                    src="assets/stories.png"
+                    src="assets/stories.webp" width="512" height="512" decoding="async" fetchpriority="high"
                     alt=""
                     draggable="false"
                 >
@@ -489,7 +551,7 @@
 
                 <img
                     class="custom-sign-image"
-                    src="assets/contact.png"
+                    src="assets/contact.webp" width="512" height="512" decoding="async" fetchpriority="high"
                     alt=""
                     draggable="false"
                 >
@@ -521,7 +583,7 @@
 
                 <img
                     class="custom-sign-image"
-                    src="assets/reviews.png"
+                    src="assets/reviews.webp" width="512" height="512" decoding="async" fetchpriority="high"
                     alt=""
                     draggable="false"
                 >

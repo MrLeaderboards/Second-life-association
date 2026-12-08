@@ -9,6 +9,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Câinii noștri | Second Life Association</title>
+    <!-- Search engines and link previews -->
+    <meta name="description" content="Cunoaște câinii Asociației Second Life: Wolf, Fold, Lili, Ariel, Copo, Lilith și ceilalți prieteni care își așteaptă familia.">
+    <link rel="canonical" href="https://secondlifeassociation.org/dogs.html">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Asociația Second Life">
+    <meta property="og:locale" content="ro_RO">
+    <meta property="og:locale:alternate" content="en_GB">
+    <meta property="og:locale:alternate" content="de_DE">
+    <meta property="og:title" content="Câinii noștri | Second Life Association">
+    <meta property="og:description" content="Cunoaște câinii Asociației Second Life: Wolf, Fold, Lili, Ariel, Copo, Lilith și ceilalți prieteni care își așteaptă familia.">
+    <meta property="og:url" content="https://secondlifeassociation.org/dogs.html">
+    <meta property="og:image" content="https://secondlifeassociation.org/assets/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Asociația Second Life – sanctuarul pentru câini">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+
 
     <!-- Nunito -->
     <link rel="preload" href="fonts/manrope/manrope.woff" as="font" type="font/woff" crossorigin>
@@ -1263,13 +1285,13 @@
         class="language-selector"
     >
         <button class="flag-btn" data-lang="en" aria-label="Engleză">
-            <img src="assets/en.png" alt="EN">
+            <img src="assets/en.webp" alt="EN">
         </button>
         <button class="flag-btn active" data-lang="ro" aria-label="Română">
-            <img src="assets/ro.png" alt="RO">
+            <img src="assets/ro.webp" alt="RO">
         </button>
         <button class="flag-btn" data-lang="de" aria-label="Germană">
-            <img src="assets/de.png" alt="DE">
+            <img src="assets/de.webp" alt="DE">
         </button>
     </div>
 
@@ -1296,7 +1318,7 @@
 
     <header>
         <a href="index.html" class="header-brand">
-            <img src="assets/logo.jpeg" alt="Second Life Association">
+            <img src="assets/logo.webp" alt="Second Life Association">
             <span>Second Life Association</span>
         </a>
 
@@ -1365,19 +1387,19 @@
         document.addEventListener("DOMContentLoaded", () => {
 
             const dogs = [
-                { name: "Wolf",   img: "assets/wolf.jpeg" },
-                { name: "Fold",   img: "assets/fold.jpeg" },
-                { name: "Lili",   img: "assets/lili.jpeg" },
-                { name: "Ariel",  img: "assets/ariel.jpeg" },
-                { name: "Blanca", img: "assets/blanca.jpeg" },
-                { name: "Lisa",   img: "assets/lisa.jpeg" },
-                { name: "Sonia",  img: "assets/sonia.jpeg" },
-                { name: "Julie",  img: "assets/julie.jpeg" },
-                { name: "Mara",   img: "assets/mara.jpeg" },
-                { name: "Nelly",  img: "assets/nelly.jpeg" },
-                { name: "Laica",  img: "assets/laica.jpeg" },
-                { name: "Copo",   img: "assets/copo.jpeg" },
-                { name: "Lilith", img: "assets/lilith.jpeg" }
+                { name: "Wolf",   img: "assets/wolf-600.webp" },
+                { name: "Fold",   img: "assets/fold-600.webp" },
+                { name: "Lili",   img: "assets/lili-600.webp" },
+                { name: "Ariel",  img: "assets/ariel-600.webp" },
+                { name: "Blanca", img: "assets/blanca-600.webp" },
+                { name: "Lisa",   img: "assets/lisa-600.webp" },
+                { name: "Sonia",  img: "assets/sonia-600.webp" },
+                { name: "Julie",  img: "assets/julie-600.webp" },
+                { name: "Mara",   img: "assets/mara-600.webp" },
+                { name: "Nelly",  img: "assets/nelly-600.webp" },
+                { name: "Laica",  img: "assets/laica-600.webp" },
+                { name: "Copo",   img: "assets/copo-600.webp" },
+                { name: "Lilith", img: "assets/lilith-600.webp" }
             ];
 
             const wheel = document.getElementById("wheel");
@@ -1391,7 +1413,7 @@
                 item.className = "dog-item";
                 item.innerHTML = `
                     <div class="dog-card">
-                        <img src="${dog.img}" alt="${dog.name}" draggable="false">
+                        <img src="${dog.img}" alt="${dog.name}" width="600" height="800" decoding="async" draggable="false">
                         <div class="dog-name">${dog.name}</div>
                         <div class="woof-bubble">Woof!</div>
                     </div>
