@@ -1889,3 +1889,137 @@ body {
     opacity: 0;
     scale: 0;
 }
+
+
+/* ==================================================
+   WELCOME WINDOW: LANGUAGE CHOICE
+   Three buttons, each in its own language, so anyone
+   can switch before reading the rest.
+================================================== */
+
+.intro-lang {
+    margin: -6px 0 20px;
+}
+
+.intro-lang-label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+}
+
+.intro-lang-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    padding: 4px;
+    border-radius: 14px;
+    background: rgba(28, 26, 22, 0.06);
+}
+
+.intro-lang .intro-lang-btn {
+    width: auto;
+    height: 40px;
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--ink-soft);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, scale 0.15s var(--ease-out);
+}
+
+.intro-lang .intro-lang-btn img {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    border-radius: 50%;
+    object-fit: cover;
+    opacity: 0.8;
+    filter: none;
+}
+
+.intro-lang .intro-lang-btn:hover {
+    background: rgba(255, 255, 255, 0.6);
+    color: var(--ink);
+}
+
+.intro-lang .intro-lang-btn:active {
+    scale: 0.97;
+    transform: none;
+}
+
+.intro-lang .intro-lang-btn.active {
+    background: #fff;
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(28, 26, 22, 0.12), 0 2px 8px rgba(28, 26, 22, 0.08);
+}
+
+.intro-lang .intro-lang-btn.active img {
+    opacity: 1;
+}
+
+@media (max-width: 380px) {
+    .intro-lang .intro-lang-btn {
+        font-size: 13px;
+        gap: 5px;
+        padding: 0 4px;
+    }
+
+    .intro-lang .intro-lang-btn img {
+        width: 16px;
+        height: 16px;
+    }
+}
+
+/* Short phone screens: keep the whole welcome window on screen */
+.intro {
+    overflow-y: auto;
+}
+
+@media (max-height: 700px) {
+    .intro {
+        padding: 14px;
+    }
+
+    .intro-card {
+        padding: 20px 20px 18px;
+    }
+
+    .intro-brand {
+        margin-bottom: 14px;
+    }
+
+    .intro-lang {
+        margin: -2px 0 14px;
+    }
+
+    .intro-lang .intro-lang-btn {
+        height: 36px;
+    }
+
+    .intro-title {
+        font-size: 28px;
+        margin-bottom: 8px;
+    }
+
+    .intro-text {
+        font-size: 14px;
+    }
+
+    .intro-hints li {
+        padding-top: 8px !important;
+        padding-bottom: 8px !important;
+    }
+}
