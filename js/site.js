@@ -511,6 +511,14 @@
        Remove the old permanent choice left by earlier versions. */
     try { localStorage.removeItem("userLanguage"); } catch (error) {}
 
+    /* Coming back to the map from this page should not reopen the
+       welcome window, so mark it as the visitor leaves. */
+    try { sessionStorage.removeItem("slaFromInner"); } catch (error) {}
+
+    window.addEventListener("pagehide", function () {
+        try { sessionStorage.setItem("slaFromInner", "1"); } catch (error) {}
+    });
+
     const SHARED_TEXT = {
         ro: {
             "motto": "Salvare • Recuperare • Adopție",

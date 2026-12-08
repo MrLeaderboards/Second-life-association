@@ -2317,10 +2317,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (welcomeOverlay && welcomeClose) {
 
+        // Show on every entry to the site and on reload. Skip only when
+        // the visitor has just come back from one of the inner pages
+        // (they set "slaFromInner" as they are left; see js/site.js).
         let introSeen = false;
 
         try {
-            introSeen = sessionStorage.getItem("slaIntroSeen") === "1";
+            introSeen = sessionStorage.getItem("slaFromInner") === "1";
+            sessionStorage.removeItem("slaFromInner");
+            sessionStorage.removeItem("slaIntroSeen");
         } catch (error) {
             introSeen = false;
         }
@@ -2342,12 +2347,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
             if (welcomeOverlay.hidden) {
                 return;
-            }
-
-            try {
-                sessionStorage.setItem("slaIntroSeen", "1");
-            } catch (error) {
-                /* storage blocked: the intro simply shows again next time */
             }
 
             welcomeOverlay.classList.remove("show");
