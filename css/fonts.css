@@ -1,0 +1,16 @@
+/* ==================================================
+   MANROPE — SELF-HOSTED
+   Served from this website, so no visitor data is
+   sent to Google or any other font provider.
+   One variable file: every weight from 200 to 800,
+   Latin plus Romanian (ă â î ș ț) and German (ä ö ü ß).
+   Licence: SIL Open Font License 1.1 (fonts/manrope/OFL.txt)
+================================================== */
+
+@font-face {
+    font-family: "Manrope";
+    font-style: normal;
+    font-weight: 200 800;
+    font-display: swap;
+    src: url("../fonts/manrope/manrope.woff") format("woff");
+}

@@ -1,0 +1,378 @@
+/* ==================================================
+   PRIVACY PAGE
+   Layout only; colours, cards and type come from
+   site.css so it matches every other page.
+================================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+p,
+ul,
+ol {
+    margin: 0;
+}
+
+main {
+    width: min(1180px, calc(100% - 2 * var(--page-x)));
+    margin: 0 auto;
+}
+
+.policy-lang[hidden] {
+    display: none !important;
+}
+
+.hero {
+    max-width: 820px;
+    margin: 0 auto;
+    padding-bottom: clamp(40px, 6vw, 64px);
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5.4vw, 72px) !important;
+}
+
+.hero-description {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.policy-layout {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+}
+
+/* Table of contents */
+.policy-toc {
+    position: sticky;
+    top: calc(var(--header-h) + 24px);
+    padding: 22px;
+    background: var(--card);
+    border: 1px solid rgba(43, 33, 22, 0.06);
+    border-radius: var(--r-card);
+    box-shadow: var(--shadow-card);
+}
+
+.policy-toc-title {
+    margin-bottom: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.policy-toc ol {
+    list-style: none;
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    counter-reset: toc;
+}
+
+.policy-toc li {
+    counter-increment: toc;
+}
+
+.policy-toc a {
+    display: flex;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: 12px;
+    color: var(--ink-2);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.35;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.policy-toc a::before {
+    content: counter(toc);
+    flex: none;
+    width: 20px;
+    color: var(--faint);
+    font-weight: 600;
+}
+
+.policy-toc a:hover {
+    background: var(--leaf-soft);
+    color: var(--green);
+    transition-delay: var(--hover-delay);
+}
+
+/* Content cards */
+.policy-content {
+    display: grid;
+    gap: 20px;
+    min-width: 0;
+}
+
+.policy-card {
+    padding: clamp(24px, 3.4vw, 40px);
+    background: var(--card);
+    border: 1px solid rgba(43, 33, 22, 0.06);
+    border-radius: var(--r-card);
+    box-shadow: var(--shadow-card);
+    scroll-margin-top: calc(var(--header-h) + 20px);
+}
+
+.policy-card h2 {
+    margin-bottom: 16px;
+    font-size: clamp(22px, 2.2vw, 28px);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+}
+
+.policy-card p,
+.policy-card li {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--ink-2);
+}
+
+.policy-card p + p,
+.policy-card ul + p,
+.policy-card .policy-table + p,
+.policy-card p + ul {
+    margin-top: 14px;
+}
+
+.policy-card strong {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.policy-card a {
+    color: var(--green);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: rgba(53, 88, 45, 0.3);
+    text-underline-offset: 3px;
+}
+
+.policy-card a:hover {
+    text-decoration-color: currentColor;
+}
+
+.policy-card ul {
+    display: grid;
+    gap: 10px;
+    padding-left: 0;
+    list-style: none;
+}
+
+.policy-card ul li {
+    position: relative;
+    padding-left: 22px;
+}
+
+.policy-card ul li::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 0.72em;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--leaf);
+}
+
+/* Numbered steps (how the WhatsApp forms work) */
+.policy-card ol.steps {
+    display: grid;
+    gap: 12px;
+    padding-left: 0;
+    list-style: none;
+    counter-reset: step;
+}
+
+.policy-card ol.steps li {
+    position: relative;
+    padding-left: 40px;
+    counter-increment: step;
+}
+
+.policy-card ol.steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0.1em;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--leaf-soft);
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 26px;
+    text-align: center;
+}
+
+.policy-card ol.steps + p,
+.policy-card p + ol.steps {
+    margin-top: 16px;
+}
+
+/* "In short" card */
+.policy-summary {
+    background: var(--green) !important;
+    border-color: var(--green) !important;
+}
+
+.policy-summary h2 {
+    color: #fff;
+}
+
+.policy-summary ul {
+    gap: 14px;
+}
+
+.policy-summary li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding-left: 0 !important;
+    color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.policy-summary li::before {
+    display: none;
+}
+
+.sum-icon {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.sum-icon svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Purpose / legal basis table */
+.policy-table {
+    display: grid;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.policy-row {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+}
+
+.policy-row + .policy-row {
+    border-top: 1px solid var(--line);
+}
+
+.policy-row span {
+    padding: 14px 18px;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--ink-2);
+}
+
+.policy-row span:first-child {
+    color: var(--ink);
+    font-weight: 500;
+}
+
+.policy-head {
+    background: var(--card-2);
+}
+
+.policy-head span {
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    color: var(--muted) !important;
+}
+
+/* Supervisory authority */
+.authority {
+    padding: 18px 20px;
+    border-radius: 18px;
+    background: var(--card-2);
+    border: 1px solid var(--line);
+    font-size: 15px !important;
+}
+
+/* Details still to be filled in by the association */
+.fill-in {
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: var(--gold-soft);
+    color: #8a4a10;
+    font-weight: 600;
+}
+
+@media (max-width: 900px) {
+
+    .policy-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .policy-toc {
+        position: static;
+    }
+
+    .policy-toc ol {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+
+    .policy-toc ol {
+        grid-template-columns: 1fr;
+    }
+
+    .policy-row {
+        grid-template-columns: 1fr;
+    }
+
+    .policy-row span:first-child {
+        padding-bottom: 4px;
+    }
+
+    .policy-row span:last-child {
+        padding-top: 0;
+    }
+
+    .policy-head {
+        display: none;
+    }
+
+    .policy-card p,
+    .policy-card li {
+        font-size: 15px;
+    }
+}
+
+/* Manrope turns "(c)" into ©; legal references need the plain letters */
+.policy-card,
+.policy-table {
+    font-variant-ligatures: no-contextual;
+    font-feature-settings: "calt" 0, "liga" 0;
+}

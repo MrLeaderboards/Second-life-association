@@ -1,0 +1,1891 @@
+/* ==================================================
+   SECOND LIFE ASSOCIATION
+   INTERACTIVE DOG RESCUE WORLD
+================================================== */
+
+
+/* ==================================================
+   TOKENS
+================================================== */
+
+:root {
+    --ink: #1c1a16;
+    --ink-soft: #4a463d;
+    --cream: #f6f1e4;
+    --cream-2: #ece4cf;
+    --forest: #35582d;
+    --leaf: #569158;
+    --line: rgba(28, 26, 22, 0.12);
+    --glass: rgba(246, 241, 228, 0.82);
+    --shadow-sm: 0 1px 2px rgba(20, 18, 12, 0.08), 0 2px 8px rgba(20, 18, 12, 0.08);
+    --shadow-md: 0 2px 4px rgba(20, 18, 12, 0.08), 0 12px 32px rgba(20, 18, 12, 0.16);
+    --shadow-lg: 0 4px 10px rgba(20, 18, 12, 0.10), 0 28px 60px rgba(20, 18, 12, 0.24);
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --mono: "Manrope", system-ui, sans-serif;
+    --sans: "Manrope", system-ui, sans-serif;
+    --serif: "Manrope", system-ui, sans-serif;
+    --hover-delay: 70ms;
+}
+
+
+
+/* ==================================================
+   RESET
+================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    width: 100%;
+    min-height: 100%;
+    background: #e8dfc7;
+    color: #171717;
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+}
+
+
+
+
+/* ==================================================
+   NO VISIBLE SCROLLBARS
+================================================== */
+
+html,
+body,
+* {
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+}
+
+
+/* ==================================================
+   CUSTOM CURSOR
+   Only on devices with a precise pointer.
+   main.js adds .has-cursor to <html> once it runs,
+   so the normal cursor stays if the script fails.
+================================================== */
+
+.has-cursor,
+.has-cursor body,
+.has-cursor a,
+.has-cursor button,
+.has-cursor .world-viewport,
+.has-cursor .world,
+.has-cursor .world *,
+.has-cursor .language-selector,
+.has-cursor .flag-btn,
+.has-cursor .flag-btn img {
+    cursor: none !important;
+}
+
+.cursor {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+    z-index: 1000010;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.has-cursor .cursor.is-visible {
+    opacity: 1;
+}
+
+.cursor-dot,
+.cursor-ring {
+    position: absolute;
+    left: 0;
+    top: 0;
+    border-radius: 50%;
+    will-change: transform;
+}
+
+.cursor-dot {
+    width: 8px;
+    height: 8px;
+    margin: -4px 0 0 -4px;
+    background: var(--ink);
+    box-shadow: 0 0 0 2px var(--cream);
+    transition: opacity 0.2s ease;
+}
+
+.cursor-ring {
+    width: 38px;
+    height: 38px;
+    margin: -19px 0 0 -19px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid rgba(28, 26, 22, 0.55);
+    background: rgba(246, 241, 228, 0.0);
+    box-shadow: 0 0 0 1px rgba(246, 241, 228, 0.45);
+    transition:
+        width 0.35s var(--ease-out),
+        height 0.35s var(--ease-out),
+        margin 0.35s var(--ease-out),
+        background-color 0.35s var(--ease-out),
+        border-color 0.35s var(--ease-out);
+}
+
+.cursor-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cream);
+    opacity: 0;
+    transform: translateY(3px);
+    transition: opacity 0.2s ease, transform 0.3s var(--ease-out);
+}
+
+/* Over a sign: the ring opens into a solid disc with a label */
+.cursor.is-sign .cursor-ring {
+    width: 72px;
+    height: 72px;
+    margin: -36px 0 0 -36px;
+    background: rgba(28, 26, 22, 0.88);
+    border-color: rgba(28, 26, 22, 0.88);
+    backdrop-filter: blur(4px);
+}
+
+.cursor.is-sign .cursor-label {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.06s;
+}
+
+.cursor.is-sign .cursor-dot {
+    opacity: 0;
+}
+
+/* Over other buttons and links: a slightly larger ring */
+.cursor.is-link .cursor-ring {
+    width: 48px;
+    height: 48px;
+    margin: -24px 0 0 -24px;
+    border-color: var(--ink);
+    background: rgba(246, 241, 228, 0.35);
+}
+
+/* After a sign is clicked: everything shrinks to nothing */
+.cursor-dot,
+.cursor-label {
+    scale: 1;
+}
+
+.cursor.is-away .cursor-dot,
+.cursor.is-away .cursor-label {
+    scale: 0;
+    opacity: 0;
+    transition:
+        scale 0.35s var(--ease-out),
+        opacity 0.25s ease;
+}
+
+.cursor.is-away .cursor-ring {
+    width: 38px;
+    height: 38px;
+    margin: -19px 0 0 -19px;
+    background: rgba(28, 26, 22, 0.88);
+    border-color: transparent;
+}
+
+/* While dragging the map */
+.cursor.is-dragging .cursor-ring {
+    width: 26px;
+    height: 26px;
+    margin: -13px 0 0 -13px;
+    border-width: 2px;
+}
+
+
+
+/* ==================================================
+   THREE.JS HEART TRAIL CANVAS
+================================================== */
+
+#heartTrailCanvas {
+    position: fixed;
+
+    left: 0;
+    top: 0;
+
+    width: 100vw;
+    height: 100vh;
+
+    display: block;
+
+    pointer-events: none;
+
+    /*
+       Heart trail sits underneath the paw.
+    */
+    z-index: 1000000;
+
+    overflow: hidden;
+}
+
+
+
+
+/* ==================================================
+   HEADER
+================================================== */
+
+.top-header {
+    position: fixed;
+
+    left: 0;
+    top: 0;
+
+    width: 100%;
+
+    padding: 22px 28px;
+
+    z-index: 500;
+
+    pointer-events: none;
+}
+
+.brand {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+    color: #171717;
+
+    text-decoration: none;
+
+    pointer-events: auto;
+}
+
+.brand-circle {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid #171717;
+
+    border-radius: 50%;
+
+    background: rgba(244, 240, 223, 0.85);
+
+    font-family: var(--mono);
+
+    font-size: 9px;
+
+    font-weight: 500;
+}
+
+.brand-name {
+    padding: 7px 10px;
+
+    background: rgba(244, 240, 223, 0.85);
+
+    backdrop-filter: blur(8px);
+
+    font-family: var(--mono);
+
+    font-size: 9px;
+
+    line-height: 1.2;
+
+    letter-spacing: 0.05em;
+}
+
+
+/* ==================================================
+   WORLD VIEWPORT
+================================================== */
+
+.world-viewport {
+    position: relative;
+
+    width: 100vw;
+    height: 100vh;
+
+    min-height: 600px;
+
+    overflow: hidden;
+
+    background: #d7cfb8;
+
+    touch-action: none;
+
+    overscroll-behavior: none;
+}
+
+
+/* ==================================================
+   LARGE WORLD
+================================================== */
+
+.world {
+    position: absolute;
+
+    width: 2400px;
+    height: 1800px;
+
+    left: 50%;
+    top: 50%;
+
+    margin-left: -1200px;
+    margin-top: -900px;
+
+    transform-origin: center center;
+
+    will-change: transform;
+
+    user-select: none;
+}
+
+
+/* ==================================================
+   WORLD BACKGROUND
+================================================== */
+
+.world-background {
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: 1;
+}
+
+
+/*
+   IMPORTANT:
+   Keep the existing shelter background path.
+*/
+
+.shelter-background {
+    position: absolute;
+
+    left: -2%;
+    top: -2%;
+
+    width: 104%;
+    height: 104%;
+
+    background-image:
+        url("../assets/shelter-background.jpg");
+
+    background-size: cover;
+
+    background-position: center;
+
+    background-repeat: no-repeat;
+
+    will-change: transform;
+
+    image-rendering:
+        -webkit-optimize-contrast;
+
+    image-rendering:
+        high-quality;
+
+    backface-visibility: hidden;
+}
+
+.background-tint {
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255, 247, 218, 0.10),
+            rgba(50, 42, 25, 0.05)
+        );
+}
+
+
+/* ==================================================
+   CENTRAL LOGO
+================================================== */
+
+.central-logo {
+    position: absolute;
+
+    left: 985px !important;
+
+    top: 850px !important;
+
+    width: 460px;
+    height: 460px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    z-index: 30;
+}
+
+.logo-image-wrap {
+    position: relative;
+
+    width: 330px;
+    height: 330px;
+
+    overflow: hidden;
+
+    border:
+        8px solid
+        #f1dfb4;
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 18px 45px
+        rgba(0, 0, 0, 0.25);
+
+    z-index: 5;
+}
+
+.logo-image-wrap img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.logo-orbit {
+    position: absolute;
+
+    border:
+        2px solid
+        rgba(48, 38, 23, 0.65);
+
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+.orbit-one {
+    width: 420px;
+    height: 420px;
+}
+
+.orbit-two {
+    width: 475px;
+    height: 475px;
+
+    border-style: dashed;
+
+    opacity: 0.35;
+}
+
+
+/* ==================================================
+   CENTRAL LOGO CAPTION
+================================================== */
+
+.logo-caption {
+    position: absolute;
+
+    right: -35px;
+
+    top: 20px !important;
+
+    bottom: auto !important;
+
+    padding: 9px 13px;
+
+    background: #f1dfb4;
+
+    border:
+        1px solid
+        #171717;
+
+    box-shadow:
+        4px 4px 0
+        rgba(0, 0, 0, 0.18);
+
+    font-family: var(--mono);
+
+    font-size: 9px;
+
+    line-height: 1.35;
+
+    letter-spacing: 0.06em;
+
+    z-index: 20;
+}
+
+
+/* ==================================================
+   NAVIGATION SIGNS
+================================================== */
+
+.world-icon {
+    position: absolute;
+
+    width: 190px;
+
+    min-height: 175px;
+
+    padding: 17px 18px 15px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    color: #f8ebc9;
+
+    background: #60451f;
+
+    border:
+        3px solid
+        #332414;
+
+    border-radius: 6px;
+
+    box-shadow:
+        7px 8px 0
+        rgba(0, 0, 0, 0.22);
+
+    z-index: 40;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        filter 0.25s ease;
+}
+
+.world-icon::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 7px;
+
+    border:
+        1px solid
+        rgba(255, 235, 190, 0.35);
+
+    pointer-events: none;
+}
+
+.world-icon:hover {
+    filter: brightness(1.12);
+
+    box-shadow:
+        10px 12px 0
+        rgba(0, 0, 0, 0.24);
+}
+
+
+/* ==================================================
+   SIGN NUMBER
+================================================== */
+
+.sign-number {
+    position: absolute;
+
+    left: -15px;
+    top: -15px;
+
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: #007bff;
+
+    border:
+        3px solid
+        #002d62;
+
+    border-radius: 50%;
+
+    color: #ffffff;
+
+    font-family: var(--mono);
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    box-shadow:
+        3px 4px 0
+        rgba(0, 0, 0, 0.22);
+}
+
+
+/* ==================================================
+   SIGN ICON
+================================================== */
+
+.sign-icon {
+    width: 48px;
+    height: 48px;
+
+    margin-top: 7px;
+}
+
+.sign-icon svg {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    fill: none;
+
+    stroke: currentColor;
+
+    stroke-width: 3;
+
+    stroke-linecap: round;
+
+    stroke-linejoin: round;
+}
+
+
+/* ==================================================
+   SIGN TEXT
+================================================== */
+
+.sign-title {
+    margin-top: 10px;
+
+    font-size: 15px;
+
+    line-height: 0.95;
+
+    font-weight: 800;
+
+    letter-spacing: -0.035em;
+}
+
+.sign-arrow {
+    position: absolute;
+
+    right: 16px;
+
+    bottom: 13px;
+
+    font-size: 22px;
+
+    line-height: 1;
+}
+
+
+/* ==================================================
+   SIGN POSITIONS
+================================================== */
+
+.icon-dogs {
+    left: 640px;
+    top: 710px;
+}
+
+.icon-adopt {
+    left: 1700px;
+    top: 420px;
+}
+
+.icon-foster {
+    left: 1650px;
+    top: 983px;
+}
+
+.icon-volunteer {
+    left: 1540px;
+    top: 1240px;
+}
+
+.icon-donate {
+    left: 700px;
+    top: 1220px;
+}
+
+.icon-stories {
+    left: 540px;
+    top: 990px;
+}
+
+.icon-contact {
+    left: 1120px;
+    top: 590px;
+}
+
+.icon-reviews {
+    left: 1125px;
+    top: 1340px;
+}
+
+
+/* ==================================================
+   SIGN COLOR THEMES
+================================================== */
+
+
+/*
+   DONATE — RED
+*/
+
+.icon-donate {
+    background: #dc3545 !important;
+
+    border-color: #8b0000 !important;
+
+    color: #ffffff !important;
+}
+
+.icon-donate .sign-icon svg ellipse,
+.icon-donate .sign-icon svg path {
+    fill: #ffffff !important;
+
+    stroke: #ffffff !important;
+}
+
+
+/*
+   ADOPT — NAVY BLUE
+*/
+
+.icon-adopt {
+    background: #002d62 !important;
+
+    border-color: #001f44 !important;
+
+    color: #ffffff !important;
+}
+
+.icon-adopt .sign-icon svg ellipse,
+.icon-adopt .sign-icon svg path {
+    fill: #ffffff !important;
+
+    stroke: #ffffff !important;
+}
+
+
+/*
+   DOGS / FOSTER / VOLUNTEER /
+   STORIES / CONTACT — GRAY
+*/
+
+.icon-dogs,
+.icon-foster,
+.icon-volunteer,
+.icon-stories,
+.icon-contact {
+    background: #6c757d !important;
+
+    border-color: #495057 !important;
+
+    color: #ffffff !important;
+}
+
+.icon-dogs .sign-icon svg ellipse,
+.icon-dogs .sign-icon svg path,
+.icon-foster .sign-icon svg ellipse,
+.icon-foster .sign-icon svg path,
+.icon-volunteer .sign-icon svg ellipse,
+.icon-volunteer .sign-icon svg path,
+.icon-stories .sign-icon svg ellipse,
+.icon-stories .sign-icon svg path,
+.icon-contact .sign-icon svg ellipse,
+.icon-contact .sign-icon svg path {
+    fill: #ffffff !important;
+
+    stroke: #ffffff !important;
+}
+
+
+/*
+   REVIEWS — DARK GREEN
+*/
+
+.icon-reviews {
+    background: #1e7e34 !important;
+
+    border-color: #114b1e !important;
+
+    color: #ffffff !important;
+}
+
+.icon-reviews .sign-icon svg path,
+.icon-reviews .sign-icon svg polygon {
+    fill: #ffffff !important;
+
+    stroke: #ffffff !important;
+}
+
+
+/* ==================================================
+   UNIFORM BLUE NUMBER BADGES
+================================================== */
+
+.icon-dogs .sign-number,
+.icon-foster .sign-number,
+.icon-volunteer .sign-number,
+.icon-stories .sign-number,
+.icon-contact .sign-number,
+.icon-reviews .sign-number,
+.icon-donate .sign-number,
+.icon-adopt .sign-number {
+    background: #007bff !important;
+
+    border-color: #002d62 !important;
+
+    color: #ffffff !important;
+}
+
+
+/* ==================================================
+   MAP LABELS
+================================================== */
+
+.map-label {
+    position: absolute;
+
+    z-index: 10;
+
+    padding: 16px 26px !important;
+
+    background:
+        rgba(244, 240, 223, 0.78);
+
+    border:
+        1px solid
+        rgba(23, 23, 23, 0.45);
+
+    backdrop-filter: blur(5px);
+
+    font-family: var(--mono);
+
+    font-size: 15px !important;
+
+    line-height: 1.45;
+
+    letter-spacing: 0.06em;
+}
+
+.map-label-top {
+    left: 30px;
+
+    top: 25px;
+}
+
+.map-label-bottom {
+    right: 90px;
+
+    bottom: 90px;
+}
+
+.map-coordinate {
+    position: absolute;
+
+    right: 90px;
+
+    top: 120px;
+
+    padding: 7px 10px;
+
+    background:
+        rgba(244, 240, 223, 0.75);
+
+    font-family: var(--mono);
+
+    font-size: 9px;
+
+    letter-spacing: 0.06em;
+}
+
+
+
+
+/* ==================================================
+   ZOOM CONTROLS
+================================================== */
+
+.zoom-controls {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 800;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 4px;
+    background: var(--glass);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--shadow-md);
+    backdrop-filter: blur(14px) saturate(1.2);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+}
+
+.zoom-controls button {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--ink);
+    transition: background-color 0.2s ease, transform 0.15s var(--ease-out);
+}
+
+.zoom-controls button svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+}
+
+.zoom-controls button:hover {
+    background: rgba(28, 26, 22, 0.07);
+}
+
+.zoom-controls button:active {
+    transform: scale(0.92);
+}
+
+.zoom-controls button:focus-visible,
+.flag-btn:focus-visible,
+.intro-btn:focus-visible,
+.world-icon:focus-visible,
+.central-logo:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+}
+
+.zoom-divider {
+    width: 20px;
+    height: 1px;
+    margin: 2px 0;
+    background: var(--line);
+}
+
+
+/* ==================================================
+   BOTTOM STATUS
+================================================== */
+
+.world-status {
+    position: fixed;
+    left: 24px;
+    bottom: 24px;
+    z-index: 500;
+    pointer-events: none;
+}
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px 10px 14px;
+    background: rgba(28, 26, 22, 0.86);
+    color: var(--cream);
+    border-radius: 999px;
+    box-shadow: var(--shadow-md);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #8fd19e;
+    box-shadow: 0 0 0 3px rgba(143, 209, 158, 0.22);
+}
+
+.world-status.is-walking .status-dot {
+    animation: statusPulse 0.9s ease-in-out infinite;
+}
+
+@keyframes statusPulse {
+    50% { box-shadow: 0 0 0 6px rgba(143, 209, 158, 0.0); }
+}
+
+
+/* ==================================================
+   LANGUAGE SELECTOR
+================================================== */
+
+.language-selector {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100000;
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    background: var(--glass);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    box-shadow: var(--shadow-md);
+    backdrop-filter: blur(14px) saturate(1.2);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+}
+
+.flag-btn {
+    width: 36px;
+    height: 36px;
+    padding: 4px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    transition: background-color 0.2s ease, transform 0.15s var(--ease-out);
+}
+
+.flag-btn img {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 1px rgba(28, 26, 22, 0.15);
+    filter: saturate(0.75);
+    opacity: 0.7;
+    transition: opacity 0.2s ease, filter 0.2s ease;
+}
+
+.flag-btn:hover img {
+    opacity: 1;
+    filter: none;
+}
+
+.flag-btn:active {
+    transform: scale(0.92);
+}
+
+.flag-btn.active {
+    background: var(--cream);
+    box-shadow: var(--shadow-sm);
+}
+
+.flag-btn.active img {
+    opacity: 1;
+    filter: none;
+}
+
+
+/* ==================================================
+   INTRO
+================================================== */
+
+.intro {
+    position: fixed;
+    inset: 0;
+    z-index: 1000001;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: rgba(18, 22, 16, 0.42);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    opacity: 0;
+    transition: opacity 0.45s ease;
+}
+
+.intro[hidden] {
+    display: none;
+}
+
+.intro.show {
+    opacity: 1;
+}
+
+.intro-card {
+    width: min(440px, 100%);
+    padding: 28px 28px 24px;
+    background: var(--cream);
+    color: var(--ink);
+    border-radius: 22px;
+    box-shadow: var(--shadow-lg), inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+    transform: translateY(18px) scale(0.98);
+    opacity: 0;
+    transition: transform 0.6s var(--ease-out), opacity 0.45s ease;
+}
+
+.intro.show .intro-card {
+    transform: none;
+    opacity: 1;
+    transition-delay: 0.08s;
+}
+
+.intro-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.intro-brand img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 1px var(--line);
+}
+
+.intro-kicker {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+}
+
+.intro-title {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: 34px;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    margin-bottom: 12px;
+}
+
+.intro-text {
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin-bottom: 20px;
+}
+
+.intro-hints {
+    list-style: none;
+    display: grid;
+    gap: 2px;
+    margin-bottom: 24px;
+    border-top: 1px solid var(--line);
+}
+
+.intro-hints li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.intro-hint-icon {
+    width: 30px;
+    height: 30px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: var(--cream-2);
+}
+
+.intro-hint-icon svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.intro-btn {
+    width: 100%;
+    height: 50px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--forest);
+    color: var(--cream);
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 700;
+    transition: background-color 0.2s ease, transform 0.15s var(--ease-out);
+}
+
+.intro-btn svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.3s var(--ease-out);
+}
+
+.intro-btn:hover {
+    background: #2a4723;
+}
+
+.intro-btn:hover svg {
+    transform: translateX(3px);
+}
+
+.intro-btn:active {
+    transform: scale(0.98);
+}
+
+
+
+/* ==================================================
+   SIGN REFINEMENTS
+   Softer depth, a hairline inner frame and a
+   compact number tag in place of the blue circle.
+================================================== */
+
+.world-icon {
+    text-decoration: none;
+    border-width: 0 !important;
+    border-radius: 16px;
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+        inset 0 -3px 0 rgba(0, 0, 0, 0.16),
+        var(--shadow-md);
+    transition:
+        box-shadow 0.35s var(--ease-out),
+        filter 0.35s ease;
+}
+
+.world-icon::before {
+    inset: 6px;
+    border-radius: 11px;
+    border-color: rgba(255, 255, 255, 0.16);
+}
+
+.world-icon:hover {
+    filter: brightness(1.06);
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.2),
+        inset 0 -3px 0 rgba(0, 0, 0, 0.16),
+        var(--shadow-lg);
+}
+
+.world-icon.is-target {
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.2),
+        0 0 0 4px var(--cream),
+        0 0 0 5px rgba(28, 26, 22, 0.25),
+        var(--shadow-lg);
+}
+
+.world-icon .custom-sign-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 120px;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.world-icon .sign-number {
+    left: 14px !important;
+    top: -11px !important;
+    width: auto !important;
+    height: 22px !important;
+    padding: 0 9px;
+    border: 0 !important;
+    border-radius: 999px;
+    background: var(--cream) !important;
+    color: var(--ink) !important;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    box-shadow: var(--shadow-sm);
+}
+
+.world-icon .sign-title {
+    font-family: var(--sans);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+
+/* ==================================================
+   CENTRAL LOGO + LABELS
+================================================== */
+
+.logo-image-wrap {
+    border-width: 6px;
+    border-color: var(--cream);
+    box-shadow:
+        0 0 0 1px rgba(28, 26, 22, 0.18),
+        0 30px 70px rgba(20, 18, 12, 0.32);
+}
+
+.logo-orbit {
+    border-width: 1.5px;
+    border-color: rgba(246, 241, 228, 0.75);
+}
+
+.logo-caption,
+.map-label,
+.map-coordinate {
+    background: var(--glass) !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 10px;
+    box-shadow: var(--shadow-sm) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--ink);
+}
+
+
+/* ==================================================
+   WALKING GUIDE
+   A volunteer and a rescue dog on a lead.
+   Built as inline SVG in main.js; these rules
+   drive the walk cycle.
+================================================== */
+
+.walker {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 240px;
+    height: 180px;
+    z-index: 45;
+    pointer-events: none;
+    will-change: transform;
+}
+
+.walker-flip {
+    width: 100%;
+    height: 100%;
+    transform-origin: 50% 100%;
+}
+
+.walker.is-left .walker-flip {
+    transform: scaleX(-1);
+}
+
+.walker svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.walker svg * {
+    transform-box: view-box;
+}
+
+.walker .w-shadow {
+    fill: rgba(20, 18, 12, 0.22);
+    filter: blur(3px);
+}
+
+/* walk cycle */
+.walker.is-walking .w-leg-a,
+.walker.is-walking .w-arm-b {
+    animation: wSwing 0.6s ease-in-out infinite alternate;
+}
+
+.walker.is-walking .w-leg-b,
+.walker.is-walking .w-arm-a {
+    animation: wSwing 0.6s ease-in-out infinite alternate-reverse;
+}
+
+.walker.is-walking .w-body {
+    animation: wBob 0.3s ease-in-out infinite alternate;
+}
+
+.walker.is-walking .w-dleg-a {
+    animation: wTrot 0.34s ease-in-out infinite alternate;
+}
+
+.walker.is-walking .w-dleg-b {
+    animation: wTrot 0.34s ease-in-out infinite alternate-reverse;
+}
+
+.walker.is-walking .w-dog {
+    animation: wBob 0.17s ease-in-out infinite alternate;
+}
+
+.walker .w-tail {
+    animation: wWag 0.5s ease-in-out infinite alternate;
+}
+
+.walker.is-arrived .w-tail {
+    animation-duration: 0.13s;
+}
+
+.walker.is-arrived .w-dog {
+    animation: wHop 0.45s var(--ease-out) 1;
+}
+
+.w-leg-a, .w-leg-b { transform-origin: 52px 92px; }
+.w-arm-a, .w-arm-b { transform-origin: 52px 56px; }
+.w-tail            { transform-origin: 122px 99px; }
+
+@keyframes wSwing {
+    from { transform: rotate(20deg); }
+    to   { transform: rotate(-20deg); }
+}
+
+@keyframes wTrot {
+    from { transform: rotate(24deg); }
+    to   { transform: rotate(-24deg); }
+}
+
+@keyframes wBob {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-2.5px); }
+}
+
+@keyframes wWag {
+    from { transform: rotate(-14deg); }
+    to   { transform: rotate(16deg); }
+}
+
+@keyframes wHop {
+    40% { transform: translateY(-9px); }
+    to  { transform: translateY(0); }
+}
+
+
+/* ==================================================
+   SMALL SCREENS
+================================================== */
+
+@media (max-width: 800px) {
+
+    #heartTrailCanvas {
+        display: none !important;
+    }
+
+    .world-icon {
+        width: 160px;
+        min-height: 150px;
+    }
+
+    .central-logo {
+        transform: scale(0.85);
+    }
+
+    .zoom-controls {
+        right: 14px;
+        bottom: 76px;
+    }
+
+    .world-status {
+        left: 12px;
+        right: 12px;
+        bottom: 14px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .language-selector {
+        top: 14px;
+    }
+
+    .intro-card {
+        padding: 24px 22px 20px;
+    }
+
+    .intro-title {
+        font-size: 28px;
+    }
+}
+
+
+/* ==================================================
+   REDUCED MOTION
+================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+
+/* ==================================================
+   HOVER DELAY + SLIM TYPE (map)
+================================================== */
+
+body {
+    font-weight: 300;
+}
+
+.intro-text,
+.intro-hints li {
+    font-weight: 300;
+}
+
+.intro-btn {
+    font-weight: 600;
+}
+
+.zoom-controls button:hover,
+.flag-btn:hover,
+.flag-btn:hover img,
+.intro-btn:hover,
+.intro-btn:hover svg {
+    transition-delay: var(--hover-delay);
+}
+
+.zoom-controls button:active,
+.flag-btn:active,
+.intro-btn:active {
+    transition-delay: 0s;
+}
+
+
+/* ==================================================
+   LEGAL BAR: ANPC (SAL) BADGE + PRIVACY LINK
+   Bottom-right corner; the zoom buttons sit above it.
+================================================== */
+
+.legal-bar {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    /* above the map, the walking guide and the intro card */
+    z-index: 1000003;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.anpc-badge {
+    display: block;
+    flex: none;
+    width: 250px;
+    height: 50px;
+    line-height: 0;
+    background: none;
+    box-shadow: none;
+    transition: translate 0.25s var(--ease-out);
+}
+
+/* Only the badge itself: no card, frame or shadow behind it */
+.anpc-badge img {
+    display: block;
+    width: 250px;
+    height: 50px;
+    max-width: none;
+}
+
+.privacy-pill {
+    display: inline-flex;
+    align-items: center;
+    height: 40px;
+    padding: 0 16px;
+    background: var(--glass);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    box-shadow: var(--shadow-md);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.anpc-badge:hover {
+    translate: 0 -2px;
+    transition-delay: var(--hover-delay);
+}
+
+.privacy-pill:hover {
+    background: var(--forest);
+    color: #fff;
+    transition-delay: var(--hover-delay);
+}
+
+/* Zoom buttons move up, above the badge */
+.zoom-controls {
+    bottom: 112px;
+}
+
+@media (max-width: 800px) {
+
+    .legal-bar {
+        right: 12px;
+        bottom: 12px;
+        gap: 8px;
+    }
+
+    /* Badge keeps its legal size (250 × 50); the privacy
+       button moves above it so both fit on a phone */
+    .legal-bar {
+        flex-direction: column-reverse;
+        align-items: flex-end;
+    }
+
+    .privacy-pill {
+        height: 36px;
+        padding: 0 12px;
+        font-size: 12px;
+    }
+
+    .zoom-controls {
+        right: 12px;
+        bottom: 122px;
+    }
+
+    /* Hint sits on the left, above the badge row, clear of the zoom buttons */
+    .world-status {
+        left: 12px;
+        right: auto;
+        bottom: 122px;
+        justify-content: flex-start;
+        max-width: calc(100% - 90px);
+    }
+
+    .status-pill {
+        white-space: normal;
+        line-height: 1.35;
+    }
+
+    /* On phones the hint only appears while the guide walks,
+       so it never sits on top of a sign */
+    .world-status:not(.is-walking) {
+        display: none !important;
+    }
+}
+
+
+
+
+/* ==================================================
+   FACEBOOK HOVER ON THE CENTRAL LOGO
+   The cursor turns into a Facebook-blue disc with the
+   "f" mark, a badge pops up on the logo and the logo
+   gets a soft blue ring, so it reads as a link.
+================================================== */
+
+.cursor-ring {
+    flex-direction: column;
+}
+
+.cursor-fb {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    color: #fff;
+    opacity: 0;
+    scale: 0.6;
+    transition: opacity 0.2s ease, scale 0.35s var(--ease-out);
+}
+
+.cursor-fb svg {
+    width: 30px;
+    height: 30px;
+    fill: currentColor;
+}
+
+.cursor-fb-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.cursor.is-facebook .cursor-ring {
+    width: 82px;
+    height: 82px;
+    margin: -41px 0 0 -41px;
+    background: #1877f2;
+    border-color: #1877f2;
+    box-shadow:
+        0 0 0 4px rgba(24, 119, 242, 0.22),
+        0 10px 24px rgba(24, 119, 242, 0.35);
+}
+
+.cursor.is-facebook .cursor-fb {
+    opacity: 1;
+    scale: 1;
+    transition-delay: 0.05s;
+}
+
+.cursor.is-facebook .cursor-dot,
+.cursor.is-facebook .cursor-label {
+    opacity: 0;
+}
+
+/* Logo: blue ring and badge on hover */
+.logo-image-wrap {
+    transition: box-shadow 0.4s var(--ease-out);
+}
+
+.central-logo:hover .logo-image-wrap,
+.central-logo:focus-visible .logo-image-wrap {
+    box-shadow:
+        0 0 0 1px rgba(28, 26, 22, 0.18),
+        0 0 0 12px rgba(24, 119, 242, 0.28),
+        0 30px 70px rgba(20, 18, 12, 0.32);
+    transition-delay: var(--hover-delay);
+}
+
+.logo-fb-badge {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 6;
+    width: 64px;
+    height: 64px;
+    margin: 78px 0 0 78px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #1877f2;
+    border: 4px solid var(--cream);
+    box-shadow: 0 10px 24px rgba(20, 18, 12, 0.3);
+    color: #fff;
+    pointer-events: none;
+    opacity: 0;
+    scale: 0.4;
+    transition: opacity 0.25s ease, scale 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.logo-fb-badge svg {
+    width: 34px;
+    height: 34px;
+    fill: currentColor;
+}
+
+.central-logo:hover .logo-fb-badge,
+.central-logo:focus-visible .logo-fb-badge {
+    opacity: 1;
+    scale: 1;
+    transition-delay: var(--hover-delay);
+}
+
+/* Touch screens have no hover: keep the badge visible there */
+@media (hover: none) {
+    .logo-fb-badge {
+        opacity: 1;
+        scale: 1;
+    }
+}
+
+
+/* ==================================================
+   SIGN HOVER: PAW CURSOR
+   Over a map sign the cursor becomes a dog paw instead
+   of a disc. The label sits inside the main pad, sized
+   so even the longest word ("Ansehen") stays inside it.
+================================================== */
+
+.cursor-paw {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 104px;
+    height: 104px;
+    margin: -52px 0 0 -52px;
+    overflow: visible;
+    fill: rgba(28, 26, 22, 0.9);
+    stroke: rgba(246, 241, 228, 0.75);
+    stroke-width: 1.4;
+    opacity: 0;
+    scale: 0.5;
+    pointer-events: none;
+    transition: opacity 0.2s ease, scale 0.4s var(--ease-out);
+}
+
+.cursor.is-sign .cursor-ring {
+    width: 104px;
+    height: 104px;
+    margin: -52px 0 0 -52px;
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+}
+
+.cursor.is-sign .cursor-paw {
+    opacity: 1;
+    scale: 1;
+    filter: drop-shadow(0 6px 14px rgba(20, 18, 12, 0.3));
+}
+
+/* Label centred on the main pad (pad centre is 17% below the middle) */
+.cursor.is-sign .cursor-label {
+    position: relative;
+    z-index: 1;
+    top: 18px;
+    max-width: 56px;
+    overflow: hidden;
+    font-size: 9px;
+    letter-spacing: 0.06em;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.cursor.is-away .cursor-paw {
+    opacity: 0;
+    scale: 0;
+}

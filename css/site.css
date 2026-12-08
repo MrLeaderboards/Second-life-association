@@ -1,0 +1,1807 @@
+/* ==================================================
+   SECOND LIFE ASSOCIATION
+   SHARED PAGE SYSTEM
+
+   Loaded last on every inner page.
+   Style: light, card-first UI — soft white cards with
+   large rounded corners, photos inset in their own
+   rounded frame, glass pills over photos, small
+   status chips and one solid action button.
+
+   Colours are taken from the Second Life logo:
+     cream ground      #fff2cd → softened
+     forest green      #35582d  (the shirt)   → primary
+     leaf green        #569158                → chips, accents
+     golden orange     #e18422  (the dogs)    → highlights
+     dark brown ink    #322617  (outlines)    → text
+================================================== */
+
+
+:root {
+    /* Ground and surfaces */
+    --bg: #f8f2e4;
+    --bg-deep: #f1e8d3;
+    --card: #fffdf8;
+    --card-2: #fbf6ea;
+
+    /* Text */
+    --ink: #2b2116;
+    --ink-2: #4a3f31;
+    --muted: #7b705f;
+    --faint: #92856e;
+
+    /* Lines */
+    --line: #ece3cf;
+    --line-strong: #ddd0b5;
+
+    /* Logo colours */
+    --green: #35582d;
+    --green-dark: #2a4723;
+    --leaf: #569158;
+    --leaf-soft: #e5efdc;
+    --gold: #e18422;
+    --gold-soft: #fcebd6;
+    --brown: #713f1e;
+
+    /* Glass pills over photos */
+    --glass: rgba(30, 24, 14, 0.52);
+    --glass-line: rgba(255, 255, 255, 0.24);
+
+    /* Shape */
+    --r-card: 28px;
+    --r-media: 22px;
+    --r-control: 14px;
+    --r-pill: 999px;
+
+    --shadow-card:
+        0 1px 2px rgba(43, 33, 22, 0.05),
+        0 10px 30px rgba(43, 33, 22, 0.07);
+    --shadow-lift:
+        0 2px 4px rgba(43, 33, 22, 0.06),
+        0 18px 44px rgba(43, 33, 22, 0.12);
+
+    --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --hover-delay: 70ms;
+    --page-x: clamp(16px, 4vw, 48px);
+    --header-h: 76px;
+}
+
+
+/* ==================================================
+   NO VISIBLE SCROLLBARS
+   Pages still scroll with wheel, touch and keys.
+================================================== */
+
+html,
+body,
+* {
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    background: transparent !important;
+}
+
+
+/* ==================================================
+   GROUND + TYPE
+================================================== */
+
+html {
+    background: var(--bg) !important;
+    scroll-padding-top: calc(var(--header-h) + 16px);
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(90% 50% at 50% -10%, #fff7e2 0%, rgba(255, 247, 226, 0) 70%),
+        var(--bg) !important;
+    background-repeat: no-repeat !important;
+    color: var(--ink) !important;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+body,
+body * {
+    font-family: var(--sans) !important;
+}
+
+::selection {
+    background: var(--leaf-soft);
+    color: var(--green-dark);
+}
+
+/* Decorative layers retired in favour of one calm ground */
+.background-paws,
+.background-glow,
+.background-glow-secondary,
+.comic-background,
+.section-divider {
+    display: none !important;
+}
+
+a,
+button,
+input,
+select,
+textarea {
+    -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+    outline: 2px solid var(--green) !important;
+    outline-offset: 3px;
+}
+
+body > header :focus-visible,
+body .language-selector :focus-visible {
+    outline-color: #fff !important;
+}
+
+
+/* ==================================================
+   HEADER
+================================================== */
+
+body > header {
+    position: sticky !important;
+    top: 0;
+    z-index: 1000 !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: var(--header-h) !important;
+    margin: 0 !important;
+    padding: 0 var(--page-x) !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--green) !important;
+    border: 0 !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    outline: 0 !important;
+    backdrop-filter: blur(16px) saturate(1.3);
+    -webkit-backdrop-filter: blur(16px) saturate(1.3);
+}
+
+body > header::before,
+body > header::after {
+    display: none !important;
+}
+
+.header-brand {
+    display: flex !important;
+    align-items: center;
+    gap: 12px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+    color: var(--ink) !important;
+    text-decoration: none;
+}
+
+.header-brand img {
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 50%;
+    border: 0 !important;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85);
+}
+
+.header-brand span {
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.01em !important;
+    text-transform: none !important;
+    color: #fff !important;
+}
+
+.header-brand {
+    color: #fff !important;
+}
+
+
+/* ==================================================
+   BACK BUTTON
+================================================== */
+
+.back-link {
+    position: relative !important;
+    top: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px;
+    height: 42px !important;
+    padding: 0 18px 0 14px !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    border-radius: var(--r-pill) !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+    box-shadow: none !important;
+    color: #fff !important;
+    opacity: 1 !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    text-decoration: none !important;
+    white-space: nowrap;
+    transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        color 0.25s ease,
+        translate 0.25s var(--ease-out),
+        scale 0.15s var(--ease-out) !important;
+}
+
+/* Trim the font's spare space above and below the letters,
+   so the label sits exactly in the middle of the pill */
+@supports (text-box: trim-both cap alphabetic) {
+    .back-link {
+        text-box: trim-both cap alphabetic;
+    }
+}
+
+.back-link::before {
+    content: "" !important;
+    display: block;
+    flex: none;
+    width: 16px;
+    height: 16px;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H5M11 6l-6 6 6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H5M11 6l-6 6 6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: translate 0.3s var(--ease-out);
+}
+
+.back-link:hover {
+    background: #fff !important;
+    border-color: #fff !important;
+    color: var(--green) !important;
+    letter-spacing: 0 !important;
+}
+
+.back-link:hover::before {
+    translate: -2px 0;
+}
+
+.back-link:active {
+    scale: 0.97;
+}
+
+
+/* ==================================================
+   LANGUAGE SELECTOR
+================================================== */
+
+body .language-selector {
+    position: fixed !important;
+    top: calc((var(--header-h) - 46px) / 2) !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    z-index: 1001 !important;
+    width: auto !important;
+    max-width: none !important;
+    height: 46px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 2px !important;
+    padding: 4px !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+    border-radius: var(--r-pill) !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+}
+
+body .language-selector .flag-btn {
+    width: 36px !important;
+    max-width: 36px !important;
+    height: 36px !important;
+    max-height: 36px !important;
+    padding: 5px !important;
+    display: grid !important;
+    place-items: center !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: transparent !important;
+    overflow: visible !important;
+    transform: none !important;
+    box-shadow: none !important;
+    transition: background-color 0.2s ease !important;
+}
+
+body .language-selector .flag-btn img {
+    width: 26px !important;
+    max-width: 26px !important;
+    height: 26px !important;
+    max-height: 26px !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+    opacity: 0.7;
+    filter: saturate(0.8);
+    transition: opacity 0.2s ease, filter 0.2s ease;
+}
+
+body .language-selector .flag-btn:hover img,
+body .language-selector .flag-btn.active img {
+    opacity: 1;
+    filter: none;
+}
+
+body .language-selector .flag-btn:hover {
+    background: rgba(255, 255, 255, 0.12) !important;
+}
+
+body .language-selector .flag-btn.active {
+    background: rgba(255, 255, 255, 0.2) !important;
+    box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.9) !important;
+}
+
+
+/* ==================================================
+   HERO
+================================================== */
+
+.hero,
+.page-title {
+    padding-top: clamp(48px, 8vh, 88px) !important;
+}
+
+/* The eyebrow becomes a status chip, like "Open Now" */
+.hero-eyebrow,
+.page-title .eyebrow {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px !important;
+    padding: 7px 14px !important;
+    border: 0 !important;
+    border-radius: var(--r-pill) !important;
+    background: var(--leaf-soft) !important;
+    box-shadow: none !important;
+    color: var(--green) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+}
+
+.hero-eyebrow::before,
+.page-title .eyebrow::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--leaf);
+    box-shadow: 0 0 0 3px rgba(86, 145, 88, 0.2);
+}
+
+.hero h1,
+.page-title h1 {
+    font-size: clamp(42px, 6.2vw, 88px) !important;
+    font-weight: 300 !important;
+    line-height: 1.02 !important;
+    letter-spacing: -0.045em !important;
+    text-transform: none !important;
+    color: var(--ink) !important;
+    -webkit-text-stroke: 0 !important;
+    text-shadow: none !important;
+}
+
+.hero h1 span,
+.page-title h1 span {
+    display: inline !important;
+    font: inherit !important;
+    color: inherit !important;
+    -webkit-text-stroke: 0 !important;
+    text-shadow: none !important;
+}
+
+.hero-description {
+    max-width: 560px !important;
+    margin-top: 20px !important;
+    font-size: 17px !important;
+    font-weight: 400 !important;
+    line-height: 1.6 !important;
+    color: var(--muted) !important;
+}
+
+
+/* ==================================================
+   SECTION HEADINGS
+================================================== */
+
+.benefits-header h2,
+.impact-header h2,
+.stories-header h2,
+.feed-header h2 {
+    font-size: clamp(28px, 3.2vw, 42px) !important;
+    font-weight: 600 !important;
+    line-height: 1.1 !important;
+    letter-spacing: -0.035em !important;
+    text-transform: none !important;
+    color: var(--ink) !important;
+}
+
+.benefits-header h2 span,
+.impact-header h2 span,
+.stories-header h2 span {
+    font: inherit !important;
+    color: inherit !important;
+}
+
+.benefits-header p,
+.impact-header p,
+.stories-header p {
+    font-size: 16px !important;
+    font-weight: 400 !important;
+    line-height: 1.6 !important;
+    color: var(--muted) !important;
+}
+
+
+/* ==================================================
+   CARDS
+   One white surface, one radius, one soft shadow.
+================================================== */
+
+.form-card,
+.info-card,
+.donation-card,
+.filters-card,
+.review-form-card,
+.review-card,
+.impact-box,
+.looking-box,
+.benefit-box,
+.story-card,
+.featured-carousel,
+.dogs-grid .dog-card {
+    background: var(--card) !important;
+    border: 1px solid rgba(43, 33, 22, 0.06) !important;
+    border-radius: var(--r-card) !important;
+    box-shadow: var(--shadow-card) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    color: var(--ink) !important;
+}
+
+.form-card,
+.donation-card,
+.review-form-card {
+    padding: clamp(24px, 3.4vw, 40px) !important;
+}
+
+.filters-card {
+    padding: 24px !important;
+}
+
+.info-card,
+.impact-box,
+.looking-box,
+.benefit-box,
+.review-card {
+    padding: 26px !important;
+}
+
+/* Lift on hover */
+.info-card,
+.impact-box,
+.looking-box,
+.benefit-box,
+.story-card,
+.review-card,
+.dogs-grid .dog-card {
+    transition:
+        translate 0.4s var(--ease-out),
+        box-shadow 0.4s var(--ease-out) !important;
+}
+
+.info-card:hover,
+.impact-box:hover,
+.looking-box:hover,
+.benefit-box:hover,
+.story-card:hover,
+.review-card:hover,
+.dogs-grid .dog-card:hover {
+    translate: 0 -3px;
+    box-shadow: var(--shadow-lift) !important;
+    border-color: rgba(43, 33, 22, 0.06) !important;
+    background: var(--card) !important;
+}
+
+/* Card titles */
+.form-card h2,
+.donation-card h2,
+.review-form-card h2,
+.featured-content h2,
+.story-body h3,
+.dog-information .dog-name {
+    font-weight: 600 !important;
+    letter-spacing: -0.03em !important;
+    text-transform: none !important;
+    color: var(--ink) !important;
+}
+
+.form-card h2,
+.donation-card h2,
+.review-form-card h2 {
+    font-size: clamp(24px, 2.4vw, 30px) !important;
+}
+
+.featured-content h2 {
+    font-size: clamp(30px, 3.4vw, 44px) !important;
+}
+
+.story-body h3,
+.dog-information .dog-name {
+    font-size: 24px !important;
+    line-height: 1.15 !important;
+}
+
+.info-card h3,
+.impact-box h3,
+.looking-box h3,
+.benefit-box h3,
+.filters-title,
+.reviewer-name {
+    font-size: 17px !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.015em !important;
+    text-transform: none !important;
+    color: var(--ink) !important;
+}
+
+/* Body copy in cards */
+.form-sub,
+.card-sub,
+.impact-box p,
+.looking-box p,
+.benefit-box p,
+.story-body p,
+.featured-content p,
+.info-card p,
+.review-message,
+.dog-description,
+.secure-note,
+.rating-value,
+.empty-feed {
+    font-weight: 400 !important;
+    line-height: 1.6 !important;
+    color: var(--muted) !important;
+}
+
+.info-card a {
+    color: var(--green) !important;
+    font-weight: 600 !important;
+    text-decoration: none;
+}
+
+.hours-list li {
+    border-color: var(--line) !important;
+    color: var(--ink-2) !important;
+}
+
+.hours-list span:last-child {
+    color: var(--ink) !important;
+    font-weight: 600;
+}
+
+/* Icon tiles */
+.info-icon,
+.impact-icon,
+.looking-icon,
+.benefit-icon {
+    width: 48px !important;
+    height: 48px !important;
+    display: grid !important;
+    place-items: center !important;
+    border-radius: var(--r-control) !important;
+    border: 0 !important;
+    background: var(--leaf-soft) !important;
+    color: var(--green) !important;
+    box-shadow: none !important;
+}
+
+.info-icon svg,
+.impact-icon svg,
+.looking-icon svg,
+.benefit-icon svg {
+    width: 22px !important;
+    height: 22px !important;
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.impact-icon svg *,
+.looking-icon svg *,
+.benefit-icon svg *,
+.info-icon svg * {
+    stroke: currentColor !important;
+}
+
+
+/* ==================================================
+   PHOTO CARDS
+   The photo sits inset in the card with its own
+   rounded frame, and glass pills ride on top of it.
+================================================== */
+
+/* Adopt grid */
+.dogs-grid .dog-card {
+    padding: 12px !important;
+    overflow: visible !important;
+}
+
+.dogs-grid .card-scene,
+.dogs-grid .card-inner,
+.dogs-grid .card-face,
+.dogs-grid .dog-photo {
+    border-radius: var(--r-media) !important;
+}
+
+.dogs-grid .card-face {
+    overflow: hidden !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+.dogs-grid .photo-overlay {
+    background: linear-gradient(to top, rgba(20, 15, 8, 0.4) 0%, rgba(20, 15, 8, 0) 40%) !important;
+}
+
+.dog-information {
+    display: grid !important;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 16px;
+    padding: 20px 10px 8px !important;
+}
+
+.dog-information > * {
+    grid-column: 1 / -1;
+}
+
+.dog-name-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px;
+    margin-bottom: 8px !important;
+}
+
+/* "Ready for love" reads as a status chip */
+.dog-age {
+    display: inline-flex !important;
+    align-items: center;
+    padding: 6px 12px !important;
+    border-radius: var(--r-pill) !important;
+    background: var(--leaf-soft) !important;
+    color: var(--green) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    white-space: nowrap;
+}
+
+.dog-details {
+    color: var(--muted) !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+}
+
+.dog-description {
+    margin-top: 10px !important;
+    padding-bottom: 18px !important;
+    border-bottom: 1px solid var(--line) !important;
+    font-size: 15px !important;
+}
+
+/* Bottom row: photo arrows left, Adopt button right */
+.dog-information .carousel-controls {
+    grid-column: 1 !important;
+    margin: 16px 0 0 !important;
+}
+
+.dog-information .adopt-button {
+    grid-column: 2 !important;
+    margin: 16px 0 0 !important;
+}
+
+.single-photo .dog-information .adopt-button {
+    grid-column: 1 / -1 !important;
+    justify-self: end;
+}
+
+/* Stories grid */
+.story-card {
+    padding: 12px !important;
+    overflow: visible !important;
+}
+
+.story-image {
+    border-radius: var(--r-media) !important;
+    overflow: hidden !important;
+}
+
+.story-image::after,
+.featured-image::after {
+    background: linear-gradient(to top, rgba(20, 15, 8, 0.35) 0%, rgba(20, 15, 8, 0) 45%) !important;
+}
+
+.story-body {
+    padding: 18px 10px 10px !important;
+}
+
+/* Featured story */
+.featured-carousel {
+    overflow: hidden !important;
+}
+
+.featured-slide {
+    padding: 12px !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+.featured-image {
+    border-radius: var(--r-media) !important;
+    overflow: hidden !important;
+}
+
+.featured-content {
+    background: transparent !important;
+}
+
+.featured-tag {
+    display: inline-flex !important;
+    align-self: flex-start;
+    padding: 6px 12px !important;
+    border-radius: var(--r-pill) !important;
+    background: var(--leaf-soft) !important;
+    color: var(--green) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+}
+
+.featured-meta {
+    color: #a35a14 !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+}
+
+/* Glass pills over photos */
+.story-badge,
+.photo-counter,
+.flip-hint {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px !important;
+    border: 1px solid var(--glass-line) !important;
+    border-radius: var(--r-pill) !important;
+    background: var(--glass) !important;
+    backdrop-filter: blur(10px) saturate(1.2);
+    -webkit-backdrop-filter: blur(10px) saturate(1.2);
+    color: #fff !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    box-shadow: none !important;
+}
+
+.story-badge {
+    left: 14px !important;
+    bottom: 14px !important;
+}
+
+.story-badge::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.photo-counter {
+    left: 14px !important;
+    bottom: 14px !important;
+    top: auto !important;
+}
+
+.flip-hint {
+    right: 14px !important;
+    bottom: 14px !important;
+    top: auto !important;
+}
+
+
+/* ==================================================
+   REVIEWS
+================================================== */
+
+.paw-btn {
+    width: 42px !important;
+    height: 42px !important;
+    border: 1px solid var(--line-strong) !important;
+    background: var(--card) !important;
+    transition: background-color 0.2s ease, border-color 0.2s ease, scale 0.15s var(--ease-out) !important;
+}
+
+.paw-btn svg {
+    fill: var(--line-strong) !important;
+}
+
+.paw-btn:hover,
+.paw-btn.active {
+    border-color: var(--gold) !important;
+    background: var(--gold-soft) !important;
+}
+
+.paw-btn:hover svg,
+.paw-btn.active svg {
+    fill: var(--gold) !important;
+}
+
+.paw-btn:active {
+    scale: 0.92;
+}
+
+.review-paws svg {
+    fill: var(--gold) !important;
+}
+
+.review-paws svg.empty,
+.review-paws .empty svg {
+    fill: var(--line-strong) !important;
+}
+
+.review-date {
+    color: var(--faint) !important;
+    font-size: 13px !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+}
+
+
+/* ==================================================
+   FORMS
+================================================== */
+
+.form-group label,
+.filter-group label,
+.custom-amount label,
+.rating-group label {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.005em !important;
+    text-transform: none !important;
+    color: var(--ink-2) !important;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select,
+.filter-group select,
+.custom-input-wrap {
+    background-color: #fff !important;
+    border: 1px solid var(--line-strong) !important;
+    border-radius: var(--r-control) !important;
+    color: var(--ink) !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    box-shadow: 0 1px 2px rgba(43, 33, 22, 0.04) !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.form-group input,
+.form-group textarea {
+    padding: 14px 16px !important;
+}
+
+.custom-input-wrap span {
+    color: var(--muted) !important;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder,
+.custom-input-wrap input::placeholder {
+    color: var(--faint) !important;
+}
+
+.form-group input:hover,
+.form-group textarea:hover {
+    border-color: #cbbb9b !important;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.custom-input-wrap:focus-within {
+    outline: none !important;
+    border-color: var(--green) !important;
+    box-shadow: 0 0 0 4px rgba(53, 88, 45, 0.14) !important;
+}
+
+.custom-input-wrap input,
+.custom-input-wrap input:focus {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    color: var(--ink) !important;
+}
+
+.field-error {
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    color: #b4442a !important;
+}
+
+
+/* ==================================================
+   ROUNDED DROPDOWNS
+   Built by js/site.js on top of every <select>.
+================================================== */
+
+.select {
+    position: relative;
+    width: 100%;
+}
+
+.select .select-native {
+    position: absolute !important;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    border: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.select-trigger {
+    position: relative;
+    width: 100%;
+    min-height: 52px;
+    padding: 0 46px 0 16px;
+    display: flex;
+    align-items: center;
+    text-align: left;
+    background: #fff;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-control);
+    box-shadow: 0 1px 2px rgba(43, 33, 22, 0.04);
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.select-trigger.is-placeholder .select-value {
+    color: var(--faint);
+}
+
+.select-value {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.select-chevron {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    width: 18px;
+    height: 18px;
+    margin-top: -9px;
+    fill: none;
+    stroke: var(--muted);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: rotate 0.3s var(--ease-out), stroke 0.2s ease;
+}
+
+.select-trigger:hover {
+    border-color: #cbbb9b;
+}
+
+.select-trigger:focus-visible,
+.select.is-open .select-trigger {
+    outline: none !important;
+    border-color: var(--green);
+    box-shadow: 0 0 0 4px rgba(53, 88, 45, 0.14);
+}
+
+.select.is-open .select-chevron {
+    rotate: 180deg;
+    stroke: var(--green);
+}
+
+.select-menu {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 8px);
+    z-index: 60;
+    max-height: 280px;
+    overflow-y: auto;
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow:
+        0 2px 6px rgba(43, 33, 22, 0.06),
+        0 24px 48px rgba(43, 33, 22, 0.16);
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 -6px;
+    scale: 0.98;
+    transform-origin: 50% 0;
+    transition:
+        opacity 0.18s ease,
+        translate 0.28s var(--ease-out),
+        scale 0.28s var(--ease-out),
+        visibility 0s linear 0.28s;
+}
+
+.select.opens-up .select-menu {
+    top: auto;
+    bottom: calc(100% + 8px);
+    translate: 0 6px;
+    transform-origin: 50% 100%;
+}
+
+.select.is-open .select-menu {
+    opacity: 1;
+    visibility: visible;
+    translate: 0 0;
+    scale: 1;
+    transition:
+        opacity 0.18s ease,
+        translate 0.28s var(--ease-out),
+        scale 0.28s var(--ease-out),
+        visibility 0s;
+}
+
+.select-menu:focus,
+.select-menu:focus-visible {
+    outline: none !important;
+}
+
+.select-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 12px;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.select-option.is-placeholder {
+    color: var(--faint);
+}
+
+.select-option.is-active {
+    background: var(--card-2);
+}
+
+.select-option[aria-selected="true"] {
+    color: var(--green);
+    font-weight: 600;
+}
+
+.select-option[aria-disabled="true"] {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.select-check {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    fill: none;
+    stroke: var(--green);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0;
+}
+
+.select-option[aria-selected="true"] .select-check {
+    opacity: 1;
+}
+
+/* Cards that hold a dropdown let its menu spill out */
+.form-card,
+.filters-card,
+.form-group,
+.filter-group {
+    overflow: visible !important;
+}
+
+
+/* ==================================================
+   BUTTONS
+   Primary: solid forest green with an icon, like
+   "Book Now". Round: white icon buttons.
+================================================== */
+
+.submit-btn,
+.paypal-btn,
+.adopt-button {
+    height: 52px;
+    padding: 0 26px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    border: 0 !important;
+    border-radius: var(--r-control) !important;
+    background: var(--green) !important;
+    color: #fff !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.005em !important;
+    text-transform: none !important;
+    text-decoration: none !important;
+    box-shadow: 0 1px 2px rgba(43, 33, 22, 0.1) !important;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        translate 0.25s var(--ease-out),
+        scale 0.15s var(--ease-out),
+        opacity 0.2s ease !important;
+}
+
+.submit-btn:hover,
+.paypal-btn:hover,
+.adopt-button:hover {
+    background: var(--green-dark) !important;
+    border-color: transparent !important;
+    color: #fff !important;
+    translate: 0 -1px;
+    box-shadow: 0 1px 2px rgba(43, 33, 22, 0.1) !important;
+}
+
+.submit-btn:active,
+.paypal-btn:active,
+.adopt-button:active {
+    scale: 0.98;
+}
+
+.submit-btn svg,
+.paypal-btn svg {
+    color: #fff !important;
+    fill: none;
+    stroke: currentColor;
+}
+
+.paypal-btn svg {
+    fill: currentColor;
+    stroke: none;
+}
+
+.submit-btn:disabled {
+    opacity: 0.5 !important;
+    translate: none;
+    cursor: not-allowed;
+}
+
+/* Heart icon on "Adopt me" */
+.adopt-button::before {
+    content: "";
+    width: 18px;
+    height: 18px;
+    flex: none;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.adopt-button {
+    width: auto !important;
+    height: 48px;
+    padding: 0 22px !important;
+    font-size: 15px !important;
+}
+
+/* Round icon buttons */
+.carousel-button,
+.nav-btn {
+    width: 44px !important;
+    height: 44px !important;
+    display: grid !important;
+    place-items: center !important;
+    padding: 0 !important;
+    border: 1px solid var(--line-strong) !important;
+    border-radius: 50% !important;
+    background: var(--card) !important;
+    color: var(--ink) !important;
+    font-size: 16px !important;
+    font-weight: 500 !important;
+    box-shadow: 0 1px 2px rgba(43, 33, 22, 0.05) !important;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        scale 0.15s var(--ease-out) !important;
+}
+
+.carousel-button:hover,
+.nav-btn:hover {
+    background: var(--green) !important;
+    border-color: var(--green) !important;
+    color: #fff !important;
+    transform: none;
+}
+
+.carousel-button:active,
+.nav-btn:active {
+    scale: 0.92;
+}
+
+.carousel-dot,
+.nav-dot {
+    background: var(--line-strong) !important;
+    border: 0 !important;
+}
+
+.carousel-dot.active,
+.nav-dot.active {
+    background: var(--green) !important;
+}
+
+/* Donation amounts */
+.amount-btn {
+    height: 54px;
+    border: 1px solid var(--line-strong) !important;
+    border-radius: var(--r-control) !important;
+    background: #fff !important;
+    color: var(--ink) !important;
+    font-size: 17px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 1px 2px rgba(43, 33, 22, 0.04) !important;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        scale 0.15s var(--ease-out) !important;
+}
+
+.amount-btn:hover {
+    border-color: var(--leaf) !important;
+    background: var(--leaf-soft) !important;
+    color: var(--green) !important;
+}
+
+.amount-btn:active {
+    scale: 0.97;
+}
+
+.amount-btn.active {
+    background: var(--green) !important;
+    border-color: var(--green) !important;
+    color: #fff !important;
+}
+
+/* Toast */
+.toast {
+    border-radius: var(--r-control) !important;
+    border: 0 !important;
+    background: var(--ink) !important;
+    color: #fff !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    box-shadow: var(--shadow-lift) !important;
+}
+
+/* Contact form "sent" state */
+.form-success h3 {
+    color: var(--ink) !important;
+}
+
+.form-success p {
+    color: var(--muted) !important;
+}
+
+.form-success .check {
+    background: var(--leaf-soft) !important;
+    border-color: var(--leaf-soft) !important;
+    color: var(--green) !important;
+}
+
+
+/* ==================================================
+   DOGS: 3D CAROUSEL
+   Each dog is a white card with its photo inset,
+   and its name in a glass pill on the photo.
+================================================== */
+
+.wheel .dog-card {
+    padding: 10px !important;
+    background: var(--card) !important;
+    border: 0 !important;
+    outline: 0 !important;
+    border-radius: var(--r-card) !important;
+    box-shadow: var(--shadow-lift) !important;
+    transition: box-shadow 0.3s ease !important;
+}
+
+.wheel .dog-item:hover .dog-card {
+    outline: 0 !important;
+    box-shadow:
+        0 0 0 2px var(--leaf),
+        var(--shadow-lift) !important;
+}
+
+.wheel .dog-card img {
+    border-radius: 20px !important;
+}
+
+.wheel .dog-card::after {
+    inset: 10px !important;
+    border-radius: 20px !important;
+    background: linear-gradient(to top, rgba(20, 15, 8, 0.45) 0%, rgba(20, 15, 8, 0) 45%) !important;
+}
+
+.wheel .dog-name {
+    left: 22px !important;
+    bottom: 22px !important;
+    transform: none !important;
+    padding: 8px 16px !important;
+    border: 1px solid var(--glass-line) !important;
+    border-radius: var(--r-pill) !important;
+    background: var(--glass) !important;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: none !important;
+    color: #fff !important;
+    font-size: 17px !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.01em !important;
+    text-transform: none !important;
+}
+
+.wheel .woof-bubble {
+    top: 22px !important;
+    right: 22px !important;
+    padding: 7px 12px !important;
+    border: 0 !important;
+    border-radius: var(--r-pill) !important;
+    background: var(--gold) !important;
+    box-shadow: none !important;
+    color: #fff !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+}
+
+.wheel .woof-bubble::before,
+.wheel .woof-bubble::after {
+    display: none !important;
+}
+
+.hint {
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    color: var(--muted) !important;
+    text-shadow: none !important;
+}
+
+
+/* ==================================================
+   FOOTER
+================================================== */
+
+body > footer {
+    width: min(1180px, calc(100% - 2 * var(--page-x))) !important;
+    max-width: none !important;
+    margin: clamp(56px, 8vw, 96px) auto 0 !important;
+    padding: 28px 0 36px !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    gap: 16px;
+    border-top: 1px solid var(--line) !important;
+}
+
+body > footer span {
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    color: var(--muted) !important;
+}
+
+body > footer span:first-child {
+    color: var(--ink) !important;
+    font-weight: 600 !important;
+}
+
+
+/* ==================================================
+   HOVER MOTION
+   Lifts and presses use the independent `translate`
+   and `scale` properties, so they never fight the
+   entrance animations (which use `transform`).
+   The pages' own transform-based hovers are muted.
+================================================== */
+
+body .info-card:hover,
+body .impact-box:hover,
+body .looking-box:hover,
+body .benefit-box:hover,
+body .story-card:hover,
+body .review-card:hover,
+body .submit-btn:hover,
+body .submit-btn:active,
+body .paypal-btn:hover,
+body .paypal-btn:active,
+body .adopt-button:hover,
+body .adopt-button:active,
+body .carousel-button:hover,
+body .carousel-button:active,
+body .amount-btn:hover,
+body .amount-btn:active,
+body .back-link:hover {
+    transform: none;
+}
+
+/* A short pause before a hover kicks in, so passing
+   the cursor over a button does not flicker it.
+   Leaving and pressing stay instant. */
+
+.submit-btn:hover,
+.paypal-btn:hover,
+.adopt-button:hover,
+.carousel-button:hover,
+.nav-btn:hover,
+.amount-btn:hover,
+.paw-btn:hover,
+.back-link:hover,
+.back-link:hover::before,
+.select-trigger:hover,
+body .language-selector .flag-btn:hover,
+body .language-selector .flag-btn:hover img,
+.info-card:hover,
+.impact-box:hover,
+.looking-box:hover,
+.benefit-box:hover,
+.story-card:hover,
+.story-card:hover .story-image img,
+.review-card:hover,
+.dogs-grid .dog-card:hover {
+    transition-delay: var(--hover-delay) !important;
+}
+
+.submit-btn:active,
+.paypal-btn:active,
+.adopt-button:active,
+.carousel-button:active,
+.nav-btn:active,
+.amount-btn:active,
+.paw-btn:active,
+.back-link:active,
+.select-trigger:active {
+    transition-delay: 0s !important;
+}
+
+.story-image img {
+    transition: scale 0.7s var(--ease-out) !important;
+}
+
+.story-card:hover .story-image img {
+    transform: none !important;
+    scale: 1.03;
+}
+
+
+/* ==================================================
+   SMALL SCREENS
+================================================== */
+
+@media (max-width: 720px) {
+
+    :root {
+        --header-h: 64px;
+        --r-card: 24px;
+        --r-media: 18px;
+    }
+
+    .header-brand span {
+        display: none !important;
+    }
+
+    .back-link {
+        width: 42px;
+        padding: 0 !important;
+        gap: 0;
+        font-size: 0 !important;
+    }
+
+    .back-link::before {
+        width: 18px;
+        height: 18px;
+    }
+
+    /* 16px stops iPhones from zooming into a field on tap */
+    .form-group input,
+    .form-group textarea,
+    .select-trigger,
+    .select-option,
+    .custom-input-wrap input {
+        font-size: 16px !important;
+    }
+
+    body > footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero-description {
+        font-size: 16px !important;
+    }
+
+    .dog-information {
+        grid-template-columns: 1fr;
+        text-align: left !important;
+    }
+
+    .dog-name-row {
+        flex-direction: row !important;
+        align-items: center !important;
+    }
+
+    .dog-information .carousel-controls,
+    .dog-information .adopt-button {
+        grid-column: 1 / -1 !important;
+    }
+
+    .dog-information .adopt-button {
+        width: 100% !important;
+        margin-top: 14px !important;
+    }
+}
+
+
+/* ==================================================
+   PAGE TRANSITIONS
+   In: a soft fade. Out: js/site.js adds .is-leaving.
+   Pages with their own choreography (volunteer)
+   opt out with data-motion="custom" on <html>.
+================================================== */
+
+@keyframes slaPageIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+html:not([data-motion="custom"]) body {
+    animation: slaPageIn 0.6s var(--ease-out) both;
+}
+
+html.is-leaving body {
+    opacity: 0 !important;
+    transition: opacity 0.32s ease !important;
+}
+
+
+/* ==================================================
+   REDUCED MOTION
+================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html:not([data-motion="custom"]) body {
+        animation: none;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* ==================================================
+   PRIVACY LINKS, FORM NOTES, CONSENT
+================================================== */
+
+body > footer {
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.footer-link {
+    color: var(--green) !important;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-link:hover {
+    color: var(--green-dark) !important;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition-delay: var(--hover-delay);
+}
+
+.form-note {
+    margin-top: 14px !important;
+    font-size: 13px !important;
+    line-height: 1.55 !important;
+    color: var(--muted) !important;
+    text-align: center;
+}
+
+.form-note a,
+.consent-check a {
+    color: var(--green) !important;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.consent-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 4px 0 8px;
+    padding: 14px 16px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-control);
+    background: #fff;
+}
+
+.consent-check input {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin-top: 1px;
+    accent-color: var(--green);
+    cursor: pointer;
+}
+
+.consent-check label {
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    line-height: 1.5 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    color: var(--ink-2) !important;
+    cursor: pointer;
+}
+
+.consent-error {
+    margin-bottom: 14px;
+}
+
+
+/* ==================================================
+   OPEN DROPDOWNS STAY ON TOP
+   js/site.js marks every ancestor of an open menu,
+   so the list overlaps the next card or form instead
+   of sliding underneath it.
+================================================== */
+
+.has-open-select {
+    z-index: 900 !important;
+}
+
+.select.is-open {
+    z-index: 901;
+}
+
+.select.is-open .select-menu {
+    z-index: 902;
+}
+
+
+/* ==================================================
+   FOOTER LAYOUT + ANPC BADGE
+   Name, motto and privacy link on the left; the ANPC
+   (SAL) badge sits at the end of the footer, at the
+   bottom of the page. It does not follow the scroll.
+   Size fixed at 250 × 50 px, as ANPC requires.
+================================================== */
+
+body > footer {
+    justify-content: flex-start !important;
+    align-items: center !important;
+    column-gap: 28px !important;
+    row-gap: 12px !important;
+}
+
+body > footer > span:last-of-type {
+    order: 1;
+}
+
+body > footer > .footer-link {
+    order: 2;
+}
+
+.footer-anpc {
+    order: 3;
+    flex: none;
+    display: block;
+    width: 250px;
+    height: 50px;
+    margin-left: auto;
+    line-height: 0;
+    transition: translate 0.25s var(--ease-out);
+}
+
+.footer-anpc img {
+    display: block;
+    width: 250px !important;
+    height: 50px !important;
+    max-width: none;
+}
+
+.footer-anpc:hover {
+    translate: 0 -2px;
+    transition-delay: var(--hover-delay);
+}
+
+@media (max-width: 720px) {
+
+    body > footer {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+    }
+
+    /* Centred under the text on phones, still full legal size */
+    .footer-anpc {
+        margin: 8px auto 0;
+    }
+}
