@@ -405,7 +405,7 @@ body::-webkit-scrollbar,
     height: 104%;
 
     background-image:
-        url("../assets/shelter-background.jpg");
+        url("../assets/shelter-background.webp");
 
     background-size: cover;
 
@@ -2022,4 +2022,74 @@ body {
         padding-top: 8px !important;
         padding-bottom: 8px !important;
     }
+}
+
+/* ==================================================
+   PHONES AND TABLETS: SMOOTH MAP
+   Blur effects are redrawn on every frame while the map
+   moves, which is what made swiping stutter on phones.
+   On touch screens they become solid, near-identical
+   colours. The map also fits the real visible height
+   (dvh), so the browser bars never cut it off.
+================================================== */
+
+.world-viewport {
+    height: 100dvh;
+}
+
+.world-viewport.is-touch .map-label,
+.world-viewport.is-touch .logo-caption,
+.world-viewport.is-touch .map-coordinate,
+.world-viewport.is-touch .world-icon,
+.world-viewport.is-touch .world-icon * {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+.world-viewport.is-touch .map-label,
+.world-viewport.is-touch .logo-caption,
+.world-viewport.is-touch .map-coordinate {
+    background: rgba(246, 241, 228, 0.94) !important;
+}
+
+@media (pointer: coarse) {
+    .status-pill,
+    .zoom-controls,
+    .language-selector,
+    .privacy-pill {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+    }
+
+    .zoom-controls,
+    .privacy-pill {
+        background: rgba(246, 241, 228, 0.96) !important;
+    }
+
+    .language-selector {
+        background: rgba(246, 241, 228, 0.9) !important;
+    }
+}
+
+
+/* Phones and tablets get a lighter map background (same picture,
+   sized for small screens): much faster to load and to move. */
+@media (max-width: 1024px), (pointer: coarse) {
+    .shelter-background {
+        background-image: url("../assets/shelter-background-mobile.webp");
+    }
+}
+
+
+/* Text for search engines and screen readers only */
+.sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
 }
