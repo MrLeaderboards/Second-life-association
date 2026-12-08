@@ -40,7 +40,8 @@
 
     <!-- ==================================================
          INTRO
-         Shown once per visit when the sanctuary opens.
+         Shown every time someone enters the site (or reloads
+         the map); skipped when they come back from an inner page.
     ================================================== -->
 
     <div
@@ -62,6 +63,25 @@
                     Second Life Association
                 </span>
 
+            </div>
+
+            <!-- Language choice, each written in its own language -->
+            <div class="intro-lang" role="group" aria-labelledby="introLangLabel">
+                <span class="intro-lang-label" id="introLangLabel">Limba · Language · Sprache</span>
+                <div class="intro-lang-options">
+                    <button class="flag-btn intro-lang-btn active" data-lang="ro" type="button" lang="ro">
+                        <img src="assets/ro.png" alt="" width="20" height="20">
+                        <span>Română</span>
+                    </button>
+                    <button class="flag-btn intro-lang-btn" data-lang="en" type="button" lang="en">
+                        <img src="assets/en.png" alt="" width="20" height="20">
+                        <span>English</span>
+                    </button>
+                    <button class="flag-btn intro-lang-btn" data-lang="de" type="button" lang="de">
+                        <img src="assets/de.png" alt="" width="20" height="20">
+                        <span>Deutsch</span>
+                    </button>
+                </div>
             </div>
 
             <h1 class="intro-title" id="introTitle" data-i18n="intro-title">Bine ați venit în sanctuar</h1>
