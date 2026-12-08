@@ -63,6 +63,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
     let draggable = null;
 
+    /* Touch screens (phones, tablets): own controller with momentum
+       panning and two-finger pinch zoom. Mouse and trackpad keep
+       GSAP Draggable. */
+    const touchMap =
+        window.matchMedia("(pointer: coarse)").matches &&
+        !window.matchMedia("(pointer: fine)").matches;
+
+    let panX = 0;
+    let panY = 0;
+    let panLocked = false;
+
 
     /* ==================================================
        USER / DEVICE SETTINGS
@@ -1233,6 +1244,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function createDraggable() {
 
+        // Phones and tablets use the touch controller below instead
+        if (touchMap) {
+            clampPan();
+            renderPan();
+            return;
+        }
+
         if (
             typeof Draggable === "undefined"
         ) {
@@ -1338,6 +1356,30 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
+        if (touchMap) {
+
+            const fromScale = gsap.getProperty(world, "scale") || currentZoom;
+            const ratio = currentZoom / fromScale;
+            readPan();
+            const target = { x: panX * ratio, y: panY * ratio };
+
+            gsap.to(world, {
+                scale: currentZoom,
+                x: target.x,
+                y: target.y,
+                duration: animate ? 0.35 : 0,
+                ease: "power3.out",
+                overwrite: true,
+                onUpdate: function () {
+                    readPan();
+                    clampPan();
+                    renderPan();
+                }
+            });
+
+            return;
+        }
+
         const zoomSettings = {
 
             scale:
@@ -1413,6 +1455,246 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     createDraggable();
+
+
+    /* ==================================================
+       TOUCH CONTROLLER (phones and tablets)
+       One finger: pan, with momentum when flicked.
+       Two fingers: pinch to zoom around the point between
+       the fingers, and pan at the same time.
+    ================================================== */
+
+    function readPan() {
+        if (!hasGSAP) return;
+        panX = gsap.getProperty(world, "x");
+        panY = gsap.getProperty(world, "y");
+    }
+
+    function clampPan() {
+        const b = getWorldBounds();
+        panX = Math.min(b.maxX, Math.max(b.minX, panX));
+        panY = Math.min(b.maxY, Math.max(b.minY, panY));
+    }
+
+    function renderPan() {
+        if (!hasGSAP) return;
+        gsap.set(world, { x: panX, y: panY });
+    }
+
+    if (touchMap && hasGSAP) {
+
+        viewport.classList.add("is-touch");
+
+        const pointers = new Map();
+        let mode = null;              // "pan" | "pinch" | null
+        let startPan = null;          // { x, y, panX, panY }
+        let pinch = null;             // { dist, zoom, worldX, worldY }
+        let moved = 0;
+        let lastMoveAt = 0;
+        let velocity = { x: 0, y: 0 };
+        let lastPoint = null;
+        let glideFrame = 0;
+        let frame = 0;
+        let pending = false;
+
+        function centre() {
+            const r = viewport.getBoundingClientRect();
+            return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+        }
+
+        function stopGlide() {
+            if (glideFrame) {
+                cancelAnimationFrame(glideFrame);
+                glideFrame = 0;
+            }
+        }
+
+        function draw() {
+            frame = 0;
+            if (pending) {
+                gsap.set(world, { x: panX, y: panY, scale: currentZoom });
+                pending = false;
+            }
+        }
+
+        function schedule() {
+            pending = true;
+            if (!frame) frame = requestAnimationFrame(draw);
+        }
+
+        function startPanFrom(p) {
+            mode = "pan";
+            startPan = { x: p.x, y: p.y, panX: panX, panY: panY };
+            lastPoint = { x: p.x, y: p.y, t: performance.now() };
+            velocity = { x: 0, y: 0 };
+        }
+
+        function startPinch() {
+            const pts = Array.from(pointers.values());
+            const c = centre();
+            const midX = (pts[0].x + pts[1].x) / 2 - c.x;
+            const midY = (pts[0].y + pts[1].y) / 2 - c.y;
+            mode = "pinch";
+            pinch = {
+                dist: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) || 1,
+                zoom: currentZoom,
+                // the point of the map under the fingers, in map units
+                worldX: (midX - panX) / currentZoom,
+                worldY: (midY - panY) / currentZoom
+            };
+        }
+
+        viewport.addEventListener("pointerdown", function (event) {
+
+            if (event.pointerType === "mouse" || panLocked) return;
+
+            stopGlide();
+            gsap.killTweensOf(world);
+            readPan();
+
+            pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+
+            if (pointers.size === 1) {
+                moved = 0;
+                startPanFrom(pointers.get(event.pointerId));
+            } else if (pointers.size === 2) {
+                startPinch();
+            }
+
+        }, { passive: true });
+
+        viewport.addEventListener("pointermove", function (event) {
+
+            if (!pointers.has(event.pointerId) || panLocked) return;
+
+            const prev = pointers.get(event.pointerId);
+            moved += Math.abs(event.clientX - prev.x) + Math.abs(event.clientY - prev.y);
+            pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+
+            if (mode === "pinch" && pointers.size >= 2) {
+
+                const pts = Array.from(pointers.values());
+                const c = centre();
+                const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) || 1;
+                const midX = (pts[0].x + pts[1].x) / 2 - c.x;
+                const midY = (pts[0].y + pts[1].y) / 2 - c.y;
+
+                currentZoom = Math.min(
+                    MAX_ZOOM,
+                    Math.max(getMinimumZoom(), pinch.zoom * dist / pinch.dist)
+                );
+
+                // keep the same spot of the map under the fingers
+                panX = midX - pinch.worldX * currentZoom;
+                panY = midY - pinch.worldY * currentZoom;
+                clampPan();
+                schedule();
+
+            } else if (mode === "pan") {
+
+                const p = pointers.get(event.pointerId);
+                panX = startPan.panX + (p.x - startPan.x);
+                panY = startPan.panY + (p.y - startPan.y);
+                clampPan();
+
+                const now = performance.now();
+                const dt = Math.max(1, now - lastPoint.t);
+                // smoothed finger speed, for the glide after release
+                velocity.x = 0.8 * ((p.x - lastPoint.x) / dt) + 0.2 * velocity.x;
+                velocity.y = 0.8 * ((p.y - lastPoint.y) / dt) + 0.2 * velocity.y;
+                lastPoint = { x: p.x, y: p.y, t: now };
+                lastMoveAt = now;
+
+                schedule();
+            }
+
+            if (moved > 8) {
+                viewport.classList.add("is-dragging");
+            }
+
+        }, { passive: true });
+
+        function release(event) {
+
+            if (!pointers.has(event.pointerId)) return;
+
+            pointers.delete(event.pointerId);
+
+            if (pointers.size === 1) {
+                // one finger left after a pinch: carry on panning from here
+                readPanFromState();
+                startPanFrom(Array.from(pointers.values())[0]);
+                return;
+            }
+
+            if (pointers.size > 0) return;
+
+            viewport.classList.remove("is-dragging");
+
+            const wasPan = mode === "pan";
+            mode = null;
+
+            // flick: let the map glide and slow down
+            if (wasPan && performance.now() - lastMoveAt < 80) {
+
+                let vx = velocity.x;
+                let vy = velocity.y;
+                let last = performance.now();
+
+                if (Math.hypot(vx, vy) > 0.15) {
+
+                    const glide = function (now) {
+                        const dt = Math.min(32, now - last);
+                        last = now;
+                        panX += vx * dt;
+                        panY += vy * dt;
+                        const beforeX = panX;
+                        const beforeY = panY;
+                        clampPan();
+                        if (panX !== beforeX) vx = 0;
+                        if (panY !== beforeY) vy = 0;
+                        const decay = Math.pow(0.94, dt / 16);
+                        vx *= decay;
+                        vy *= decay;
+                        gsap.set(world, { x: panX, y: panY });
+                        glideFrame = Math.hypot(vx, vy) > 0.02 ? requestAnimationFrame(glide) : 0;
+                    };
+
+                    glideFrame = requestAnimationFrame(glide);
+                }
+            }
+        }
+
+        function readPanFromState() {
+            // the values were set by this controller, so they are current
+            clampPan();
+        }
+
+        viewport.addEventListener("pointerup", release, { passive: true });
+        viewport.addEventListener("pointercancel", release, { passive: true });
+
+        // A drag or pinch must not also count as a tap on a sign
+        viewport.addEventListener("click", function (event) {
+            if (moved > 10) {
+                event.preventDefault();
+                event.stopPropagation();
+                moved = 0;
+            }
+        }, true);
+
+        // Stop the browser's own page zoom and scroll gestures on the map
+        ["gesturestart", "gesturechange"].forEach(function (name) {
+            viewport.addEventListener(name, function (event) {
+                event.preventDefault();
+            }, { passive: false });
+        });
+
+        // Start in the middle
+        panX = 0;
+        panY = 0;
+        clampPan();
+        renderPan();
+    }
 
 
     /* ==================================================
@@ -2206,6 +2488,8 @@ document.addEventListener("DOMContentLoaded", function () {
             draggable.disable();
         }
 
+        panLocked = true;
+
         /* ---------- walk ---------- */
 
         const duration =
@@ -2262,6 +2546,8 @@ document.addEventListener("DOMContentLoaded", function () {
         if (draggable) {
             draggable.enable();
         }
+
+        panLocked = false;
 
         setStatus("status-hint", false);
         guideBusy = false;
