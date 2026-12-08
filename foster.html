@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- Privacy: load nothing from other servers, and never tell other sites which page a visitor came from -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="no-referrer">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plasament temporar | Second Life Association</title>
+    <link rel="preload" href="fonts/manrope/manrope.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="css/fonts.css">
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html {
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        html::-webkit-scrollbar { display: none; }
+        body {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        body::-webkit-scrollbar { display: none; }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 50% 0%, #344936 0%, #18251c 35%, #080c09 75%);
+            color: #f3f0e6;
+            font-family: "Nunito", sans-serif;
+            overflow-x: hidden;
+        }
+
+        .background-glow {
+            position: fixed;
+            width: 80vw; height: 80vw;
+            left: 50%; top: 20%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(129,158,116,.16), transparent 65%);
+            pointer-events: none; z-index: 0;
+        }
+
+        .background-paws {
+            position: fixed; inset: 0;
+            overflow: hidden; pointer-events: none; z-index: 1;
+        }
+        .paw {
+            position: absolute; width: 70px; height: 70px;
+            opacity: .09; transform-origin: center center;
+        }
+        .paw::before {
+            content: ""; position: absolute;
+            left: 20px; bottom: 8px; width: 30px; height: 36px;
+            background: #fff; border-radius: 48% 48% 45% 45%;
+            transform: rotate(-5deg);
+        }
+        .paw::after {
+            content: ""; position: absolute;
+            left: 4px; top: 10px; width: 17px; height: 21px;
+            background: #fff; border-radius: 50%;
+            box-shadow: 20px -7px 0 #fff, 40px 1px 0 #fff, 54px 14px 0 #fff;
+            transform: rotate(-18deg);
+        }
+
+        header {
+            position: relative; z-index: 20;
+            width: 100%; padding: 28px 40px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .header-brand {
+            display: flex; align-items: center; gap: 14px;
+            color: #f3f0e6; text-decoration: none;
+        }
+        .header-brand img {
+            width: 44px; height: 44px; object-fit: cover; border-radius: 50%;
+        }
+        .header-brand span {
+            font-size: 11px; font-weight: 600;
+            letter-spacing: .22em; text-transform: uppercase;
+        }
+        .back-link {
+            color: #f3f0e6; text-decoration: none;
+            font-size: 10px; font-weight: 500;
+            letter-spacing: .22em; text-transform: uppercase;
+            opacity: .6; transition: opacity .3s ease, letter-spacing .3s ease;
+        }
+        .back-link:hover { opacity: 1; letter-spacing: .28em; }
+
+        .hero {
+            position: relative; z-index: 5;
+            max-width: 720px; margin: 0 auto;
+            padding: 40px 30px 45px; text-align: center;
+        }
+        .hero-eyebrow {
+            display: block; margin-bottom: 16px;
+            font-size: 10px; font-weight: 500;
+            letter-spacing: .4em; text-transform: uppercase; color: #9cad92;
+        }
+        .hero h1 {
+            font-size: clamp(36px, 6vw, 64px);
+            line-height: .95; font-weight: 600;
+            letter-spacing: -.04em; text-transform: uppercase;
+        }
+        .hero h1 span { display: block; color: #9cad92; }
+        .hero-description {
+            max-width: 520px; margin: 22px auto 0;
+            font-size: 15px; line-height: 1.7; font-weight: 300;
+            color: rgba(243,240,230,.58);
+        }
+
+        /* Filters */
+        .filters-section {
+            position: relative; z-index: 5;
+            width: min(780px, calc(100% - 48px));
+            margin: 0 auto 50px;
+        }
+        .filters-card {
+            background: rgba(24, 35, 28, 0.55);
+            border: 1px solid rgba(243,240,230,.08);
+            border-radius: 14px;
+            padding: 28px 28px 24px;
+        }
+        .filters-title {
+            font-size: 13px; font-weight: 600;
+            letter-spacing: .14em; text-transform: uppercase;
+            color: #9cad92; margin-bottom: 20px;
+            text-align: center;
+        }
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+        .filter-group label {
+            display: block; font-size: 10px; font-weight: 600;
+            letter-spacing: .14em; text-transform: uppercase;
+            color: rgba(243,240,230,.5); margin-bottom: 8px;
+        }
+        .filter-group select {
+            width: 100%;
+            background: rgba(255,255,255,.03);
+            border: 1px solid rgba(243,240,230,.12);
+            border-radius: 10px; padding: 12px 14px;
+            color: #f3f0e6; font-family: "Nunito", sans-serif;
+            font-size: 14px; font-weight: 400; outline: none;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%239cad92' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            padding-right: 36px;
+            cursor: pointer;
+            transition: border-color .3s ease;
+        }
+        .filter-group select:focus {
+            border-color: rgba(156,173,146,.5);
+        }
+        .filter-group select option {
+            background: #18251c; color: #f3f0e6;
+        }
+
+        /* Form */
+        .form-wrapper {
+            position: relative; z-index: 5;
+            width: min(720px, calc(100% - 48px));
+            margin: 0 auto 70px;
+        }
+        .form-card {
+            background: rgba(24, 35, 28, 0.65);
+            border: 1px solid rgba(243,240,230,.08);
+            border-radius: 16px;
+            padding: 40px 36px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 25px 50px rgba(0,0,0,.25);
+        }
+        .form-card h2 {
+            font-size: 20px; font-weight: 600;
+            letter-spacing: -.01em; margin-bottom: 8px;
+        }
+        .form-sub {
+            font-size: 13px; font-weight: 300;
+            color: rgba(243,240,230,.45); margin-bottom: 28px;
+        }
+
+        .form-row {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 16px; margin-bottom: 18px;
+        }
+        .form-group { margin-bottom: 18px; }
+        .form-group label {
+            display: block; font-size: 10px; font-weight: 600;
+            letter-spacing: .16em; text-transform: uppercase;
+            color: #9cad92; margin-bottom: 9px;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            background: rgba(255,255,255,.03);
+            border: 1px solid rgba(243,240,230,.12);
+            border-radius: 10px; padding: 14px 16px;
+            color: #f3f0e6; font-family: "Nunito", sans-serif;
+            font-size: 15px; font-weight: 400; outline: none;
+            transition: border-color .3s ease, background .3s ease, box-shadow .3s ease;
+        }
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(243,240,230,.28);
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: rgba(156,173,146,.5);
+            background: rgba(156,173,146,.06);
+            box-shadow: 0 0 0 3px rgba(156,173,146,.1);
+        }
+        .form-group select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%239cad92' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            padding-right: 40px;
+            cursor: pointer;
+        }
+        .form-group select option {
+            background: #18251c; color: #f3f0e6;
+        }
+        .form-group textarea {
+            min-height: 120px; resize: vertical;
+        }
+
+        .submit-btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 100%; padding: 16px 28px; margin-top: 8px;
+            border: 1px solid rgba(156,173,146,.5);
+            border-radius: 40px;
+            background: rgba(156,173,146,.14);
+            color: #f3f0e6; font-family: "Nunito", sans-serif;
+            font-size: 12px; font-weight: 700;
+            letter-spacing: .2em; text-transform: uppercase;
+            cursor: pointer; transition: all .3s ease;
+        }
+        .submit-btn:hover {
+            background: #9cad92; border-color: #9cad92;
+            color: #0e1510; transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(156,173,146,.28);
+        }
+        .submit-btn:active { transform: translateY(0) scale(.98); }
+        .submit-btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+        .field-error {
+            font-size: 11px; color: #e07a7a; margin-top: 6px; display: none;
+        }
+        .field-error.visible { display: block; }
+
+        .toast {
+            position: fixed; bottom: 30px; left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: rgba(156,173,146,.95); color: #0e1510;
+            padding: 14px 28px; border-radius: 40px;
+            font-size: 13px; font-weight: 600; letter-spacing: .06em;
+            z-index: 9999; opacity: 0;
+            transition: all .4s cubic-bezier(0.25, 0.1, 0.25, 1);
+            pointer-events: none;
+        }
+        .toast.show {
+            opacity: 1; transform: translateX(-50%) translateY(0);
+        }
+
+        .section-divider {
+            position: relative; z-index: 5;
+            width: min(780px, calc(100% - 48px));
+            height: 1px; margin: 0 auto 40px;
+            background: rgba(243,240,230,.1);
+        }
+        footer {
+            position: relative; z-index: 5;
+            width: min(780px, calc(100% - 48px));
+            margin: 0 auto; padding: 0 0 40px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        footer span {
+            font-size: 9px; letter-spacing: .2em;
+            text-transform: uppercase; color: rgba(243,240,230,.35);
+        }
+
+        @media (max-width: 700px) {
+            .filters-grid { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 600px) {
+            header { padding: 20px 18px; }
+            .header-brand span { font-size: 9px; }
+            .hero { padding: 30px 20px 35px; }
+            .filters-section, .form-wrapper, .section-divider, footer {
+                width: calc(100% - 36px);
+            }
+            .form-card { padding: 28px 20px; }
+            footer { flex-direction: column; align-items: flex-start; gap: 10px; }
+        }
+    </style>
+    <meta name="theme-color" content="#35582d">
+    <link rel="stylesheet" href="css/site.css">
+</head>
+
+<body>
+
+    <!-- Language selector -->
+    <div class="language-selector">
+        <button class="flag-btn" data-lang="en" aria-label="Engleză">
+            <img src="assets/en.png" alt="EN">
+        </button>
+        <button class="flag-btn active" data-lang="ro" aria-label="Română">
+            <img src="assets/ro.png" alt="RO">
+        </button>
+        <button class="flag-btn" data-lang="de" aria-label="Germană">
+            <img src="assets/de.png" alt="DE">
+        </button>
+    </div>
+
+    <div class="background-glow"></div>
+    <div class="background-paws" aria-hidden="true">
+        <span class="paw" style="left: 5%; top: 18%; transform: rotate(-18deg) scale(.65);"></span>
+        <span class="paw" style="left: 28%; top: 50%; transform: rotate(14deg) scale(.5);"></span>
+        <span class="paw" style="left: 60%; top: 12%; transform: rotate(-10deg) scale(.8);"></span>
+        <span class="paw" style="left: 85%; top: 35%; transform: rotate(20deg) scale(.55);"></span>
+        <span class="paw" style="left: 10%; top: 75%; transform: rotate(8deg) scale(.6);"></span>
+        <span class="paw" style="left: 70%; top: 78%; transform: rotate(-15deg) scale(.7);"></span>
+    </div>
+
+    <header>
+        <a href="index.html" class="header-brand">
+            <img src="assets/logo.jpeg" alt="Second Life Association">
+            <span>Second Life Association</span>
+        </a>
+        <a href="index.html" class="back-link" data-i18n="back-to-map">Înapoi la Sanctuar</a>
+    </header>
+
+    <section class="hero">
+        <span class="hero-eyebrow" data-i18n="eyebrow">Avem nevoie de case de foster</span>
+        <h1 data-i18n="heading">Ne dai o <span>Mână de ajutor?</span></h1>
+        <p class="hero-description" data-i18n="subheading">Câinii noștri caută case temporare. Deschide-ți ușa pentru o perioadă și ajută-i să se pregătească pentru familia lor permanentă.</p>
+    </section>
+
+    <!-- Filters -->
+    <section class="filters-section">
+        <div class="filters-card">
+            <div class="filters-title" data-i18n="filters-title">Ce tip de câine poți găzdui pentru noi?</div>
+            <div class="filters-grid">
+                <div class="filter-group">
+                    <label for="dogType" data-i18n="label-type">Tip de câine</label>
+                    <select id="dogType" name="dogType">
+                        <option value="any" data-i18n="type-any">Oricare</option>
+                        <option value="puppy" data-i18n="type-puppy">Pui</option>
+                        <option value="adult" data-i18n="type-adult">Adult</option>
+                        <option value="senior" data-i18n="type-senior">Senior</option>
+                        <option value="special" data-i18n="type-special">Nevoi speciale</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="dogSize" data-i18n="label-size">Mărime</label>
+                    <select id="dogSize" name="dogSize">
+                        <option value="any" data-i18n="size-any">Oricare</option>
+                        <option value="small" data-i18n="size-small">Mic</option>
+                        <option value="medium" data-i18n="size-medium">Mediu</option>
+                        <option value="large" data-i18n="size-large">Mare</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="duration" data-i18n="label-duration">Cât timp poți găzdui?</label>
+                    <select id="duration" name="duration">
+                        <option value="any" data-i18n="duration-any">Flexibil</option>
+                        <option value="short" data-i18n="duration-short">1–2 săptămâni</option>
+                        <option value="medium" data-i18n="duration-medium">1–2 luni</option>
+                        <option value="long" data-i18n="duration-long">3+ luni</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Application form -->
+    <div class="form-wrapper">
+        <div class="form-card">
+            <h2 data-i18n="form-title">Aplicație Foster</h2>
+            <p class="form-sub" data-i18n="form-sub">Aplică pentru a găzdui unul dintre câinii noștri. Te vom potrivi cu un câine potrivit casei și disponibilității tale.</p>
+
+            <form id="fosterForm" novalidate>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName" data-i18n="label-first">Prenume</label>
+                        <input type="text" id="firstName" name="firstName" placeholder="Alex" required>
+                        <div class="field-error" id="errorFirst" data-i18n="error-required">Acest câmp este obligatoriu</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName" data-i18n="label-last">Nume</label>
+                        <input type="text" id="lastName" name="lastName" placeholder="Popescu" required>
+                        <div class="field-error" id="errorLast" data-i18n="error-required">Acest câmp este obligatoriu</div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email" data-i18n="label-email">E-mail</label>
+                        <input type="email" id="email" name="email" placeholder="tu@exemplu.ro" required>
+                        <div class="field-error" id="errorEmail" data-i18n="error-required">Acest câmp este obligatoriu</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone" data-i18n="label-phone">Telefon</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+40 7xx xxx xxx">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="homeType" data-i18n="label-home">Tip locuință</label>
+                    <select id="homeType" name="homeType" required>
+                        <option value="" data-i18n="opt-select">Selectează tipul locuinței</option>
+                        <option value="apartment" data-i18n="home-apartment">Apartament</option>
+                        <option value="house" data-i18n="home-house">Casă cu curte</option>
+                        <option value="house-no-yard" data-i18n="home-no-yard">Casă fără curte</option>
+                    </select>
+                    <div class="field-error" id="errorHome" data-i18n="error-required">Acest câmp este obligatoriu</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="experience" data-i18n="label-experience">Experiență cu câinii (opțional)</label>
+                    <textarea id="experience" name="experience" placeholder="Ai mai găzduit sau ai avut câini până acum?"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="message" data-i18n="label-message">Altceva ce ar trebui să știm?</label>
+                    <textarea id="message" name="message" placeholder="Alte animale, copii, program..." required></textarea>
+                    <div class="field-error" id="errorMessage" data-i18n="error-required">Acest câmp este obligatoriu</div>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <span data-i18n="btn-submit">Aplică pentru Foster</span>
+                </button>
+                    <p class="form-note" data-sla="form-note">Butonul deschide WhatsApp cu mesajul gata completat; îl trimiți tu de acolo. Folosim datele doar ca să îți răspundem despre câini și despre asociație. Nu ai WhatsApp? Scrie-ne la <a href="mailto:JingaDragos31@gmail.com">JingaDragos31@gmail.com</a>. Detalii în <a href="privacy.html">Politica de confidențialitate</a>.</p>
+            </form>
+        </div>
+    </div>
+
+    <div class="section-divider"></div>
+    <footer>
+        <span>Second Life Association</span>
+        <a class="footer-link" href="privacy.html" data-sla="privacy-link">Politica de confidențialitate</a>
+        <span data-sla="motto">Salvare • Recuperare • Adopție</span>
+        <a class="footer-anpc" href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener noreferrer" aria-label="ANPC – Soluționarea alternativă a litigiilor">
+            <img src="assets/anpc-sal.png" srcset="assets/anpc-sal.png 1x, assets/anpc-sal@2x.png 2x" alt="ANPC – Soluționarea alternativă a litigiilor" width="250" height="50">
+        </a>
+    </footer>
+
+    <div class="toast" id="toast" data-i18n="toast">S-a deschis WhatsApp. Apasă Trimite acolo ca mesajul să ajungă la noi.</div>
+
+    <script src="js/vendor/gsap.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            // Sending opens WhatsApp (js/whatsapp.js)
+
+            const form = document.getElementById("fosterForm");
+            const toast = document.getElementById("toast");
+            const submitBtn = document.getElementById("submitBtn");
+
+            form.addEventListener("submit", (e) => {
+                e.preventDefault();
+
+                document.querySelectorAll(".field-error").forEach(el => el.classList.remove("visible"));
+
+                const firstName = form.firstName.value.trim();
+                const lastName  = form.lastName.value.trim();
+                const email     = form.email.value.trim();
+                const phone     = form.phone.value.trim();
+                const homeType  = form.homeType.value;
+                const experience = form.experience.value.trim();
+                const message   = form.message.value.trim();
+
+                const dogType   = document.getElementById("dogType").value;
+                const dogSize   = document.getElementById("dogSize").value;
+                const duration  = document.getElementById("duration").value;
+
+                let valid = true;
+                if (!firstName) { document.getElementById("errorFirst").classList.add("visible"); valid = false; }
+                if (!lastName)  { document.getElementById("errorLast").classList.add("visible");  valid = false; }
+                if (!email)     { document.getElementById("errorEmail").classList.add("visible"); valid = false; }
+                if (!homeType)  { document.getElementById("errorHome").classList.add("visible");  valid = false; }
+                if (!message)   { document.getElementById("errorMessage").classList.add("visible"); valid = false; }
+
+                if (!valid) return;
+
+                // Opens WhatsApp with the filled-in fields (js/whatsapp.js).
+                // The visitor presses Send in WhatsApp; the form keeps its values.
+                window.SLA_WA.open("foster", window.SLA_WA.fields([
+                    "firstName", "lastName", "email", "phone",
+                    "dogType", "dogSize", "duration",
+                    "homeType", "experience", "message"
+                ]));
+
+                // Clear everything for the next person
+                form.reset();
+                ["dogType", "dogSize", "duration"].forEach(id => {
+                    const select = document.getElementById(id);
+                    select.value = "any";
+                    select.dispatchEvent(new Event("change", { bubbles: true }));
+                });
+
+                toast.textContent = window.SLA_WA.text("opened");
+                toast.classList.add("show");
+                setTimeout(() => toast.classList.remove("show"), 5200);
+            });
+
+            gsap.from("header", { y: -25, opacity: 0, duration: 0.9, ease: "power3.out" });
+            gsap.from(".hero > *", { y: 30, opacity: 0, duration: 0.9, stagger: 0.1, ease: "power3.out", delay: 0.1 });
+            gsap.from(".filters-card", { y: 35, opacity: 0, duration: 0.9, ease: "power3.out", delay: 0.3 });
+            gsap.from(".form-card", { y: 40, opacity: 0, duration: 1, ease: "power3.out", delay: 0.45 });
+
+            gsap.utils.toArray(".paw").forEach((paw, i) => {
+                gsap.to(paw, {
+                    y: i % 2 === 0 ? -10 : 10,
+                    rotation: `+=${i % 2 === 0 ? 4 : -4}`,
+                    duration: 3.4 + i * 0.15,
+                    repeat: -1, yoyo: true,
+                    ease: "sine.inOut", delay: i * 0.12
+                });
+            });
+        });
+    </script>
+
+    <script>
+        (function () {
+            const t = {
+                en: {
+                    "back-to-map": "Back to Sanctuary",
+                    "eyebrow": "We need foster homes",
+                    "heading": "Need a <span>Hand?</span>",
+                    "subheading": "Our dogs are looking for temporary homes. Open your doors for a while and help them get ready for their forever family.",
+                    "filters-title": "What kind of dog can you foster for us?",
+                    "label-type": "Dog type",
+                    "type-any": "Any",
+                    "type-puppy": "Puppy",
+                    "type-adult": "Adult",
+                    "type-senior": "Senior",
+                    "type-special": "Special needs",
+                    "label-size": "Dog size",
+                    "size-any": "Any",
+                    "size-small": "Small",
+                    "size-medium": "Medium",
+                    "size-large": "Large",
+                    "label-duration": "How long can you foster?",
+                    "duration-any": "Flexible",
+                    "duration-short": "1–2 weeks",
+                    "duration-medium": "1–2 months",
+                    "duration-long": "3+ months",
+                    "form-title": "Foster Application",
+                    "form-sub": "Apply to foster one of our dogs. We’ll match you with a dog that fits your home and availability.",
+                    "label-first": "First name",
+                    "label-last": "Last name",
+                    "label-email": "Email",
+                    "label-phone": "Phone",
+                    "label-home": "Home type",
+                    "opt-select": "Select home type",
+                    "home-apartment": "Apartment",
+                    "home-house": "House with yard",
+                    "home-no-yard": "House without yard",
+                    "label-experience": "Experience with dogs (optional)",
+                    "label-message": "Anything else we should know?",
+                    "error-required": "This field is required",
+                    "btn-submit": "Apply to Foster",
+                    "toast": "WhatsApp is open. Press Send there so your message reaches us."
+                },
+                ro: {
+                    "back-to-map": "Înapoi la Sanctuar",
+                    "eyebrow": "Avem nevoie de case de foster",
+                    "heading": "Ne dai o <span>Mână de ajutor?</span>",
+                    "subheading": "Câinii noștri caută case temporare. Deschide-ți ușa pentru o perioadă și ajută-i să se pregătească pentru familia lor permanentă.",
+                    "filters-title": "Ce tip de câine poți găzdui pentru noi?",
+                    "label-type": "Tip de câine",
+                    "type-any": "Oricare",
+                    "type-puppy": "Pui",
+                    "type-adult": "Adult",
+                    "type-senior": "Senior",
+                    "type-special": "Nevoi speciale",
+                    "label-size": "Mărime",
+                    "size-any": "Oricare",
+                    "size-small": "Mic",
+                    "size-medium": "Mediu",
+                    "size-large": "Mare",
+                    "label-duration": "Cât timp poți găzdui?",
+                    "duration-any": "Flexibil",
+                    "duration-short": "1–2 săptămâni",
+                    "duration-medium": "1–2 luni",
+                    "duration-long": "3+ luni",
+                    "form-title": "Aplicație Foster",
+                    "form-sub": "Aplică pentru a găzdui unul dintre câinii noștri. Te vom potrivi cu un câine potrivit casei și disponibilității tale.",
+                    "label-first": "Prenume",
+                    "label-last": "Nume",
+                    "label-email": "E-mail",
+                    "label-phone": "Telefon",
+                    "label-home": "Tip locuință",
+                    "opt-select": "Selectează tipul locuinței",
+                    "home-apartment": "Apartament",
+                    "home-house": "Casă cu curte",
+                    "home-no-yard": "Casă fără curte",
+                    "label-experience": "Experiență cu câinii (opțional)",
+                    "label-message": "Altceva ce ar trebui să știm?",
+                    "error-required": "Acest câmp este obligatoriu",
+                    "btn-submit": "Aplică pentru Foster",
+                    "toast": "S-a deschis WhatsApp. Apasă Trimite acolo ca mesajul să ajungă la noi."
+                },
+                de: {
+                    "back-to-map": "Zurück zum Tierheim",
+                    "eyebrow": "Wir brauchen Pflegeplätze",
+                    "heading": "Brauchst du eine <span>Hand?</span>",
+                    "subheading": "Unsere Hunde suchen vorübergehende Zuhause. Öffne deine Türen für eine Weile und hilf ihnen, sich auf ihre Forever-Familie vorzubereiten.",
+                    "filters-title": "Welche Art von Hund kannst du für uns aufnehmen?",
+                    "label-type": "Hundetyp",
+                    "type-any": "Beliebig",
+                    "type-puppy": "Welpe",
+                    "type-adult": "Erwachsener",
+                    "type-senior": "Senior",
+                    "type-special": "Besondere Bedürfnisse",
+                    "label-size": "Größe",
+                    "size-any": "Beliebig",
+                    "size-small": "Klein",
+                    "size-medium": "Mittel",
+                    "size-large": "Groß",
+                    "label-duration": "Wie lange kannst du pflegen?",
+                    "duration-any": "Flexibel",
+                    "duration-short": "1–2 Wochen",
+                    "duration-medium": "1–2 Monate",
+                    "duration-long": "3+ Monate",
+                    "form-title": "Pflegebewerbung",
+                    "form-sub": "Bewerbe dich, um einen unserer Hunde aufzunehmen. Wir finden einen Hund, der zu deinem Zuhause und deiner Verfügbarkeit passt.",
+                    "label-first": "Vorname",
+                    "label-last": "Nachname",
+                    "label-email": "E-Mail",
+                    "label-phone": "Telefon",
+                    "label-home": "Wohnungstyp",
+                    "opt-select": "Wohnungstyp wählen",
+                    "home-apartment": "Wohnung",
+                    "home-house": "Haus mit Garten",
+                    "home-no-yard": "Haus ohne Garten",
+                    "label-experience": "Erfahrung mit Hunden (optional)",
+                    "label-message": "Gibt es noch etwas, das wir wissen sollten?",
+                    "error-required": "Dieses Feld ist erforderlich",
+                    "btn-submit": "Zur Pflege bewerben",
+                    "toast": "WhatsApp ist geöffnet. Tippe dort auf Senden, damit uns deine Nachricht erreicht."
+                }
+            };
+
+            function translate(lang) {
+                document.querySelectorAll("[data-i18n]").forEach(el => {
+                    const key = el.getAttribute("data-i18n");
+                    if (t[lang] && t[lang][key]) el.innerHTML = t[lang][key];
+                });
+            }
+
+            document.querySelectorAll(".flag-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelector(".flag-btn.active")?.classList.remove("active");
+                    btn.classList.add("active");
+                    const lang = btn.getAttribute("data-lang");
+                    translate(lang);
+                    sessionStorage.setItem("userLanguage", lang);
+                });
+            });
+
+            const saved = sessionStorage.getItem("userLanguage") || "ro";
+            const active = document.querySelector(`.flag-btn[data-lang="${saved}"]`);
+            if (active) {
+                document.querySelector(".flag-btn.active")?.classList.remove("active");
+                active.classList.add("active");
+            }
+            translate(saved);
+        })();
+    </script>
+
+
+    <script src="js/whatsapp.js"></script>
+    <script src="js/site.js"></script>
+</body>
+</html>

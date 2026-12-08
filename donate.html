@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- Privacy: load nothing from other servers, and never tell other sites which page a visitor came from -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="no-referrer">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donează | Second Life Association</title>
+    <link rel="preload" href="fonts/manrope/manrope.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="css/fonts.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(
+                    circle at 50% 0%,
+                    #344936 0%,
+                    #18251c 35%,
+                    #080c09 75%
+                );
+            color: #f3f0e6;
+            font-family: "Nunito", sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Background */
+        .background-glow {
+            position: fixed;
+            width: 80vw;
+            height: 80vw;
+            left: 50%;
+            top: 28%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(129,158,116,.18), transparent 65%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .background-glow-secondary {
+            position: fixed;
+            width: 45vw;
+            height: 45vw;
+            right: -8%;
+            bottom: 8%;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(156,173,146,.08), transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .background-paws {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .paw {
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            opacity: .1;
+            transform-origin: center center;
+        }
+
+        .paw::before {
+            content: "";
+            position: absolute;
+            left: 20px;
+            bottom: 8px;
+            width: 30px;
+            height: 36px;
+            background: #ffffff;
+            border-radius: 48% 48% 45% 45%;
+            transform: rotate(-5deg);
+        }
+
+        .paw::after {
+            content: "";
+            position: absolute;
+            left: 4px;
+            top: 10px;
+            width: 17px;
+            height: 21px;
+            background: #ffffff;
+            border-radius: 50%;
+            box-shadow:
+                20px -7px 0 #ffffff,
+                40px 1px 0 #ffffff,
+                54px 14px 0 #ffffff;
+            transform: rotate(-18deg);
+        }
+
+        /* Header */
+        header {
+            position: relative;
+            z-index: 20;
+            width: 100%;
+            padding: 32px 45px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: #f3f0e6;
+            text-decoration: none;
+        }
+
+        .header-brand img {
+            width: 48px;
+            height: 48px;
+            object-fit: cover;
+            border-radius: 50%;
+            display: block;
+        }
+
+        .header-brand span {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+        }
+
+        .back-link {
+            color: #f3f0e6;
+            text-decoration: none;
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            opacity: .65;
+            transition: opacity .3s ease, letter-spacing .3s ease;
+        }
+
+        .back-link:hover {
+            opacity: 1;
+            letter-spacing: .28em;
+        }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            z-index: 5;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 30px 65px;
+            text-align: center;
+        }
+
+        .hero-eyebrow {
+            display: block;
+            margin-bottom: 18px;
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: .4em;
+            text-transform: uppercase;
+            color: #9cad92;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 7vw, 88px);
+            line-height: .92;
+            font-weight: 500;
+            letter-spacing: -.04em;
+            text-transform: uppercase;
+        }
+
+        .hero h1 span {
+            display: block;
+            color: #9cad92;
+        }
+
+        .hero-description {
+            max-width: 540px;
+            margin: 28px auto 0;
+            font-size: clamp(14px, 1.4vw, 16px);
+            line-height: 1.75;
+            font-weight: 300;
+            color: rgba(243,240,230,.6);
+        }
+
+        /* Donation card */
+        .donation-wrapper {
+            position: relative;
+            z-index: 5;
+            width: min(620px, calc(100% - 60px));
+            margin: 0 auto 90px;
+        }
+
+        .donation-card {
+            background: rgba(24, 35, 28, 0.65);
+            border: 1px solid rgba(243,240,230,.08);
+            border-radius: 16px;
+            padding: 42px 40px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 30px 60px rgba(0,0,0,.25);
+        }
+
+        .donation-card h2 {
+            font-size: 22px;
+            font-weight: 500;
+            letter-spacing: -.02em;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .donation-card .card-sub {
+            font-size: 13px;
+            font-weight: 300;
+            color: rgba(243,240,230,.5);
+            margin-bottom: 32px;
+            text-align: center;
+        }
+
+        /* Amount buttons */
+        .amount-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .amount-btn {
+            padding: 16px 8px;
+            border: 1px solid rgba(243,240,230,.15);
+            border-radius: 12px;
+            background: rgba(255,255,255,.03);
+            color: #f3f0e6;
+            font-family: "Nunito", sans-serif;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all .25s ease;
+        }
+
+        .amount-btn:hover {
+            border-color: rgba(156,173,146,.45);
+            background: rgba(156,173,146,.1);
+        }
+
+        .amount-btn.active {
+            border-color: #9cad92;
+            background: rgba(156,173,146,.2);
+            color: #9cad92;
+            box-shadow: 0 0 0 3px rgba(156,173,146,.12);
+        }
+
+        .custom-amount {
+            margin-bottom: 28px;
+        }
+
+        .custom-amount label {
+            display: block;
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: #9cad92;
+            margin-bottom: 10px;
+        }
+
+        .custom-input-wrap {
+            position: relative;
+        }
+
+        .custom-input-wrap span {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 16px;
+            color: rgba(243,240,230,.4);
+            pointer-events: none;
+        }
+
+        .custom-input-wrap input {
+            width: 100%;
+            background: rgba(255,255,255,.03);
+            border: 1px solid rgba(243,240,230,.12);
+            border-radius: 10px;
+            padding: 15px 18px 15px 36px;
+            color: #f3f0e6;
+            font-family: "Nunito", sans-serif;
+            font-size: 16px;
+            font-weight: 400;
+            outline: none;
+            transition: border-color .3s ease, background .3s ease, box-shadow .3s ease;
+        }
+
+        .custom-input-wrap input:focus {
+            border-color: rgba(156,173,146,.55);
+            background: rgba(156,173,146,.06);
+            box-shadow: 0 0 0 3px rgba(156,173,146,.12);
+        }
+
+        .custom-input-wrap input::placeholder {
+            color: rgba(243,240,230,.28);
+        }
+
+        /* PayPal button */
+        .paypal-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            padding: 17px 32px;
+            border: none;
+            border-radius: 40px;
+            background: #9cad92;
+            color: #0e1510;
+            font-family: "Nunito", sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background .3s ease, transform .25s ease, box-shadow .3s ease;
+        }
+
+        .paypal-btn:hover {
+            background: #b0c2a4;
+            transform: translateY(-2px);
+            box-shadow: 0 14px 32px rgba(156,173,146,.35);
+        }
+
+        .paypal-btn:active {
+            transform: translateY(0) scale(.98);
+        }
+
+        .paypal-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .secure-note {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 18px;
+            font-size: 11px;
+            font-weight: 300;
+            letter-spacing: .06em;
+            color: rgba(243,240,230,.4);
+        }
+
+        .secure-note svg {
+            width: 14px;
+            height: 14px;
+            opacity: .6;
+        }
+
+        /* Impact section */
+        .impact-section {
+            position: relative;
+            z-index: 5;
+            width: min(1180px, calc(100% - 60px));
+            margin: 0 auto 90px;
+        }
+
+        .impact-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .impact-header h2 {
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 500;
+            letter-spacing: -.03em;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .impact-header h2 span {
+            color: #9cad92;
+        }
+
+        .impact-header p {
+            max-width: 480px;
+            margin: 0 auto;
+            font-size: 15px;
+            line-height: 1.7;
+            font-weight: 300;
+            color: rgba(243,240,230,.55);
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .impact-box {
+            background: rgba(24, 35, 28, 0.55);
+            border: 1px solid rgba(243,240,230,.08);
+            border-radius: 14px;
+            padding: 36px 28px;
+            text-align: center;
+            transition: border-color .3s ease, transform .3s ease, box-shadow .3s ease;
+        }
+
+        .impact-box:hover {
+            border-color: rgba(156,173,146,.4);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0,0,0,.25);
+        }
+
+        .impact-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 22px;
+            border-radius: 50%;
+            background: rgba(156,173,146,.12);
+            border: 1px solid rgba(156,173,146,.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .impact-icon svg {
+            width: 28px;
+            height: 28px;
+            stroke: #9cad92;
+            fill: none;
+            stroke-width: 1.6;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .impact-box h3 {
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: #9cad92;
+            margin-bottom: 12px;
+        }
+
+        .impact-box p {
+            font-size: 14px;
+            line-height: 1.7;
+            font-weight: 300;
+            color: rgba(243,240,230,.62);
+        }
+
+        /* Divider + footer */
+        .section-divider {
+            position: relative;
+            z-index: 5;
+            width: min(1180px, calc(100% - 60px));
+            height: 1px;
+            margin: 0 auto 50px;
+            background: rgba(243,240,230,.1);
+        }
+
+        footer {
+            position: relative;
+            z-index: 5;
+            width: min(1180px, calc(100% - 60px));
+            margin: 0 auto;
+            padding: 0 0 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        footer span {
+            font-size: 9px;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: rgba(243,240,230,.38);
+        }
+
+        /* Mobile */
+        @media (max-width: 900px) {
+            .impact-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .amount-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 800px) {
+            header {
+                padding: 22px 20px;
+            }
+
+            .header-brand span {
+                font-size: 9px;
+            }
+
+            .hero {
+                padding: 50px 20px 50px;
+            }
+
+            .donation-wrapper {
+                width: calc(100% - 40px);
+            }
+
+            .donation-card {
+                padding: 32px 24px;
+            }
+
+            .impact-section,
+            .section-divider,
+            footer {
+                width: calc(100% - 40px);
+            }
+
+            footer {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .paw {
+                opacity: .07;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 40px;
+            }
+        }
+    </style>
+    <meta name="theme-color" content="#35582d">
+    <link rel="stylesheet" href="css/site.css">
+    <style>
+        /* ==========================================
+           WAYS TO GIVE  (PayPal · Revolut · ING)
+        ========================================== */
+        .give {
+            position: relative;
+            z-index: 5;
+            width: min(1040px, calc(100% - 60px));
+            margin: 0 auto 110px;
+        }
+
+        .give-heading {
+            text-align: center;
+            font-size: clamp(26px, 3vw, 34px);
+            font-weight: 600;
+            letter-spacing: -0.03em;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .give-sub {
+            text-align: center;
+            font-size: 16px;
+            color: var(--muted);
+            margin-bottom: 40px;
+        }
+
+        .give-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
+            gap: 20px;
+            align-items: stretch;
+        }
+
+        .give-stack {
+            display: grid;
+            grid-template-rows: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .give-card {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 30px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--r-card);
+            box-shadow: var(--shadow-card);
+            transition: translate 0.3s var(--ease-out), box-shadow 0.3s ease;
+        }
+
+        .give-card:hover {
+            translate: 0 -2px;
+            box-shadow: var(--shadow-lift);
+        }
+
+        .give-card h3 {
+            margin-top: 6px;
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+        }
+
+        .give-card p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--muted);
+            max-width: 46ch;
+        }
+
+        .give-chip {
+            display: inline-flex;
+            align-items: center;
+            height: 28px;
+            padding: 0 12px;
+            border-radius: var(--r-pill);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            color: #fff;
+        }
+
+        .give-chip--paypal { background: #003087; }
+        .give-chip--revolut { background: #191c1f; }
+        .give-chip--ing { background: #ff6200; }
+
+        .give-card .give-btn {
+            margin-top: auto;
+            width: 100%;
+            translate: 0 0;
+        }
+
+        .give-card p + .give-btn {
+            margin-top: 18px;
+        }
+
+        .give-btn svg {
+            width: 18px !important;
+            height: 18px !important;
+            fill: none !important;
+            stroke: currentColor !important;
+            transition: translate 0.3s var(--ease-out);
+        }
+
+        .give-btn:hover svg {
+            translate: 2px -2px;
+        }
+
+        /* Bank card */
+        .bank-body {
+            display: grid;
+            grid-template-columns: 210px minmax(0, 1fr);
+            gap: 26px;
+            align-items: center;
+            width: 100%;
+            flex: 1;
+            margin-top: 12px;
+        }
+
+        .bank-qr {
+            margin: 0;
+            padding: 12px;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: var(--r-media);
+        }
+
+        .bank-qr img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1;
+            image-rendering: pixelated;
+        }
+
+        .bank-details {
+            display: grid;
+            gap: 4px;
+            margin: 0;
+        }
+
+        .bank-row {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .bank-row:last-child {
+            border-bottom: 0;
+        }
+
+        .bank-row dt {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--faint);
+            margin-bottom: 4px;
+        }
+
+        .bank-row dd {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--ink);
+        }
+
+        .bank-value {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .bank-iban {
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0.02em;
+            word-break: break-word;
+        }
+
+        .copy-btn {
+            flex: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            height: 34px;
+            padding: 0 12px;
+            border: 1px solid var(--line-strong);
+            border-radius: var(--r-pill);
+            background: var(--card-2);
+            color: var(--green);
+            font: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease, scale 0.15s var(--ease-out);
+        }
+
+        .copy-btn svg {
+            width: 15px;
+            height: 15px;
+        }
+
+        .copy-btn:hover {
+            background: var(--leaf-soft);
+            border-color: var(--leaf);
+            transition-delay: var(--hover-delay);
+        }
+
+        .copy-btn:active {
+            scale: 0.96;
+        }
+
+        .copy-btn.is-copied {
+            background: var(--green);
+            border-color: var(--green);
+            color: #fff;
+        }
+
+        .give > .form-note {
+            margin-top: 26px !important;
+        }
+
+        @media (max-width: 900px) {
+            .give-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .give-stack {
+                grid-template-rows: none;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .give {
+                width: calc(100% - 40px);
+                margin-bottom: 80px;
+            }
+
+            .give-card {
+                padding: 24px 20px;
+            }
+
+            .bank-body {
+                grid-template-columns: 1fr;
+                justify-items: center;
+                gap: 14px;
+            }
+
+            .bank-qr {
+                width: min(220px, 70%);
+            }
+
+            .bank-details {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Language selector -->
+    <div class="language-selector">
+        <button class="flag-btn" data-lang="en" aria-label="Schimbă în engleză">
+            <img src="assets/en.png" alt="English">
+        </button>
+        <button class="flag-btn active" data-lang="ro" aria-label="Schimbă în română">
+            <img src="assets/ro.png" alt="Romanian">
+        </button>
+        <button class="flag-btn" data-lang="de" aria-label="Schimbă în germană">
+            <img src="assets/de.png" alt="German">
+        </button>
+    </div>
+
+    <div class="background-glow"></div>
+    <div class="background-glow-secondary"></div>
+
+    <div class="background-paws" aria-hidden="true">
+        <span class="paw" style="left: 6%; top: 15%; transform: rotate(-20deg) scale(.7);"></span>
+        <span class="paw" style="left: 20%; top: 48%; transform: rotate(15deg) scale(.55);"></span>
+        <span class="paw" style="left: 42%; top: 10%; transform: rotate(-10deg) scale(.85);"></span>
+        <span class="paw" style="left: 68%; top: 28%; transform: rotate(22deg) scale(.6);"></span>
+        <span class="paw" style="left: 88%; top: 14%; transform: rotate(-16deg) scale(.75);"></span>
+        <span class="paw" style="left: 10%; top: 72%; transform: rotate(12deg) scale(.6);"></span>
+        <span class="paw" style="left: 35%; top: 82%; transform: rotate(-24deg) scale(.7);"></span>
+        <span class="paw" style="left: 58%; top: 70%; transform: rotate(16deg) scale(.5);"></span>
+        <span class="paw" style="left: 82%; top: 78%; transform: rotate(-12deg) scale(.8);"></span>
+        <span class="paw" style="left: 95%; top: 52%; transform: rotate(8deg) scale(.55);"></span>
+    </div>
+
+    <header>
+        <a href="index.html" class="header-brand">
+            <img src="assets/logo.jpeg" alt="Second Life Association">
+            <span>Second Life Association</span>
+        </a>
+        <a href="index.html" class="back-link" data-i18n="back-to-map">Înapoi la Sanctuar</a>
+    </header>
+
+    <section class="hero">
+        <span class="hero-eyebrow" data-i18n="donate-eyebrow">Fiecare dar contează</span>
+        <h1 data-i18n="donate-heading">Susține Cățeii Noștri</h1>
+        <p class="hero-description" data-i18n="donate-subheading">Donația ta oferă hrană, îngrijire medicală și un loc sigur pentru câinii care așteaptă o casă.</p>
+    </section>
+
+    <!-- Ways to give: PayPal, Revolut, ING bank transfer -->
+    <section class="give" aria-labelledby="giveHeading">
+        <h2 id="giveHeading" class="give-heading" data-i18n="give-heading">Alege cum donezi</h2>
+        <p class="give-sub" data-i18n="give-sub">Suma o alegi tu, direct în aplicația de plată.</p>
+
+        <div class="give-grid">
+
+            <div class="give-stack">
+
+                <!-- PayPal -->
+                <article class="give-card">
+                    <span class="give-chip give-chip--paypal">PayPal</span>
+                    <h3 data-i18n="paypal-title">Card sau cont PayPal</h3>
+                    <p data-i18n="paypal-text">Plătești cu cardul sau din contul PayPal, de oriunde din lume.</p>
+                    <a class="paypal-btn give-btn" href="https://www.paypal.com/paypalme/AsociatiaSecondLife" target="_blank" rel="noopener noreferrer">
+                        <span data-i18n="paypal-btn">Donează prin PayPal</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                    </a>
+                </article>
+
+                <!-- Revolut -->
+                <article class="give-card">
+                    <span class="give-chip give-chip--revolut">Revolut</span>
+                    <h3 data-i18n="revolut-title">Instant din Revolut</h3>
+                    <p data-i18n="revolut-text">Banii ajung pe loc dacă ai Revolut; poți plăti și cu orice card.</p>
+                    <a class="paypal-btn give-btn" href="https://revolut.me/dragosa04" target="_blank" rel="noopener noreferrer">
+                        <span data-i18n="revolut-btn">Donează prin Revolut</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                    </a>
+                </article>
+
+            </div>
+
+            <!-- ING bank transfer (QR from the association's ING app) -->
+            <article class="give-card give-card--bank">
+                <span class="give-chip give-chip--ing">ING</span>
+                <h3 data-i18n="ing-title">Transfer bancar</h3>
+                <p data-i18n="ing-text">Deschide scanerul din aplicația ING și scanează codul. Din altă bancă, copiază IBAN-ul de mai jos.</p>
+
+                <div class="bank-body">
+                    <figure class="bank-qr">
+                        <img src="assets/ing-qr.svg" width="53" height="53" alt="Cod QR ING pentru donație către Asociația Second Life" data-i18n-alt="ing-qr-alt">
+                    </figure>
+
+                    <dl class="bank-details">
+                        <div class="bank-row">
+                            <dt data-i18n="ing-beneficiary">Beneficiar</dt>
+                            <dd>Asociația Second Life</dd>
+                        </div>
+                        <div class="bank-row">
+                            <dt>IBAN</dt>
+                            <dd class="bank-value">
+                                <span class="bank-iban">RO82 INGB 0000 9999 1243 2895</span>
+                                <button type="button" class="copy-btn" data-copy="RO82INGB0000999912432895" aria-label="Copiază IBAN">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg><span class="copy-label" data-i18n="copy">Copiază</span>
+                                </button>
+                            </dd>
+                        </div>
+                        <div class="bank-row">
+                            <dt data-i18n="ing-details">Detalii plată</dt>
+                            <dd class="bank-value">
+                                <span>DONAȚIE</span>
+                                <button type="button" class="copy-btn" data-copy="DONAȚIE" aria-label="Copiază detaliile plății">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg><span class="copy-label" data-i18n="copy">Copiază</span>
+                                </button>
+                            </dd>
+                        </div>
+                    </dl>
+                </div>
+            </article>
+
+        </div>
+
+        <p class="form-note" data-sla="donate-note">Plata se face direct la PayPal, Revolut sau la banca ta. Noi nu vedem și nu păstrăm datele cardului. <a href="privacy.html">Confidențialitate</a></p>
+    </section>
+
+    <!-- What donations help with -->
+    <section class="impact-section">
+        <div class="impact-header">
+            <h2 data-i18n="impact-heading">Unde ajunge darul tău</h2>
+            <p data-i18n="impact-subheading">
+                Fiecare donație este folosită direct pentru îngrijirea câinilor din sanctuarul nostru.
+            </p>
+        </div>
+
+        <div class="impact-grid">
+
+            <!-- Food -->
+            <div class="impact-box">
+                <div class="impact-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M18 8h1a4 4 0 0 1 0 8h-1"/>
+                        <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
+                        <line x1="6" y1="1" x2="6" y2="4"/>
+                        <line x1="10" y1="1" x2="10" y2="4"/>
+                        <line x1="14" y1="1" x2="14" y2="4"/>
+                    </svg>
+                </div>
+                <h3 data-i18n="impact1-title">Hrană &amp; Nutriție</h3>
+                <p data-i18n="impact1-text">Hrană de calitate, recompense și diete speciale pentru câini de toate vârstele.</p>
+            </div>
+
+            <!-- Medical -->
+            <div class="impact-box">
+                <div class="impact-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                    </svg>
+                </div>
+                <h3 data-i18n="impact2-title">Îngrijire Medicală</h3>
+                <p data-i18n="impact2-text">Vaccinări, tratamente, intervenții chirurgicale și îngrijire de urgență când este nevoie.</p>
+            </div>
+
+            <!-- Shelter -->
+            <div class="impact-box">
+                <div class="impact-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                        <polyline points="9 22 9 12 15 12 15 22"/>
+                    </svg>
+                </div>
+                <h3 data-i18n="impact3-title">Adăpost &amp; Confort</h3>
+                <p data-i18n="impact3-text">Paturi calde, cuști curate, jucării și un mediu sigur până găsesc o casă.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <footer>
+        <span>Second Life Association</span>
+        <a class="footer-link" href="privacy.html" data-sla="privacy-link">Politica de confidențialitate</a>
+        <span data-sla="motto">Salvare • Recuperare • Adopție</span>
+        <a class="footer-anpc" href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener noreferrer" aria-label="ANPC – Soluționarea alternativă a litigiilor">
+            <img src="assets/anpc-sal.png" srcset="assets/anpc-sal.png 1x, assets/anpc-sal@2x.png 2x" alt="ANPC – Soluționarea alternativă a litigiilor" width="250" height="50">
+        </a>
+    </footer>
+
+    <script src="js/vendor/gsap.min.js"></script>
+    <script src="js/vendor/ScrollTrigger.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Intro
+            gsap.from("header", {
+                y: -30,
+                opacity: 0,
+                duration: 1,
+                ease: "power3.out"
+            });
+
+            gsap.from(".hero > *", {
+                y: 40,
+                opacity: 0,
+                duration: 1,
+                stagger: 0.12,
+                ease: "power3.out",
+                delay: 0.15
+            });
+
+            gsap.from(".give-card", {
+                stagger: 0.1,
+                y: 55,
+                opacity: 0,
+                duration: 1.1,
+                ease: "power3.out",
+                delay: 0.35
+            });
+
+            gsap.from(".impact-box", {
+                y: 50,
+                opacity: 0,
+                duration: 0.9,
+                stagger: 0.12,
+                ease: "power3.out",
+                scrollTrigger: {
+                    trigger: ".impact-grid",
+                    start: "top 85%",
+                    toggleActions: "play none none reverse"
+                }
+            });
+
+            // Floating paws
+            gsap.utils.toArray(".paw").forEach((paw, i) => {
+                gsap.to(paw, {
+                    y: i % 2 === 0 ? -12 : 12,
+                    rotation: `+=${i % 2 === 0 ? 5 : -5}`,
+                    duration: 3.2 + i * 0.15,
+                    repeat: -1,
+                    yoyo: true,
+                    ease: "sine.inOut",
+                    delay: i * 0.1
+                });
+            });
+
+            gsap.to(".background-glow", {
+                scale: 1.08,
+                opacity: 0.85,
+                duration: 6,
+                repeat: -1,
+                yoyo: true,
+                ease: "sine.inOut"
+            });
+
+            // Copy IBAN / payment details
+            const COPY_TEXT = {
+                ro: ["Copiază", "Copiat"],
+                en: ["Copy", "Copied"],
+                de: ["Kopieren", "Kopiert"]
+            };
+
+            document.querySelectorAll(".copy-btn").forEach(btn => {
+                btn.addEventListener("click", async () => {
+                    const value = btn.dataset.copy;
+                    let ok = false;
+
+                    try {
+                        await navigator.clipboard.writeText(value);
+                        ok = true;
+                    } catch (e) {
+                        const area = document.createElement("textarea");
+                        area.value = value;
+                        area.setAttribute("readonly", "");
+                        area.style.position = "fixed";
+                        area.style.opacity = "0";
+                        document.body.appendChild(area);
+                        area.select();
+                        try { ok = document.execCommand("copy"); } catch (err) {}
+                        area.remove();
+                    }
+
+                    if (!ok) return;
+
+                    const words = COPY_TEXT[sessionStorage.getItem("userLanguage") || "ro"] || COPY_TEXT.ro;
+                    const label = btn.querySelector(".copy-label");
+
+                    clearTimeout(btn._reset);
+                    btn.classList.add("is-copied");
+                    label.textContent = words[1];
+
+                    btn._reset = setTimeout(() => {
+                        btn.classList.remove("is-copied");
+                        label.textContent = words[0];
+                    }, 1800);
+                });
+            });
+        });
+    </script>
+
+    <!-- Translation -->
+    <script>
+        (function () {
+            const t = {
+                en: {
+                    "give-heading": "Choose how to give",
+                    "give-sub": "You pick the amount yourself, right in the payment app.",
+                    "paypal-title": "Card or PayPal account",
+                    "paypal-text": "Pay with your card or PayPal balance, from anywhere in the world.",
+                    "paypal-btn": "Give with PayPal",
+                    "revolut-title": "Instant from Revolut",
+                    "revolut-text": "Arrives straight away if you use Revolut; any card works too.",
+                    "revolut-btn": "Give with Revolut",
+                    "ing-title": "Bank transfer",
+                    "ing-text": "Open the scanner inside the ING app and scan the code. From another bank, copy the IBAN below.",
+                    "ing-beneficiary": "Beneficiary",
+                    "ing-details": "Payment reference",
+                    "copy": "Copy",
+                    "ing-qr-alt": "ING QR code for a donation to Asociația Second Life",
+                    "impact-subheading": "Every donation goes directly to caring for the dogs in our sanctuary.",
+                    "back-to-map": "Back to Sanctuary",
+                    "donate-eyebrow": "Every gift matters",
+                    "donate-heading": "Support Our Dogs",
+                    "donate-subheading": "Your donation provides food, medical care and a safe place for dogs waiting for their forever home.",
+                    "impact-heading": "Where your gift goes",
+                    "impact1-title": "Food & Nutrition",
+                    "impact1-text": "Quality food, treats and special diets for dogs of all ages and needs.",
+                    "impact2-title": "Medical Care",
+                    "impact2-text": "Vaccinations, treatments, surgeries and emergency care when dogs need it most.",
+                    "impact3-title": "Shelter & Comfort",
+                    "impact3-text": "Warm beds, clean kennels, toys and a safe environment while they wait for home."
+                },
+                ro: {
+                    "give-heading": "Alege cum donezi",
+                    "give-sub": "Suma o alegi tu, direct în aplicația de plată.",
+                    "paypal-title": "Card sau cont PayPal",
+                    "paypal-text": "Plătești cu cardul sau din contul PayPal, de oriunde din lume.",
+                    "paypal-btn": "Donează prin PayPal",
+                    "revolut-title": "Instant din Revolut",
+                    "revolut-text": "Banii ajung pe loc dacă ai Revolut; poți plăti și cu orice card.",
+                    "revolut-btn": "Donează prin Revolut",
+                    "ing-title": "Transfer bancar",
+                    "ing-text": "Deschide scanerul din aplicația ING și scanează codul. Din altă bancă, copiază IBAN-ul de mai jos.",
+                    "ing-beneficiary": "Beneficiar",
+                    "ing-details": "Detalii plată",
+                    "copy": "Copiază",
+                    "ing-qr-alt": "Cod QR ING pentru donație către Asociația Second Life",
+                    "impact-subheading": "Fiecare donație este folosită direct pentru îngrijirea câinilor din sanctuarul nostru.",
+                    "back-to-map": "Înapoi la Sanctuar",
+                    "donate-eyebrow": "Fiecare dar contează",
+                    "donate-heading": "Susține Cățeii Noștri",
+                    "donate-subheading": "Donația ta oferă hrană, îngrijire medicală și un loc sigur pentru câinii care așteaptă o casă.",
+                    "impact-heading": "Unde ajunge darul tău",
+                    "impact1-title": "Hrană & Nutriție",
+                    "impact1-text": "Hrană de calitate, recompense și diete speciale pentru câini de toate vârstele.",
+                    "impact2-title": "Îngrijire Medicală",
+                    "impact2-text": "Vaccinări, tratamente, intervenții chirurgicale și îngrijire de urgență când este nevoie.",
+                    "impact3-title": "Adăpost & Confort",
+                    "impact3-text": "Paturi calde, cuști curate, jucării și un mediu sigur până găsesc o casă."
+                },
+                de: {
+                    "give-heading": "So kannst du spenden",
+                    "give-sub": "Den Betrag wählst du selbst, direkt in der Zahlungs-App.",
+                    "paypal-title": "Karte oder PayPal-Konto",
+                    "paypal-text": "Zahle mit Karte oder PayPal-Guthaben, von überall auf der Welt.",
+                    "paypal-btn": "Mit PayPal spenden",
+                    "revolut-title": "Sofort über Revolut",
+                    "revolut-text": "Kommt sofort an, wenn du Revolut nutzt; jede Karte geht auch.",
+                    "revolut-btn": "Mit Revolut spenden",
+                    "ing-title": "Banküberweisung",
+                    "ing-text": "Öffne den Scanner in der ING-App und scanne den Code. Von einer anderen Bank kopierst du die IBAN unten.",
+                    "ing-beneficiary": "Empfänger",
+                    "ing-details": "Verwendungszweck",
+                    "copy": "Kopieren",
+                    "ing-qr-alt": "ING-QR-Code für eine Spende an Asociația Second Life",
+                    "impact-subheading": "Jede Spende fließt direkt in die Versorgung der Hunde in unserem Tierheim.",
+                    "back-to-map": "Zurück zum Tierheim",
+                    "donate-eyebrow": "Jede Gabe zählt",
+                    "donate-heading": "Unterstütze unsere Hunde",
+                    "donate-subheading": "Deine Spende ermöglicht Futter, medizinische Versorgung und einen sicheren Ort für Hunde, die auf ihr Zuhause warten.",
+                    "impact-heading": "Wohin deine Gabe geht",
+                    "impact1-title": "Futter & Ernährung",
+                    "impact1-text": "Qualitätsfutter, Leckerlis und Spezialdiäten für Hunde jeden Alters und Bedarfs.",
+                    "impact2-title": "Medizinische Versorgung",
+                    "impact2-text": "Impfungen, Behandlungen, Operationen und Notfallversorgung, wenn Hunde sie brauchen.",
+                    "impact3-title": "Unterkunft & Komfort",
+                    "impact3-text": "Warme Betten, saubere Zwinger, Spielzeug und eine sichere Umgebung bis sie ein Zuhause finden."
+                }
+            };
+
+            function translate(lang) {
+                document.querySelectorAll("[data-i18n]").forEach(el => {
+                    const key = el.getAttribute("data-i18n");
+                    if (t[lang] && t[lang][key]) {
+                        el.innerHTML = t[lang][key];
+                    }
+                });
+                document.querySelectorAll("[data-i18n-alt]").forEach(el => {
+                    const key = el.getAttribute("data-i18n-alt");
+                    if (t[lang] && t[lang][key]) el.alt = t[lang][key];
+                });
+            }
+
+            document.querySelectorAll(".flag-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelector(".flag-btn.active")?.classList.remove("active");
+                    btn.classList.add("active");
+                    const lang = btn.getAttribute("data-lang");
+                    translate(lang);
+                    sessionStorage.setItem("userLanguage", lang);
+                });
+            });
+
+            const saved = sessionStorage.getItem("userLanguage") || "ro";
+            const active = document.querySelector(`.flag-btn[data-lang="${saved}"]`);
+            if (active) {
+                document.querySelector(".flag-btn.active")?.classList.remove("active");
+                active.classList.add("active");
+            }
+            translate(saved);
+        })();
+    </script>
+
+
+    <script src="js/site.js"></script>
+</body>
+</html>

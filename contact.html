@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- Privacy: load nothing from other servers, and never tell other sites which page a visitor came from -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="no-referrer">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Second Life Association</title>
+    <link rel="preload" href="fonts/manrope/manrope.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="css/fonts.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(
+                    circle at 50% 0%,
+                    #344936 0%,
+                    #18251c 35%,
+                    #080c09 75%
+                );
+            color: #f3f0e6;
+            font-family: "Nunito", sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Background glow */
+        .background-glow {
+            position: fixed;
+            width: 80vw;
+            height: 80vw;
+            left: 50%;
+            top: 30%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(129,158,116,.18), transparent 65%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .background-glow-secondary {
+            position: fixed;
+            width: 50vw;
+            height: 50vw;
+            right: -10%;
+            bottom: 10%;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(156,173,146,.08), transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Paws */
+        .background-paws {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .paw {
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            opacity: .1;
+            transform-origin: center center;
+        }
+
+        .paw::before {
+            content: "";
+            position: absolute;
+            left: 20px;
+            bottom: 8px;
+            width: 30px;
+            height: 36px;
+            background: #ffffff;
+            border-radius: 48% 48% 45% 45%;
+            transform: rotate(-5deg);
+        }
+
+        .paw::after {
+            content: "";
+            position: absolute;
+            left: 4px;
+            top: 10px;
+            width: 17px;
+            height: 21px;
+            background: #ffffff;
+            border-radius: 50%;
+            box-shadow:
+                20px -7px 0 #ffffff,
+                40px 1px 0 #ffffff,
+                54px 14px 0 #ffffff;
+            transform: rotate(-18deg);
+        }
+
+        /* Header */
+        header {
+            position: relative;
+            z-index: 20;
+            width: 100%;
+            padding: 32px 45px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: #f3f0e6;
+            text-decoration: none;
+        }
+
+        .header-brand img {
+            width: 48px;
+            height: 48px;
+            object-fit: cover;
+            border-radius: 50%;
+            display: block;
+        }
+
+        .header-brand span {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+        }
+
+        .back-link {
+            color: #f3f0e6;
+            text-decoration: none;
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            opacity: .65;
+            transition: opacity .3s ease, letter-spacing .3s ease;
+        }
+
+        .back-link:hover {
+            opacity: 1;
+            letter-spacing: .28em;
+        }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            z-index: 5;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 30px 70px;
+            text-align: center;
+        }
+
+        .hero-eyebrow {
+            display: block;
+            margin-bottom: 18px;
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: .4em;
+            text-transform: uppercase;
+            color: #9cad92;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 7vw, 88px);
+            line-height: .92;
+            font-weight: 500;
+            letter-spacing: -.04em;
+            text-transform: uppercase;
+        }
+
+        .hero h1 span {
+            display: block;
+            color: #9cad92;
+        }
+
+        .hero-description {
+            max-width: 520px;
+            margin: 28px auto 0;
+            font-size: clamp(14px, 1.4vw, 16px);
+            line-height: 1.75;
+            font-weight: 300;
+            color: rgba(243,240,230,.6);
+        }
+
+        /* Main layout */
+        .contact-wrapper {
+            position: relative;
+            z-index: 5;
+            width: min(1180px, calc(100% - 60px));
+            margin: 0 auto 100px;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        /* Form card */
+        .form-card {
+            background: rgba(24, 35, 28, 0.65);
+            border: 1px solid rgba(243,240,230,.08);
+            border-radius: 16px;
+            padding: 42px 40px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 30px 60px rgba(0,0,0,.25);
+        }
+
+        .form-card h2 {
+            font-size: 22px;
+            font-weight: 500;
+            letter-spacing: -.02em;
+            margin-bottom: 8px;
+        }
+
+        .form-card .form-sub {
+            font-size: 13px;
+            font-weight: 300;
+            color: rgba(243,240,230,.5);
+            margin-bottom: 32px;
+        }
+
+        .form-group {
+            position: relative;
+            margin-bottom: 26px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: #9cad92;
+            margin-bottom: 10px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            background: rgba(255,255,255,.03);
+            border: 1px solid rgba(243,240,230,.12);
+            border-radius: 10px;
+            padding: 15px 18px;
+            color: #f3f0e6;
+            font-family: "Nunito", sans-serif;
+            font-size: 15px;
+            font-weight: 300;
+            outline: none;
+            transition: border-color .3s ease, background .3s ease, box-shadow .3s ease;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(243,240,230,.28);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: rgba(156,173,146,.55);
+            background: rgba(156,173,146,.06);
+            box-shadow: 0 0 0 3px rgba(156,173,146,.12);
+        }
+
+        .form-group textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .form-group select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%239cad92' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 18px center;
+            padding-right: 42px;
+        }
+
+        .form-group select option {
+            background: #18251c;
+            color: #f3f0e6;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .submit-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            margin-top: 10px;
+            padding: 17px 32px;
+            border: 1px solid rgba(156,173,146,.55);
+            border-radius: 40px;
+            background: rgba(156,173,146,.14);
+            color: #f3f0e6;
+            font-family: "Nunito", sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background .3s ease, border-color .3s ease, color .3s ease, transform .25s ease, box-shadow .3s ease;
+        }
+
+        .submit-btn:hover {
+            background: #9cad92;
+            border-color: #9cad92;
+            color: #0e1510;
+            transform: translateY(-2px);
+            box-shadow: 0 14px 32px rgba(156,173,146,.28);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0) scale(.98);
+        }
+
+        .submit-btn svg {
+            width: 16px;
+            height: 16px;
+            transition: transform .3s ease;
+        }
+
+        .submit-btn:hover svg {
+            transform: translateX(3px);
+        }
+
+        /* Info side */
+        .info-side {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .info-card {
+            background: rgba(24, 35, 28, 0.55);
+            border: 1px solid rgba(243,240,230,.08);
+            border-radius: 14px;
+            padding: 28px 26px;
+            transition: border-color .3s ease, transform .3s ease, box-shadow .3s ease;
+        }
+
+        .info-card:hover {
+            border-color: rgba(156,173,146,.35);
+            transform: translateY(-4px);
+            box-shadow: 0 18px 40px rgba(0,0,0,.22);
+        }
+
+        .info-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: rgba(156,173,146,.12);
+            border: 1px solid rgba(156,173,146,.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+            font-size: 18px;
+            color: #9cad92;
+        }
+
+        .info-card h3 {
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: #9cad92;
+            margin-bottom: 8px;
+        }
+
+        .info-card p,
+        .info-card a {
+            font-size: 15px;
+            font-weight: 300;
+            line-height: 1.6;
+            color: rgba(243,240,230,.7);
+            text-decoration: none;
+            transition: color .25s ease;
+        }
+
+        .info-card a:hover {
+            color: #f3f0e6;
+        }
+
+        /* Hours card special */
+        .hours-list {
+            list-style: none;
+            margin-top: 6px;
+        }
+
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            font-weight: 300;
+            color: rgba(243,240,230,.65);
+            padding: 6px 0;
+            border-bottom: 1px solid rgba(243,240,230,.06);
+        }
+
+        .hours-list li:last-child {
+            border-bottom: none;
+        }
+
+        .hours-list span:last-child {
+            color: #9cad92;
+            font-weight: 400;
+        }
+
+        /* Divider + footer */
+        .section-divider {
+            position: relative;
+            z-index: 5;
+            width: min(1180px, calc(100% - 60px));
+            height: 1px;
+            margin: 0 auto 50px;
+            background: rgba(243,240,230,.1);
+        }
+
+        footer {
+            position: relative;
+            z-index: 5;
+            width: min(1180px, calc(100% - 60px));
+            margin: 0 auto;
+            padding: 0 0 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        footer span {
+            font-size: 9px;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: rgba(243,240,230,.38);
+        }
+
+        /* Success message */
+        .form-success {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .form-success.visible {
+            display: block;
+        }
+
+        .form-success .check {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 22px;
+            border-radius: 50%;
+            background: rgba(156,173,146,.15);
+            border: 1px solid rgba(156,173,146,.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: #9cad92;
+        }
+
+        .form-success h3 {
+            font-size: 22px;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .form-success p {
+            font-size: 14px;
+            font-weight: 300;
+            color: rgba(243,240,230,.55);
+            line-height: 1.6;
+        }
+
+        /* Mobile */
+        @media (max-width: 900px) {
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+                gap: 36px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 800px) {
+            header {
+                padding: 22px 20px;
+            }
+
+            .header-brand span {
+                font-size: 9px;
+            }
+
+            .hero {
+                padding: 50px 20px 55px;
+            }
+
+            .contact-wrapper {
+                width: calc(100% - 40px);
+            }
+
+            .form-card {
+                padding: 32px 24px;
+            }
+
+            .section-divider,
+            footer {
+                width: calc(100% - 40px);
+            }
+
+            footer {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .paw {
+                opacity: .07;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 40px;
+            }
+        }
+    </style>
+    <meta name="theme-color" content="#35582d">
+    <link rel="stylesheet" href="css/site.css">
+</head>
+
+<body>
+
+    <!-- Language selector -->
+    <div class="language-selector">
+        <button class="flag-btn" data-lang="en" aria-label="Schimbă în engleză">
+            <img src="assets/en.png" alt="English">
+        </button>
+        <button class="flag-btn active" data-lang="ro" aria-label="Schimbă în română">
+            <img src="assets/ro.png" alt="Romanian">
+        </button>
+        <button class="flag-btn" data-lang="de" aria-label="Schimbă în germană">
+            <img src="assets/de.png" alt="German">
+        </button>
+    </div>
+
+    <div class="background-glow"></div>
+    <div class="background-glow-secondary"></div>
+
+    <div class="background-paws" aria-hidden="true">
+        <span class="paw" style="left: 6%; top: 15%; transform: rotate(-20deg) scale(.7);"></span>
+        <span class="paw" style="left: 20%; top: 48%; transform: rotate(15deg) scale(.55);"></span>
+        <span class="paw" style="left: 42%; top: 10%; transform: rotate(-10deg) scale(.85);"></span>
+        <span class="paw" style="left: 68%; top: 28%; transform: rotate(22deg) scale(.6);"></span>
+        <span class="paw" style="left: 88%; top: 14%; transform: rotate(-16deg) scale(.75);"></span>
+        <span class="paw" style="left: 10%; top: 72%; transform: rotate(12deg) scale(.6);"></span>
+        <span class="paw" style="left: 35%; top: 82%; transform: rotate(-24deg) scale(.7);"></span>
+        <span class="paw" style="left: 58%; top: 70%; transform: rotate(18deg) scale(.5);"></span>
+        <span class="paw" style="left: 82%; top: 78%; transform: rotate(-12deg) scale(.8);"></span>
+        <span class="paw" style="left: 95%; top: 52%; transform: rotate(8deg) scale(.55);"></span>
+    </div>
+
+    <header>
+        <a href="index.html" class="header-brand">
+            <img src="assets/logo.jpeg" alt="Second Life Association">
+            <span>Second Life Association</span>
+        </a>
+        <a href="index.html" class="back-link" data-i18n="back-to-map">Înapoi la Sanctuar</a>
+    </header>
+
+    <section class="hero">
+        <span class="hero-eyebrow" data-i18n="contact-eyebrow">Suntem aici pentru tine</span>
+        <h1 data-i18n="contact-heading">Contactează-ne</h1>
+        <p class="hero-description" data-i18n="contact-subheading">Fie că vrei să adopți, să fii voluntar sau pur și simplu să ne spui bună — ne-ar plăcea să auzim de la tine.</p>
+    </section>
+
+    <div class="contact-wrapper">
+
+        <!-- Form -->
+        <div class="form-card" id="formCard">
+            <div id="formContent">
+                <h2 data-i18n="form-title">Trimite-ne un mesaj</h2>
+                <p class="form-sub" data-i18n="form-sub">Răspundem de obicei în 24 de ore.</p>
+
+                <form id="contactForm" novalidate>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name" data-i18n="label-name">Nume complet</label>
+                            <input type="text" id="name" name="name" placeholder="Numele tău" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" data-i18n="label-email">E-mail</label>
+                            <input type="email" id="email" name="email" placeholder="tu@exemplu.ro" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject" data-i18n="label-subject">Subiect</label>
+                        <select id="subject" name="subject">
+                            <option value="adoption" data-i18n="opt-adoption">Întrebare despre adopție</option>
+                            <option value="volunteer" data-i18n="opt-volunteer">Voluntariat</option>
+                            <option value="donation" data-i18n="opt-donation">Donație</option>
+                            <option value="general" data-i18n="opt-general">Întrebare generală</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message" data-i18n="label-message">Mesaj</label>
+                        <textarea id="message" name="message" placeholder="Spune-ne cum te putem ajuta..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <span data-i18n="btn-send">Trimite mesajul</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M13 6l6 6-6 6"/>
+                        </svg>
+                    </button>
+                    <p class="form-error-note" id="formSendError" data-sla="send-error" role="alert" hidden>Mesajul nu a putut fi trimis. Încearcă din nou sau scrie-ne direct la JingaDragos31@gmail.com.</p>
+                    <p class="form-note" data-sla="form-note">Butonul deschide WhatsApp cu mesajul gata completat; îl trimiți tu de acolo. Folosim datele doar ca să îți răspundem despre câini și despre asociație. Nu ai WhatsApp? Scrie-ne la <a href="mailto:JingaDragos31@gmail.com">JingaDragos31@gmail.com</a>. Detalii în <a href="privacy.html">Politica de confidențialitate</a>.</p>
+                </form>
+            </div>
+
+            <div class="form-success" id="formSuccess">
+                <div class="check">✓</div>
+                <h3 data-i18n="success-title">Aproape gata</h3>
+                <p data-i18n="success-text">S-a deschis WhatsApp cu mesajul tău. Apasă Trimite acolo și îți răspundem cât de curând posibil.</p>
+            </div>
+        </div>
+
+        <!-- Info cards -->
+        <div class="info-side">
+
+            <div class="info-card">
+                <div class="info-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></div>
+                <h3 data-i18n="info-email-title">Email</h3>
+                <a href="mailto:JingaDragos31@gmail.com">JingaDragos31@gmail.com</a>
+            </div>
+
+            <div class="info-card">
+                <div class="info-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></svg></div>
+                <h3 data-i18n="info-phone-title">Telefon</h3>
+                <a href="tel:+40757325133">0757 325 133</a>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <footer>
+        <span>Second Life Association</span>
+        <a class="footer-link" href="privacy.html" data-sla="privacy-link">Politica de confidențialitate</a>
+        <span data-sla="motto">Salvare • Recuperare • Adopție</span>
+        <a class="footer-anpc" href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener noreferrer" aria-label="ANPC – Soluționarea alternativă a litigiilor">
+            <img src="assets/anpc-sal.png" srcset="assets/anpc-sal.png 1x, assets/anpc-sal@2x.png 2x" alt="ANPC – Soluționarea alternativă a litigiilor" width="250" height="50">
+        </a>
+    </footer>
+
+    <script src="js/vendor/gsap.min.js"></script>
+    <script src="js/vendor/ScrollTrigger.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Intro animations
+            gsap.from("header", {
+                y: -30,
+                opacity: 0,
+                duration: 1,
+                ease: "power3.out"
+            });
+
+            gsap.from(".hero > *", {
+                y: 40,
+                opacity: 0,
+                duration: 1,
+                stagger: 0.12,
+                ease: "power3.out",
+                delay: 0.15
+            });
+
+            gsap.from(".form-card", {
+                y: 60,
+                opacity: 0,
+                duration: 1.1,
+                ease: "power3.out",
+                delay: 0.35
+            });
+
+            gsap.from(".info-card", {
+                y: 50,
+                opacity: 0,
+                duration: 0.9,
+                stagger: 0.1,
+                ease: "power3.out",
+                delay: 0.45
+            });
+
+            // Floating paws
+            gsap.utils.toArray(".paw").forEach((paw, i) => {
+                gsap.to(paw, {
+                    y: i % 2 === 0 ? -12 : 12,
+                    rotation: `+=${i % 2 === 0 ? 5 : -5}`,
+                    duration: 3.2 + i * 0.15,
+                    repeat: -1,
+                    yoyo: true,
+                    ease: "sine.inOut",
+                    delay: i * 0.1
+                });
+            });
+
+            // Subtle glow pulse
+            gsap.to(".background-glow", {
+                scale: 1.08,
+                opacity: 0.85,
+                duration: 6,
+                repeat: -1,
+                yoyo: true,
+                ease: "sine.inOut"
+            });
+
+            // Form submit → WhatsApp (js/whatsapp.js)
+            const form = document.getElementById("contactForm");
+            const formContent = document.getElementById("formContent");
+            const formSuccess = document.getElementById("formSuccess");
+
+            form.addEventListener("submit", (e) => {
+                e.preventDefault();
+
+                // Simple validation
+                const name = form.elements.namedItem("name").value.trim();
+                const email = form.email.value.trim();
+                const message = form.message.value.trim();
+
+                if (!name || !email || !message) {
+                    gsap.fromTo(form, { x: 0 }, {
+                        x: 8,
+                        duration: 0.08,
+                        repeat: 5,
+                        yoyo: true,
+                        ease: "power1.inOut",
+                        onComplete: () => gsap.set(form, { x: 0 })
+                    });
+                    return;
+                }
+
+                // Opens WhatsApp with the filled-in fields (js/whatsapp.js).
+                // The visitor presses Send in WhatsApp to finish.
+                window.SLA_WA.open("contact", window.SLA_WA.fields([
+                    "name", "email", "subject", "message"
+                ]));
+
+                // Clear everything for the next person
+                form.reset();
+
+                // Animate success
+                gsap.to(formContent, {
+                    opacity: 0,
+                    y: -20,
+                    duration: 0.4,
+                    ease: "power2.in",
+                    onComplete: () => {
+                        formContent.style.display = "none";
+                        formSuccess.classList.add("visible");
+                        gsap.fromTo(formSuccess, {
+                            opacity: 0,
+                            y: 25,
+                            scale: 0.96
+                        }, {
+                            opacity: 1,
+                            y: 0,
+                            scale: 1,
+                            duration: 0.6,
+                            ease: "power3.out"
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+
+    <!-- Translation engine -->
+    <script>
+        (function () {
+            const t = {
+                en: {
+                    "back-to-map": "Back to Sanctuary",
+                    "contact-eyebrow": "We're here for you",
+                    "contact-heading": "Get in Touch",
+                    "contact-subheading": "Whether you want to adopt, volunteer, or simply say hello — we’d love to hear from you.",
+                    "form-title": "Send us a message",
+                    "form-sub": "We usually reply within 24 hours.",
+                    "label-name": "Full name",
+                    "label-email": "Email",
+                    "label-subject": "Subject",
+                    "label-message": "Message",
+                    "opt-adoption": "Adoption inquiry",
+                    "opt-volunteer": "Volunteer",
+                    "opt-donation": "Donation",
+                    "opt-general": "General question",
+                    "btn-send": "Send Message",
+                    "success-title": "Almost there",
+                    "success-text": "WhatsApp opened with your message. Press Send there and we’ll get back to you as soon as possible.",
+                    "info-email-title": "Email",
+                    "info-phone-title": "Phone",
+                    "info-location-title": "Location",
+                    "info-location-text": "Strada Sanctuarului 12<br>Cluj-Napoca, Romania",
+                    "info-hours-title": "Visiting hours",
+                    "day-week": "Mon – Fri",
+                    "day-sat": "Saturday",
+                    "day-sun": "Sunday",
+                    "closed": "Closed"
+                },
+                ro: {
+                    "back-to-map": "Înapoi la Sanctuar",
+                    "contact-eyebrow": "Suntem aici pentru tine",
+                    "contact-heading": "Contactează-ne",
+                    "contact-subheading": "Fie că vrei să adopți, să fii voluntar sau pur și simplu să ne spui bună — ne-ar plăcea să auzim de la tine.",
+                    "form-title": "Trimite-ne un mesaj",
+                    "form-sub": "Răspundem de obicei în 24 de ore.",
+                    "label-name": "Nume complet",
+                    "label-email": "E-mail",
+                    "label-subject": "Subiect",
+                    "label-message": "Mesaj",
+                    "opt-adoption": "Întrebare despre adopție",
+                    "opt-volunteer": "Voluntariat",
+                    "opt-donation": "Donație",
+                    "opt-general": "Întrebare generală",
+                    "btn-send": "Trimite mesajul",
+                    "success-title": "Aproape gata",
+                    "success-text": "S-a deschis WhatsApp cu mesajul tău. Apasă Trimite acolo și îți răspundem cât de curând posibil.",
+                    "info-email-title": "Email",
+                    "info-phone-title": "Telefon",
+                    "info-location-title": "Locație",
+                    "info-location-text": "Strada Sanctuarului 12<br>Cluj-Napoca, România",
+                    "info-hours-title": "Program vizitare",
+                    "day-week": "Lun – Vin",
+                    "day-sat": "Sâmbătă",
+                    "day-sun": "Duminică",
+                    "closed": "Închis"
+                },
+                de: {
+                    "back-to-map": "Zurück zum Tierheim",
+                    "contact-eyebrow": "Wir sind für dich da",
+                    "contact-heading": "Kontakt",
+                    "contact-subheading": "Ob du adoptieren, ehrenamtlich helfen oder einfach hallo sagen möchtest — wir freuen uns von dir zu hören.",
+                    "form-title": "Schreib uns eine Nachricht",
+                    "form-sub": "Wir antworten in der Regel innerhalb von 24 Stunden.",
+                    "label-name": "Vollständiger Name",
+                    "label-email": "E-Mail",
+                    "label-email": "E-Mail",
+                    "label-subject": "Betreff",
+                    "label-message": "Nachricht",
+                    "opt-adoption": "Adoption Anfrage",
+                    "opt-volunteer": "Ehrenamt",
+                    "opt-donation": "Spende",
+                    "opt-general": "Allgemeine Frage",
+                    "btn-send": "Nachricht senden",
+                    "success-title": "Fast geschafft",
+                    "success-text": "WhatsApp wurde mit deiner Nachricht geöffnet. Tippe dort auf Senden und wir melden uns so schnell wie möglich.",
+                    "info-email-title": "E-Mail",
+                    "info-phone-title": "Telefon",
+                    "info-location-title": "Standort",
+                    "info-location-text": "Strada Sanctuarului 12<br>Cluj-Napoca, Rumänien",
+                    "info-hours-title": "Besuchszeiten",
+                    "day-week": "Mo – Fr",
+                    "day-sat": "Samstag",
+                    "day-sun": "Sonntag",
+                    "closed": "Geschlossen"
+                }
+            };
+
+            function translate(lang) {
+                document.querySelectorAll("[data-i18n]").forEach(el => {
+                    const key = el.getAttribute("data-i18n");
+                    if (t[lang] && t[lang][key]) {
+                        el.innerHTML = t[lang][key];
+                    }
+                });
+            }
+
+            document.querySelectorAll(".flag-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelector(".flag-btn.active")?.classList.remove("active");
+                    btn.classList.add("active");
+                    const lang = btn.getAttribute("data-lang");
+                    translate(lang);
+                    sessionStorage.setItem("userLanguage", lang);
+                });
+            });
+
+            const saved = sessionStorage.getItem("userLanguage") || "ro";
+            const active = document.querySelector(`.flag-btn[data-lang="${saved}"]`);
+            if (active) {
+                document.querySelector(".flag-btn.active")?.classList.remove("active");
+                active.classList.add("active");
+            }
+            translate(saved);
+        })();
+    </script>
+
+
+    <script src="js/whatsapp.js"></script>
+    <script src="js/site.js"></script>
+</body>
+</html>

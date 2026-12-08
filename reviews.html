@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- Privacy: load nothing from other servers, and never tell other sites which page a visitor came from -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="no-referrer">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recenzii | Second Life Association</title>
+    <link rel="preload" href="fonts/manrope/manrope.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="css/fonts.css">
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html {
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        html::-webkit-scrollbar { display: none; }
+        body {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        body::-webkit-scrollbar { display: none; }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 50% 0%, #344936 0%, #18251c 35%, #080c09 75%);
+            color: #f3f0e6;
+            font-family: "Nunito", sans-serif;
+            overflow-x: hidden;
+        }
+
+        .background-glow {
+            position: fixed;
+            width: 80vw; height: 80vw;
+            left: 50%; top: 25%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(129,158,116,.16), transparent 65%);
+            pointer-events: none; z-index: 0;
+        }
+
+        .background-paws {
+            position: fixed; inset: 0;
+            overflow: hidden; pointer-events: none; z-index: 1;
+        }
+
+        .paw {
+            position: absolute; width: 70px; height: 70px;
+            opacity: .09; transform-origin: center center;
+        }
+        .paw::before {
+            content: ""; position: absolute;
+            left: 20px; bottom: 8px; width: 30px; height: 36px;
+            background: #fff; border-radius: 48% 48% 45% 45%;
+            transform: rotate(-5deg);
+        }
+        .paw::after {
+            content: ""; position: absolute;
+            left: 4px; top: 10px; width: 17px; height: 21px;
+            background: #fff; border-radius: 50%;
+            box-shadow: 20px -7px 0 #fff, 40px 1px 0 #fff, 54px 14px 0 #fff;
+            transform: rotate(-18deg);
+        }
+
+        header {
+            position: relative; z-index: 20;
+            width: 100%; padding: 28px 40px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .header-brand {
+            display: flex; align-items: center; gap: 14px;
+            color: #f3f0e6; text-decoration: none;
+        }
+        .header-brand img {
+            width: 44px; height: 44px; object-fit: cover; border-radius: 50%;
+        }
+        .header-brand span {
+            font-size: 11px; font-weight: 600;
+            letter-spacing: .22em; text-transform: uppercase;
+        }
+        .back-link {
+            color: #f3f0e6; text-decoration: none;
+            font-size: 10px; font-weight: 500;
+            letter-spacing: .22em; text-transform: uppercase;
+            opacity: .6; transition: opacity .3s ease, letter-spacing .3s ease;
+        }
+        .back-link:hover { opacity: 1; letter-spacing: .28em; }
+
+        .hero {
+            position: relative; z-index: 5;
+            max-width: 700px; margin: 0 auto;
+            padding: 40px 30px 50px; text-align: center;
+        }
+        .hero-eyebrow {
+            display: block; margin-bottom: 16px;
+            font-size: 10px; font-weight: 500;
+            letter-spacing: .4em; text-transform: uppercase; color: #9cad92;
+        }
+        .hero h1 {
+            font-size: clamp(36px, 6vw, 64px);
+            line-height: .95; font-weight: 600;
+            letter-spacing: -.04em; text-transform: uppercase;
+        }
+        .hero h1 span { display: block; color: #9cad92; }
+        .hero-description {
+            max-width: 480px; margin: 22px auto 0;
+            font-size: 15px; line-height: 1.7; font-weight: 300;
+            color: rgba(243,240,230,.58);
+        }
+
+        .reviews-wrapper {
+            position: relative; z-index: 5;
+            width: min(780px, calc(100% - 48px));
+            margin: 0 auto 60px;
+        }
+
+        .review-form-card {
+            background: rgba(24, 35, 28, 0.65);
+            border: 1px solid rgba(243,240,230,.08);
+            border-radius: 16px; padding: 36px 34px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 25px 50px rgba(0,0,0,.25);
+            margin-bottom: 50px;
+        }
+        .review-form-card h2 {
+            font-size: 18px; font-weight: 600;
+            letter-spacing: -.01em; margin-bottom: 6px;
+        }
+        .form-sub {
+            font-size: 13px; font-weight: 300;
+            color: rgba(243,240,230,.45); margin-bottom: 28px;
+        }
+
+        .form-row {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 16px; margin-bottom: 18px;
+        }
+        .form-group { margin-bottom: 18px; }
+        .form-group label {
+            display: block; font-size: 10px; font-weight: 600;
+            letter-spacing: .16em; text-transform: uppercase;
+            color: #9cad92; margin-bottom: 9px;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            background: rgba(255,255,255,.03);
+            border: 1px solid rgba(243,240,230,.12);
+            border-radius: 10px; padding: 14px 16px;
+            color: #f3f0e6; font-family: "Nunito", sans-serif;
+            font-size: 15px; font-weight: 400; outline: none;
+            transition: border-color .3s ease, background .3s ease, box-shadow .3s ease;
+        }
+        .form-group input::placeholder, .form-group textarea::placeholder {
+            color: rgba(243,240,230,.28);
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: rgba(156,173,146,.5);
+            background: rgba(156,173,146,.06);
+            box-shadow: 0 0 0 3px rgba(156,173,146,.1);
+        }
+        .form-group textarea { min-height: 120px; resize: vertical; }
+
+        /* Rating – smaller paws */
+        .rating-group { margin-bottom: 26px; }
+        .rating-group label {
+            display: block; font-size: 10px; font-weight: 600;
+            letter-spacing: .16em; text-transform: uppercase;
+            color: #9cad92; margin-bottom: 12px;
+        }
+        .paw-rating { display: flex; gap: 8px; }
+
+        .paw-btn {
+            width: 38px; height: 38px;
+            border: 1px solid rgba(243,240,230,.15);
+            border-radius: 50%;
+            background: rgba(255,255,255,.03);
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: all .2s ease;
+        }
+        .paw-btn svg {
+            width: 18px; height: 18px;
+            fill: rgba(255,255,255,.28);
+            transition: fill .2s ease;
+        }
+        .paw-btn:hover, .paw-btn.active {
+            border-color: rgba(156,173,146,.55);
+            background: rgba(156,173,146,.12);
+        }
+        .paw-btn:hover svg, .paw-btn.active svg {
+            fill: #ffffff;
+        }
+
+        .rating-value {
+            margin-top: 10px; font-size: 12px;
+            color: rgba(243,240,230,.4); letter-spacing: .06em;
+        }
+
+        .submit-btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 100%; padding: 16px 28px;
+            border: 1px solid rgba(156,173,146,.5);
+            border-radius: 40px;
+            background: rgba(156,173,146,.14);
+            color: #f3f0e6; font-family: "Nunito", sans-serif;
+            font-size: 12px; font-weight: 700;
+            letter-spacing: .2em; text-transform: uppercase;
+            cursor: pointer; transition: all .3s ease;
+        }
+        .submit-btn:hover {
+            background: #9cad92; border-color: #9cad92;
+            color: #0e1510; transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(156,173,146,.28);
+        }
+        .submit-btn:active { transform: translateY(0) scale(.98); }
+        .submit-btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+        /* Feed */
+        .feed-section { margin-top: 10px; }
+        .feed-header { margin-bottom: 24px; }
+        .feed-header h2 {
+            font-size: 18px; font-weight: 600; letter-spacing: -.01em;
+        }
+
+        .reviews-feed { display: flex; flex-direction: column; gap: 16px; }
+
+        .review-card {
+            background: rgba(24, 35, 28, 0.5);
+            border: 1px solid rgba(243,240,230,.07);
+            border-radius: 12px; padding: 22px 22px 20px;
+            transition: border-color .3s ease;
+            animation: fadeInUp .5s ease;
+        }
+        .review-card:hover { border-color: rgba(156,173,146,.25); }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .review-top {
+            display: flex; align-items: center; justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        .reviewer-name {
+            font-size: 14px; font-weight: 600; letter-spacing: .02em;
+        }
+        .review-paws { display: flex; gap: 3px; }
+        .review-paws svg {
+            width: 13px; height: 13px; fill: #ffffff;
+        }
+        .review-paws svg.empty { fill: rgba(255,255,255,.2); }
+
+        .review-message {
+            font-size: 14px; line-height: 1.65; font-weight: 300;
+            color: rgba(243,240,230,.65); margin-bottom: 12px;
+        }
+        .review-date {
+            font-size: 11px; letter-spacing: .08em;
+            color: rgba(243,240,230,.3);
+        }
+        .empty-feed {
+            text-align: center; padding: 40px 20px;
+            font-size: 14px; font-weight: 300;
+            color: rgba(243,240,230,.35);
+        }
+
+        .section-divider {
+            position: relative; z-index: 5;
+            width: min(780px, calc(100% - 48px));
+            height: 1px; margin: 0 auto 40px;
+            background: rgba(243,240,230,.1);
+        }
+        footer {
+            position: relative; z-index: 5;
+            width: min(780px, calc(100% - 48px));
+            margin: 0 auto; padding: 0 0 40px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        footer span {
+            font-size: 9px; letter-spacing: .2em;
+            text-transform: uppercase; color: rgba(243,240,230,.35);
+        }
+
+        .field-error {
+            font-size: 11px; color: #e07a7a; margin-top: 6px; display: none;
+        }
+        .field-error.visible { display: block; }
+
+        .toast {
+            position: fixed; bottom: 30px; left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: rgba(156,173,146,.95); color: #0e1510;
+            padding: 14px 28px; border-radius: 40px;
+            font-size: 13px; font-weight: 600; letter-spacing: .06em;
+            z-index: 9999; opacity: 0;
+            transition: all .4s cubic-bezier(0.25, 0.1, 0.25, 1);
+            pointer-events: none;
+        }
+        .toast.show {
+            opacity: 1; transform: translateX(-50%) translateY(0);
+        }
+
+        @media (max-width: 600px) {
+            header { padding: 20px 18px; }
+            .header-brand span { font-size: 9px; }
+            .hero { padding: 30px 20px 40px; }
+            .reviews-wrapper { width: calc(100% - 36px); }
+            .review-form-card { padding: 28px 20px; }
+            .form-row { grid-template-columns: 1fr; }
+            .section-divider, footer { width: calc(100% - 36px); }
+            footer { flex-direction: column; align-items: flex-start; gap: 10px; }
+        }
+    </style>
+    <meta name="theme-color" content="#35582d">
+    <link rel="stylesheet" href="css/site.css">
+</head>
+
+<body>
+
+    <div class="language-selector">
+        <button class="flag-btn" data-lang="en" aria-label="Engleză">
+            <img src="assets/en.png" alt="EN">
+        </button>
+        <button class="flag-btn active" data-lang="ro" aria-label="Română">
+            <img src="assets/ro.png" alt="RO">
+        </button>
+        <button class="flag-btn" data-lang="de" aria-label="Germană">
+            <img src="assets/de.png" alt="DE">
+        </button>
+    </div>
+
+    <div class="background-glow"></div>
+    <div class="background-paws" aria-hidden="true">
+        <span class="paw" style="left: 5%; top: 18%; transform: rotate(-18deg) scale(.65);"></span>
+        <span class="paw" style="left: 28%; top: 50%; transform: rotate(14deg) scale(.5);"></span>
+        <span class="paw" style="left: 60%; top: 12%; transform: rotate(-10deg) scale(.8);"></span>
+        <span class="paw" style="left: 85%; top: 35%; transform: rotate(20deg) scale(.55);"></span>
+        <span class="paw" style="left: 10%; top: 75%; transform: rotate(8deg) scale(.6);"></span>
+        <span class="paw" style="left: 70%; top: 78%; transform: rotate(-15deg) scale(.7);"></span>
+    </div>
+
+    <header>
+        <a href="index.html" class="header-brand">
+            <img src="assets/logo.jpeg" alt="Second Life Association">
+            <span>Second Life Association</span>
+        </a>
+        <a href="index.html" class="back-link" data-i18n="back-to-map">Înapoi la Sanctuar</a>
+    </header>
+
+    <section class="hero">
+        <span class="hero-eyebrow" data-i18n="eyebrow">Vocea ta contează</span>
+        <h1 data-i18n="heading">Lasă o <span>Recenzie</span></h1>
+        <p class="hero-description" data-i18n="subheading">
+            Împărtășește experiența ta cu Second Life. Recenziile tale ajută viitorii adoptatori.
+        </p>
+    </section>
+
+    <div class="reviews-wrapper">
+        <div class="review-form-card">
+            <h2 data-i18n="form-title">Scrie o recenzie</h2>
+            <p class="form-sub" data-i18n="form-sub">Prenumele, numele, ratingul și mesajul sunt obligatorii.</p>
+
+            <form id="reviewForm" novalidate>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName" data-i18n="label-first">Prenume</label>
+                        <input type="text" id="firstName" name="firstName" placeholder="Alex" required>
+                        <div class="field-error" id="errorFirst" data-i18n="error-required">Acest câmp este obligatoriu</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName" data-i18n="label-last">Nume</label>
+                        <input type="text" id="lastName" name="lastName" placeholder="Popescu" required>
+                        <div class="field-error" id="errorLast" data-i18n="error-required">Acest câmp este obligatoriu</div>
+                    </div>
+                </div>
+
+                <div class="rating-group">
+                    <label data-i18n="label-rating">Ratingul tău</label>
+                    <div class="paw-rating" id="pawRating">
+                        <button type="button" class="paw-btn" data-value="1" aria-label="1 lăbuță">
+                            <svg viewBox="0 0 100 100">
+                                <path d="M50 58c-18 0-30 12-30 28 0 4 2 8 6 10 3 2 8 3 12 3h24c4 0 9-1 12-3 4-2 6-6 6-10 0-16-12-28-30-28z"/>
+                                <ellipse cx="22" cy="38" rx="11" ry="16" transform="rotate(-25 22 38)"/>
+                                <ellipse cx="40" cy="24" rx="12" ry="17"/>
+                                <ellipse cx="60" cy="24" rx="12" ry="17"/>
+                                <ellipse cx="78" cy="38" rx="11" ry="16" transform="rotate(25 78 38)"/>
+                            </svg>
+                        </button>
+                        <button type="button" class="paw-btn" data-value="2" aria-label="2 lăbuțe">
+                            <svg viewBox="0 0 100 100">
+                                <path d="M50 58c-18 0-30 12-30 28 0 4 2 8 6 10 3 2 8 3 12 3h24c4 0 9-1 12-3 4-2 6-6 6-10 0-16-12-28-30-28z"/>
+                                <ellipse cx="22" cy="38" rx="11" ry="16" transform="rotate(-25 22 38)"/>
+                                <ellipse cx="40" cy="24" rx="12" ry="17"/>
+                                <ellipse cx="60" cy="24" rx="12" ry="17"/>
+                                <ellipse cx="78" cy="38" rx="11" ry="16" transform="rotate(25 78 38)"/>
+                            </svg>
+                        </button>
+                        <button type="button" class="paw-btn" data-value="3" aria-label="3 lăbuțe">
+                            <svg viewBox="0 0 100 100">
+                                <path d="M50 58c-18 0-30 12-30 28 0 4 2 8 6 10 3 2 8 3 12 3h24c4 0 9-1 12-3 4-2 6-6 6-10 0-16-12-28-30-28z"/>
+                                <ellipse cx="22" cy="38" rx="11" ry="16" transform="rotate(-25 22 38)"/>
+                                <ellipse cx="40" cy="24" rx="12" ry="17"/>
+                                <ellipse cx="60" cy="24" rx="12" ry="17"/>
+                                <ellipse cx="78" cy="38" rx="11" ry="16" transform="rotate(25 78 38)"/>
+                            </svg>
+                        </button>
+                        <button type="button" class="paw-btn" data-value="4" aria-label="4 lăbuțe">
+                            <svg viewBox="0 0 100 100">
+                                <path d="M50 58c-18 0-30 12-30 28 0 4 2 8 6 10 3 2 8 3 12 3h24c4 0 9-1 12-3 4-2 6-6 6-10 0-16-12-28-30-28z"/>
+                                <ellipse cx="22" cy="38" rx="11" ry="16" transform="rotate(-25 22 38)"/>
+                                <ellipse cx="40" cy="24" rx="12" ry="17"/>
+                                <ellipse cx="60" cy="24" rx="12" ry="17"/>
+                                <ellipse cx="78" cy="38" rx="11" ry="16" transform="rotate(25 78 38)"/>
+                            </svg>
+                        </button>
+                        <button type="button" class="paw-btn" data-value="5" aria-label="5 lăbuțe">
+                            <svg viewBox="0 0 100 100">
+                                <path d="M50 58c-18 0-30 12-30 28 0 4 2 8 6 10 3 2 8 3 12 3h24c4 0 9-1 12-3 4-2 6-6 6-10 0-16-12-28-30-28z"/>
+                                <ellipse cx="22" cy="38" rx="11" ry="16" transform="rotate(-25 22 38)"/>
+                                <ellipse cx="40" cy="24" rx="12" ry="17"/>
+                                <ellipse cx="60" cy="24" rx="12" ry="17"/>
+                                <ellipse cx="78" cy="38" rx="11" ry="16" transform="rotate(25 78 38)"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="rating-value" id="ratingLabel" data-i18n="rating-none">Selectează un rating</div>
+                    <div class="field-error" id="errorRating" data-i18n="error-rating">Te rugăm să selectezi un rating</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="message" data-i18n="label-message">Mesajul tău</label>
+                    <textarea id="message" name="message" placeholder="Povestește-ne despre experiența ta..." required></textarea>
+                    <div class="field-error" id="errorMessage" data-i18n="error-required">Acest câmp este obligatoriu</div>
+                </div>
+
+                <div class="consent-check">
+                    <input type="checkbox" id="reviewConsent" name="consent" required>
+                    <label for="reviewConsent" data-sla="review-consent">Sunt de acord ca prenumele, numele, nota și mesajul meu să fie publicate pe acest site. Pot retrage acordul oricând. <a href="privacy.html">Detalii</a></label>
+                </div>
+                <div class="field-error consent-error" data-sla="review-consent-error">Bifează acordul pentru publicare ca să poți trimite recenzia.</div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <span data-i18n="btn-submit">Trimite recenzia</span>
+                </button>
+                <p class="form-note" data-sla="form-note">Butonul deschide WhatsApp cu mesajul gata completat; îl trimiți tu de acolo. Folosim datele doar ca să îți răspundem despre câini și despre asociație. Nu ai WhatsApp? Scrie-ne la <a href="mailto:JingaDragos31@gmail.com">JingaDragos31@gmail.com</a>. Detalii în <a href="privacy.html">Politica de confidențialitate</a>.</p>
+                <p class="form-error-note" id="formSendError" data-sla="send-error" role="alert" hidden>Mesajul nu a putut fi trimis. Încearcă din nou sau scrie-ne direct la JingaDragos31@gmail.com.</p>
+            </form>
+        </div>
+
+        <div class="feed-section">
+            <div class="feed-header">
+                <h2 data-i18n="feed-title">Recenzii</h2>
+            </div>
+            <div class="reviews-feed" id="reviewsFeed">
+                <div class="empty-feed" id="emptyFeed" data-i18n="empty">Nicio recenzie încă. Fii primul!</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-divider"></div>
+    <footer>
+        <span>Second Life Association</span>
+        <a class="footer-link" href="privacy.html" data-sla="privacy-link">Politica de confidențialitate</a>
+        <span data-sla="motto">Salvare • Recuperare • Adopție</span>
+        <a class="footer-anpc" href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener noreferrer" aria-label="ANPC – Soluționarea alternativă a litigiilor">
+            <img src="assets/anpc-sal.png" srcset="assets/anpc-sal.png 1x, assets/anpc-sal@2x.png 2x" alt="ANPC – Soluționarea alternativă a litigiilor" width="250" height="50">
+        </a>
+    </footer>
+
+    <div class="toast" id="toast" data-i18n="toast">S-a deschis WhatsApp. Apasă Trimite acolo ca recenzia să ajungă la noi.</div>
+
+    <script src="js/vendor/gsap.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const API_URL = null; // ← set your Railway endpoint here later
+
+            const PAW_SVG = `
+                <svg viewBox="0 0 100 100">
+                    <path d="M50 58c-18 0-30 12-30 28 0 4 2 8 6 10 3 2 8 3 12 3h24c4 0 9-1 12-3 4-2 6-6 6-10 0-16-12-28-30-28z"/>
+                    <ellipse cx="22" cy="38" rx="11" ry="16" transform="rotate(-25 22 38)"/>
+                    <ellipse cx="40" cy="24" rx="12" ry="17"/>
+                    <ellipse cx="60" cy="24" rx="12" ry="17"/>
+                    <ellipse cx="78" cy="38" rx="11" ry="16" transform="rotate(25 78 38)"/>
+                </svg>
+            `;
+
+            let currentRating = 0;
+            const form = document.getElementById("reviewForm");
+            const feed = document.getElementById("reviewsFeed");
+            const emptyFeed = document.getElementById("emptyFeed");
+            const toast = document.getElementById("toast");
+            const ratingLabel = document.getElementById("ratingLabel");
+            const pawBtns = document.querySelectorAll(".paw-btn");
+
+            pawBtns.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    currentRating = Number(btn.dataset.value);
+                    pawBtns.forEach(b => b.classList.toggle("active", Number(b.dataset.value) <= currentRating));
+                    const labels = {1:"1 paw",2:"2 paws",3:"3 paws",4:"4 paws",5:"5 paws"};
+                    ratingLabel.textContent = labels[currentRating] || "Select a rating";
+                    document.getElementById("errorRating").classList.remove("visible");
+                });
+                btn.addEventListener("mouseenter", () => {
+                    const val = Number(btn.dataset.value);
+                    pawBtns.forEach(b => b.classList.toggle("active", Number(b.dataset.value) <= val));
+                });
+            });
+
+            document.getElementById("pawRating").addEventListener("mouseleave", () => {
+                pawBtns.forEach(b => b.classList.toggle("active", Number(b.dataset.value) <= currentRating));
+            });
+
+            async function loadReviews() {
+                let reviews = [];
+                if (API_URL) {
+                    try {
+                        const res = await fetch(API_URL);
+                        reviews = await res.json();
+                    } catch (e) {
+                        reviews = JSON.parse(localStorage.getItem("sla_reviews") || "[]");
+                    }
+                } else {
+                    reviews = JSON.parse(localStorage.getItem("sla_reviews") || "[]");
+                }
+                renderFeed(reviews);
+            }
+
+            function renderFeed(reviews) {
+                reviews.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+                if (reviews.length === 0) {
+                    emptyFeed.style.display = "block";
+                    feed.querySelectorAll(".review-card").forEach(c => c.remove());
+                    return;
+                }
+                emptyFeed.style.display = "none";
+                feed.querySelectorAll(".review-card").forEach(c => c.remove());
+                reviews.forEach(r => feed.appendChild(createReviewCard(r)));
+            }
+
+            function createReviewCard(review) {
+                const card = document.createElement("div");
+                card.className = "review-card";
+                let paws = "";
+                for (let i = 1; i <= 5; i++) {
+                    paws += `<span class="${i <= review.rating ? "" : "empty"}">${PAW_SVG}</span>`;
+                }
+                const dateStr = new Date(review.createdAt).toLocaleDateString(undefined, {
+                    year: "numeric", month: "short", day: "numeric"
+                });
+                card.innerHTML = `
+                    <div class="review-top">
+                        <div class="reviewer-name">${escapeHTML(review.firstName)} ${escapeHTML(review.lastName)}</div>
+                        <div class="review-paws">${paws}</div>
+                    </div>
+                    <div class="review-message">${escapeHTML(review.message)}</div>
+                    <div class="review-date">${dateStr}</div>
+                `;
+                return card;
+            }
+
+            function escapeHTML(str) {
+                const d = document.createElement("div");
+                d.textContent = str;
+                return d.innerHTML;
+            }
+
+            form.addEventListener("submit", (e) => {
+                e.preventDefault();
+                document.querySelectorAll(".field-error").forEach(el => el.classList.remove("visible"));
+
+                const firstName = form.firstName.value.trim();
+                const lastName  = form.lastName.value.trim();
+                const message   = form.message.value.trim();
+                let valid = true;
+
+                if (!firstName) { document.getElementById("errorFirst").classList.add("visible"); valid = false; }
+                if (!lastName)  { document.getElementById("errorLast").classList.add("visible");  valid = false; }
+                if (!message)   { document.getElementById("errorMessage").classList.add("visible"); valid = false; }
+                if (currentRating === 0) { document.getElementById("errorRating").classList.add("visible"); valid = false; }
+                if (!valid) return;
+
+                // Opens WhatsApp with the review (js/whatsapp.js). The association
+                // reads it and publishes it; nothing is posted automatically.
+                const rows = window.SLA_WA.fields(["firstName", "lastName"]);
+                const ratingTitle = document.querySelector('.rating-group > label');
+                rows.push([
+                    ratingTitle ? ratingTitle.textContent.trim() : "Rating",
+                    "🐾".repeat(currentRating) + " (" + currentRating + "/5)",
+                    false
+                ]);
+                rows.push(...window.SLA_WA.fields(["message"]));
+                rows.push([window.SLA_WA.text("consent"), window.SLA_WA.text("yes"), false]);
+
+                window.SLA_WA.open("review", rows);
+
+                // Clear everything for the next person, including the paw rating
+                form.reset();
+                currentRating = 0;
+                pawBtns.forEach(b => b.classList.remove("active"));
+                let lang = "ro";
+                try { lang = sessionStorage.getItem("userLanguage") || "ro"; } catch (err) {}
+                ratingLabel.textContent = {
+                    ro: "Selectează un rating",
+                    en: "Select a rating",
+                    de: "Bewertung wählen"
+                }[lang] || "Selectează un rating";
+
+                toast.textContent = window.SLA_WA.text("opened");
+                toast.classList.add("show");
+                setTimeout(() => toast.classList.remove("show"), 5200);
+            });
+
+            loadReviews();
+
+            gsap.from("header", { y: -25, opacity: 0, duration: 0.9, ease: "power3.out" });
+            gsap.from(".hero > *", { y: 30, opacity: 0, duration: 0.9, stagger: 0.1, ease: "power3.out", delay: 0.1 });
+            gsap.from(".review-form-card", { y: 40, opacity: 0, duration: 1, ease: "power3.out", delay: 0.3 });
+
+            gsap.utils.toArray(".paw").forEach((paw, i) => {
+                gsap.to(paw, {
+                    y: i % 2 === 0 ? -10 : 10,
+                    rotation: `+=${i % 2 === 0 ? 4 : -4}`,
+                    duration: 3.4 + i * 0.15,
+                    repeat: -1, yoyo: true,
+                    ease: "sine.inOut", delay: i * 0.12
+                });
+            });
+        });
+    </script>
+
+    <script>
+        (function () {
+            const t = {
+                en: {
+                    "back-to-map": "Back to Sanctuary",
+                    "eyebrow": "Your voice matters",
+                    "heading": "Leave a <span>Review</span>",
+                    "subheading": "Share your experience with Second Life. Your reviews help future adopters.",
+                    "form-title": "Write a review",
+                    "form-sub": "First name, last name, rating and message are required.",
+                    "label-first": "First name",
+                    "label-last": "Last name",
+                    "label-rating": "Your rating",
+                    "label-message": "Your message",
+                    "rating-none": "Select a rating",
+                    "error-required": "This field is required",
+                    "error-rating": "Please select a rating",
+                    "btn-submit": "Send review",
+                    "feed-title": "Reviews",
+                    "empty": "No reviews yet. Be the first!",
+                    "toast": "WhatsApp is open. Press Send there so your review reaches us."
+                },
+                ro: {
+                    "back-to-map": "Înapoi la Sanctuar",
+                    "eyebrow": "Vocea ta contează",
+                    "heading": "Lasă o <span>Recenzie</span>",
+                    "subheading": "Împărtășește experiența ta cu Second Life. Recenziile tale ajută viitorii adoptatori.",
+                    "form-title": "Scrie o recenzie",
+                    "form-sub": "Prenumele, numele, ratingul și mesajul sunt obligatorii.",
+                    "label-first": "Prenume",
+                    "label-last": "Nume",
+                    "label-rating": "Ratingul tău",
+                    "label-message": "Mesajul tău",
+                    "rating-none": "Selectează un rating",
+                    "error-required": "Acest câmp este obligatoriu",
+                    "error-rating": "Te rugăm să selectezi un rating",
+                    "btn-submit": "Trimite recenzia",
+                    "feed-title": "Recenzii",
+                    "empty": "Nicio recenzie încă. Fii primul!",
+                    "toast": "S-a deschis WhatsApp. Apasă Trimite acolo ca recenzia să ajungă la noi."
+                },
+                de: {
+                    "back-to-map": "Zurück zum Tierheim",
+                    "eyebrow": "Deine Stimme zählt",
+                    "heading": "Schreib eine <span>Bewertung</span>",
+                    "subheading": "Teile deine Erfahrung mit Second Life. Deine Bewertungen helfen zukünftigen Adoptierenden.",
+                    "form-title": "Bewertung schreiben",
+                    "form-sub": "Vorname, Nachname, Bewertung und Nachricht sind erforderlich.",
+                    "label-first": "Vorname",
+                    "label-last": "Nachname",
+                    "label-rating": "Deine Bewertung",
+                    "label-message": "Deine Nachricht",
+                    "rating-none": "Bewertung wählen",
+                    "error-required": "Dieses Feld ist erforderlich",
+                    "error-rating": "Bitte wähle eine Bewertung",
+                    "btn-submit": "Bewertung senden",
+                    "feed-title": "Bewertungen",
+                    "empty": "Noch keine Bewertungen. Sei der Erste!",
+                    "toast": "WhatsApp ist geöffnet. Tippe dort auf Senden, damit uns deine Bewertung erreicht."
+                }
+            };
+
+            function translate(lang) {
+                document.querySelectorAll("[data-i18n]").forEach(el => {
+                    const key = el.getAttribute("data-i18n");
+                    if (t[lang] && t[lang][key]) el.innerHTML = t[lang][key];
+                });
+            }
+
+            document.querySelectorAll(".flag-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelector(".flag-btn.active")?.classList.remove("active");
+                    btn.classList.add("active");
+                    const lang = btn.getAttribute("data-lang");
+                    translate(lang);
+                    sessionStorage.setItem("userLanguage", lang);
+                });
+            });
+
+            const saved = sessionStorage.getItem("userLanguage") || "ro";
+            const active = document.querySelector(`.flag-btn[data-lang="${saved}"]`);
+            if (active) {
+                document.querySelector(".flag-btn.active")?.classList.remove("active");
+                active.classList.add("active");
+            }
+            translate(saved);
+        })();
+    </script>
+
+
+    <script src="js/whatsapp.js"></script>
+    <script src="js/site.js"></script>
+</body>
+</html>

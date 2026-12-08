@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- Privacy: load nothing from other servers, and never tell other sites which page a visitor came from -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="no-referrer">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Câinii noștri | Second Life Association</title>
+
+    <!-- Nunito -->
+    <link rel="preload" href="fonts/manrope/manrope.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="css/fonts.css">
+
+    <style>
+        /* =========================================================
+           RESET
+        ========================================================= */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow: hidden;
+
+            font-family: "Nunito", sans-serif;
+            color: #fff;
+
+            background:
+                linear-gradient(
+                    to bottom,
+                    #4db8ff 0%,
+                    #7ec8f5 35%,
+                    #a8dff7 60%,
+                    #c8eef8 78%,
+                    #e8f7e0 100%
+                );
+
+            user-select: none;
+            touch-action: pan-y;
+        }
+
+
+        /* =========================================================
+           COMIC BACKGROUND – ALIVE DOG SHELTER BACKYARD
+        ========================================================= */
+
+        .comic-background {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .comic-background::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                repeating-conic-gradient(
+                    from 180deg at 50% 28%,
+                    rgba(255,255,255,0.07) 0deg 8deg,
+                    transparent 8deg 18deg
+                );
+            opacity: 0.4;
+        }
+
+        .comic-background::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(circle, rgba(255,255,255,0.25) 1.2px, transparent 1.3px);
+            background-size: 14px 14px;
+            opacity: 0.12;
+        }
+
+
+        /* =========================================================
+           SHINING COMIC SUN
+        ========================================================= */
+
+        .sun {
+            position: absolute;
+            top: 7%;
+            right: 11%;
+            width: 78px;
+            height: 78px;
+            background: #ffe566;
+            border-radius: 50%;
+            border: 5px solid #1a120c;
+            box-shadow:
+                0 0 0 5px #f5d5a8,
+                0 0 35px rgba(255, 220, 80, 0.6);
+            z-index: 2;
+        }
+
+        .sun::before {
+            content: "";
+            position: absolute;
+            inset: -38px;
+            background: repeating-conic-gradient(
+                from 0deg,
+                #ffe566 0deg 12deg,
+                transparent 12deg 30deg
+            );
+            border-radius: 50%;
+            opacity: 0.55;
+            z-index: -1;
+        }
+
+        .sun::after {
+            content: "";
+            position: absolute;
+            inset: -55px;
+            background: radial-gradient(circle, rgba(255,230,100,0.35) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: -2;
+        }
+
+
+        /* =========================================================
+           TREES
+        ========================================================= */
+
+        .tree {
+            position: absolute;
+            z-index: 3;
+        }
+
+        .tree-trunk {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 18px;
+            height: 55px;
+            background: #8b5a2b;
+            border: 3px solid #1a120c;
+            border-radius: 4px;
+        }
+
+        .tree-top {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 70px;
+            background: #3d8b40;
+            border: 4px solid #1a120c;
+            border-radius: 50%;
+            box-shadow: 4px 4px 0 rgba(0,0,0,0.2);
+        }
+
+        .tree-top::before {
+            content: "";
+            position: absolute;
+            top: -18px;
+            left: 12px;
+            width: 45px;
+            height: 45px;
+            background: #4caf50;
+            border: 3px solid #1a120c;
+            border-radius: 50%;
+        }
+
+        .tree-1 { left: 4%; bottom: 22%; transform: scale(1.1); }
+        .tree-2 { right: 5%; bottom: 24%; transform: scale(0.95); }
+        .tree-3 { left: 18%; bottom: 20%; transform: scale(0.75); opacity: 0.85; }
+
+
+        /* =========================================================
+           BUSHES
+        ========================================================= */
+
+        .bush {
+            position: absolute;
+            z-index: 3;
+            background: #4caf50;
+            border: 4px solid #1a120c;
+            border-radius: 50%;
+            box-shadow: 3px 3px 0 rgba(0,0,0,0.15);
+        }
+
+        .bush::before {
+            content: "";
+            position: absolute;
+            background: #66bb6a;
+            border: 3px solid #1a120c;
+            border-radius: 50%;
+        }
+
+        .bush-1 {
+            width: 70px;
+            height: 45px;
+            bottom: 21%;
+            left: 28%;
+        }
+        .bush-1::before {
+            width: 40px;
+            height: 35px;
+            top: -12px;
+            left: 15px;
+        }
+
+        .bush-2 {
+            width: 55px;
+            height: 38px;
+            bottom: 20%;
+            right: 26%;
+        }
+        .bush-2::before {
+            width: 32px;
+            height: 28px;
+            top: -10px;
+            left: 12px;
+        }
+
+        .bush-3 {
+            width: 48px;
+            height: 32px;
+            bottom: 19%;
+            left: 72%;
+            opacity: 0.9;
+        }
+        .bush-3::before {
+            width: 28px;
+            height: 24px;
+            top: -8px;
+            left: 10px;
+        }
+
+
+        /* =========================================================
+           FENCE
+        ========================================================= */
+
+        .fence {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 17%;
+            height: 48px;
+            z-index: 4;
+        }
+
+        .fence-rail {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 10px;
+            background: #c4a35a;
+            border-top: 3px solid #1a120c;
+            border-bottom: 3px solid #1a120c;
+        }
+
+        .fence-rail.top { top: 8px; }
+        .fence-rail.bottom { bottom: 6px; }
+
+        .fence-post {
+            position: absolute;
+            bottom: 0;
+            width: 14px;
+            height: 48px;
+            background: #a67c3d;
+            border: 3px solid #1a120c;
+            border-radius: 3px;
+        }
+
+        .fence-post:nth-child(1) { left: 3%; }
+        .fence-post:nth-child(2) { left: 18%; }
+        .fence-post:nth-child(3) { left: 33%; }
+        .fence-post:nth-child(4) { left: 48%; }
+        .fence-post:nth-child(5) { left: 63%; }
+        .fence-post:nth-child(6) { left: 78%; }
+        .fence-post:nth-child(7) { left: 93%; }
+
+
+        /* =========================================================
+           GRASS
+        ========================================================= */
+
+        .grass {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 22%;
+            background:
+                linear-gradient(
+                    to top,
+                    #4a8c32 0%,
+                    #5da044 45%,
+                    #7bc45e 100%
+                );
+            border-top: 4px solid #1a120c;
+            z-index: 2;
+        }
+
+        .grass::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                radial-gradient(ellipse at 8% 70%, #3d7a28 0 7%, transparent 8%),
+                radial-gradient(ellipse at 22% 55%, #5da044 0 9%, transparent 10%),
+                radial-gradient(ellipse at 40% 80%, #3d7a28 0 8%, transparent 9%),
+                radial-gradient(ellipse at 58% 50%, #6db04a 0 10%, transparent 11%),
+                radial-gradient(ellipse at 75% 75%, #3d7a28 0 7%, transparent 8%),
+                radial-gradient(ellipse at 90% 60%, #5da044 0 9%, transparent 10%);
+            opacity: 0.55;
+        }
+
+
+        /* =========================================================
+           FADED TOYS
+        ========================================================= */
+
+        .toy {
+            position: absolute;
+            opacity: 0.28;
+            z-index: 5;
+        }
+
+        .toy-ball {
+            width: 36px;
+            height: 36px;
+            background: #ff6b6b;
+            border: 3px solid #1a120c;
+            border-radius: 50%;
+            bottom: 9%;
+            left: 14%;
+        }
+        .toy-ball::after {
+            content: "";
+            position: absolute;
+            top: 7px;
+            left: 7px;
+            width: 9px;
+            height: 9px;
+            background: rgba(255,255,255,0.55);
+            border-radius: 50%;
+        }
+
+        .toy-bone {
+            width: 50px;
+            height: 16px;
+            background: #f5d5a8;
+            border: 3px solid #1a120c;
+            border-radius: 20px;
+            bottom: 7%;
+            right: 16%;
+            transform: rotate(-18deg);
+        }
+        .toy-bone::before,
+        .toy-bone::after {
+            content: "";
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: #f5d5a8;
+            border: 3px solid #1a120c;
+            border-radius: 50%;
+            top: -5px;
+        }
+        .toy-bone::before { left: -8px; }
+        .toy-bone::after { right: -8px; }
+
+        .toy-ball-2 {
+            width: 26px;
+            height: 26px;
+            background: #4ecdc4;
+            border: 3px solid #1a120c;
+            border-radius: 50%;
+            bottom: 11%;
+            right: 9%;
+        }
+
+        .toy-frisbee {
+            width: 42px;
+            height: 12px;
+            background: #ff9f43;
+            border: 3px solid #1a120c;
+            border-radius: 50%;
+            bottom: 8%;
+            left: 38%;
+            transform: rotate(12deg);
+        }
+
+        .toy-ball-3 {
+            width: 20px;
+            height: 20px;
+            background: #feca57;
+            border: 2.5px solid #1a120c;
+            border-radius: 50%;
+            bottom: 12%;
+            left: 62%;
+        }
+
+
+        /* =========================================================
+           PAW PRINTS
+        ========================================================= */
+
+        .background-paws {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 6;
+        }
+
+        .paw {
+            position: absolute;
+            width: 72px;
+            height: 72px;
+            opacity: 0.12;
+            transform-origin: center center;
+        }
+
+        .paw::before {
+            content: "";
+            position: absolute;
+            left: 22px;
+            top: 32px;
+            width: 30px;
+            height: 34px;
+            background: #ffffff;
+            border-radius: 50% 50% 48% 48% / 58% 58%;
+        }
+
+        .paw::after {
+            content: "";
+            position: absolute;
+            left: 9px;
+            top: 13px;
+            width: 15px;
+            height: 20px;
+            background: #ffffff;
+            border-radius: 50%;
+            box-shadow:
+                16px -6px 0 #ffffff,
+                34px -3px 0 #ffffff,
+                48px 8px 0 #ffffff;
+        }
+
+
+        /* =========================================================
+           HEADER
+        ========================================================= */
+
+        header {
+            position: relative;
+            width: calc(100% - 8px);
+            max-width: 1480px;
+            height: 76px;
+            margin: 19px auto 0;
+            padding: 0 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 50;
+
+            background: linear-gradient(180deg, #1a6bb8 0%, #0c3570 100%);
+            border: 7px solid #1a120c;
+            border-radius: 22px;
+
+            box-shadow:
+                0 6px 0 #f5d5a8,
+                0 12px 0 #1a120c,
+                0 18px 0 rgba(0,0,0,0.35),
+                0 24px 32px rgba(0,0,0,0.28);
+        }
+
+
+        /* =========================================================
+           HEADER BRAND – lowered 2px (now top: -1px)
+        ========================================================= */
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #ffffff;
+            text-decoration: none;
+            position: relative;
+            top: -1px;
+            z-index: 2;
+
+            background: #f5d5a8;
+            border: 3px solid #1a120c;
+            border-radius: 11px;
+            padding: 4px 11px 4px 6px;
+            box-shadow: 3px 3px 0 #1a120c;
+        }
+
+        .header-brand img {
+            width: 30px;
+            height: 30px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid #1a120c;
+            box-shadow: 1.5px 1.5px 0 rgba(0,0,0,0.25);
+        }
+
+        .header-brand span {
+            font-size: 9px;
+            font-weight: 900;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+            color: #1a120c;
+        }
+
+
+        /* =========================================================
+           BACK BUTTON – raised 2px
+        ========================================================= */
+
+        .back-link {
+            color: #1a120c;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            padding: 10px 16px;
+            border: 4px solid #1a120c;
+            border-radius: 9px;
+            background: #f5d5a8;
+            box-shadow: 4px 4px 0 #1a120c;
+            transition: all 0.25s ease;
+            position: relative;
+            top: -2px;
+        }
+
+        .back-link:hover {
+            background: #e8b87a;
+            transform: translate(-1px, -1px);
+            box-shadow: 5px 5px 0 #1a120c;
+        }
+
+
+        /* =========================================================
+           LANGUAGE SELECTOR
+        ========================================================= */
+
+        .language-selector {
+            position: absolute !important;
+            top: 31px !important;
+            left: 50% !important;
+            transform: translateX(-50%) !important;
+            width: 190px !important;
+            height: 50px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 14px !important;
+            padding: 7px 14px !important;
+            background: rgba(255, 250, 240, 0.97) !important;
+            border: 3px solid #1a120c !important;
+            border-radius: 30px !important;
+            box-shadow: 4px 4px 0 rgba(0,0,0,0.35) !important;
+            z-index: 100000 !important;
+            backdrop-filter: blur(8px) !important;
+        }
+
+        .flag-btn {
+            flex-shrink: 0 !important;
+            width: 32px !important;
+            height: 32px !important;
+            padding: 0 !important;
+            overflow: hidden !important;
+            border-radius: 50% !important;
+            display: inline-flex !important;
+            border: 3px solid transparent !important;
+            background: none !important;
+            cursor: pointer !important;
+            align-items: center !important;
+            justify-content: center !important;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .flag-btn:hover { transform: scale(1.08); }
+
+        .flag-btn.active {
+            border-color: #1a120c !important;
+            box-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+        }
+
+        .flag-btn img {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover !important;
+            border-radius: 50%;
+        }
+
+
+        /* =========================================================
+           TITLE AREA
+        ========================================================= */
+
+        .page-title {
+            position: relative;
+            z-index: 15;
+            text-align: center;
+            padding: 27px 20px 0;
+            pointer-events: none;
+        }
+
+        .page-title .eyebrow {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 0.38em;
+            text-transform: uppercase;
+            color: #1a120c;
+            background: #f5d5a8;
+            padding: 7px 15px;
+            border: 3px solid #1a120c;
+            border-radius: 7px;
+            box-shadow: 4px 4px 0 #1a120c;
+            margin-bottom: 13px;
+        }
+
+        .page-title h1 {
+            position: relative;
+            display: block;
+            font-family: "Nunito", sans-serif;
+            font-size: clamp(38px, 5.5vw, 60px);
+            font-weight: 900;
+            letter-spacing: -0.035em;
+            line-height: 0.95;
+            text-transform: uppercase;
+            color: #ffffff;
+            -webkit-text-stroke: 3px #1a120c;
+            paint-order: stroke fill;
+            text-shadow:
+                4px 4px 0 #1a120c,
+                7px 7px 0 rgba(26,18,12,0.28);
+        }
+
+        .page-title h1 span {
+            color: #f5d5a8;
+            -webkit-text-stroke: 3px #1a120c;
+            paint-order: stroke fill;
+            text-shadow:
+                4px 4px 0 #1a120c,
+                7px 7px 0 rgba(26,18,12,0.28);
+        }
+
+
+        /* =========================================================
+           WHEEL STAGE
+        ========================================================= */
+
+        .wheel-stage {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            height: calc(100vh - 260px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 1600px;
+            overflow: visible;
+            margin-top: -2px;
+            touch-action: pan-y;
+        }
+
+        .wheel {
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+            height: 420px;
+            transform-style: preserve-3d;
+        }
+
+
+        /* =========================================================
+           DOG ITEM + CARD
+        ========================================================= */
+
+        .dog-item {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 300px;
+            height: 390px;
+            margin: -195px 0 0 -150px;
+            transform-style: preserve-3d;
+            cursor: pointer;
+            will-change: transform, opacity;
+        }
+
+        .dog-card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            border-radius: 13px;
+            background: #2a1f18;
+            border: 6px solid #1a120c;
+            outline: 4px solid #f5d5a8;
+            outline-offset: -2px;
+            box-shadow:
+                0 18px 40px rgba(0,0,0,0.45),
+                0 0 0 2px rgba(255,255,255,0.08) inset;
+            transition: outline-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .dog-item:hover .dog-card {
+            outline-color: #39ff14;
+            box-shadow:
+                0 22px 48px rgba(0,0,0,0.5),
+                0 0 0 2px rgba(57,255,20,0.35) inset,
+                0 0 28px rgba(57,255,20,0.45);
+        }
+
+        .dog-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            pointer-events: none;
+            filter: contrast(1.04) saturate(1.08);
+        }
+
+        .dog-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(18,12,8,0.82) 0%, rgba(18,12,8,0.12) 45%, transparent 65%);
+            pointer-events: none;
+        }
+
+        .dog-name {
+            position: absolute;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 4;
+            font-size: 20px;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            text-transform: uppercase;
+            color: #1a120c;
+            background: #f5d5a8;
+            padding: 7px 16px;
+            border: 3px solid #1a120c;
+            border-radius: 8px;
+            box-shadow: 4px 4px 0 #1a120c;
+            white-space: nowrap;
+        }
+
+
+        /* =========================================================
+           WOOF SPEECH BUBBLE + CLASSIC ANGLED COMIC TAIL
+        ========================================================= */
+
+        .woof-bubble {
+            position: absolute;
+            top: 18px;
+            right: 14px;
+            z-index: 5;
+            background: #fffef8;
+            color: #1a120c;
+            font-family: "Nunito", sans-serif;
+            font-size: 14px;
+            font-weight: 900;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 8px 14px;
+            border: 3px solid #1a120c;
+            border-radius: 16px;
+            box-shadow: 4px 4px 0 rgba(0,0,0,0.3);
+            opacity: 0;
+            transform: scale(0.5) translateY(8px);
+            transform-origin: bottom left;
+            transition:
+                opacity 0.28s cubic-bezier(0.34,1.4,0.64,1),
+                transform 0.28s cubic-bezier(0.34,1.4,0.64,1);
+            pointer-events: none;
+        }
+
+        /* Outer black outline — keeps the classic angled comic-bubble tail */
+        .woof-bubble::after {
+            content: "";
+            position: absolute;
+            left: 15px;
+            bottom: -13px;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 13px 16px 0 0;
+            border-color: #1a120c transparent transparent transparent;
+        }
+
+        /* Smaller cream triangle sits inside the outline so the tail reads as one piece */
+        .woof-bubble::before {
+            content: "";
+            position: absolute;
+            left: 18px;
+            bottom: -9px;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 9px 12px 0 0;
+            border-color: #fffef8 transparent transparent transparent;
+            z-index: 2;
+        }
+
+        .dog-item:hover .woof-bubble {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+
+        /* =========================================================
+           NAV ARROWS + HINT
+        ========================================================= */
+
+        .nav-arrows {
+            position: absolute;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+            display: flex;
+            gap: 18px;
+        }
+
+        .nav-btn {
+            width: 56px;
+            height: 56px;
+            border: 3px solid #1a120c;
+            border-radius: 10px;
+            background: #f5d5a8;
+            color: #1a120c;
+            font-size: 22px;
+            font-weight: 900;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 5px 5px 0 rgba(0,0,0,0.35);
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            background: #e8b87a;
+            transform: translate(-2px,-2px);
+            box-shadow: 7px 7px 0 rgba(0,0,0,0.35);
+        }
+
+        .nav-btn:active {
+            transform: translate(1px,1px);
+            box-shadow: 2px 2px 0 rgba(0,0,0,0.35);
+        }
+
+        .hint {
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 15;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: rgba(26,18,12,0.48);
+            pointer-events: none;
+        }
+
+
+        /* =========================================================
+           MOBILE
+        ========================================================= */
+
+        @media (max-width: 700px) {
+
+            header {
+                width: calc(100% - 8px);
+                height: 66px;
+                margin: 14px auto 0;
+                padding: 0 12px;
+                border-radius: 18px;
+                border-width: 6px;
+            }
+
+            .header-brand {
+                gap: 6px;
+                padding: 3px 8px 3px 5px;
+                border-radius: 9px;
+                border-width: 2.5px;
+                box-shadow: 2.5px 2.5px 0 #1a120c;
+                top: 0;
+            }
+
+            .header-brand img {
+                width: 26px;
+                height: 26px;
+                border-width: 2px;
+            }
+
+            .header-brand span {
+                font-size: 7.5px;
+                letter-spacing: 0.09em;
+            }
+
+            .back-link {
+                font-size: 8px;
+                padding: 8px 10px;
+                border-width: 3px;
+                box-shadow: 3px 3px 0 #1a120c;
+                top: -1px;
+            }
+
+            .language-selector {
+                top: 26px !important;
+                width: 175px !important;
+                height: 50px !important;
+                gap: 11px !important;
+                padding: 7px 12px !important;
+            }
+
+            .flag-btn {
+                width: 31px !important;
+                height: 31px !important;
+            }
+
+            .page-title {
+                padding: 22px 15px 0;
+            }
+
+            .page-title .eyebrow {
+                font-size: 8px;
+                padding: 6px 12px;
+                margin-bottom: 11px;
+            }
+
+            .page-title h1 {
+                font-size: 30px;
+                -webkit-text-stroke: 2.5px #1a120c;
+                text-shadow: 3px 3px 0 #1a120c, 5px 5px 0 rgba(26,18,12,0.28);
+            }
+
+            .page-title h1 span {
+                -webkit-text-stroke: 2.5px #1a120c;
+            }
+
+            .wheel-stage {
+                height: calc(100vh - 240px);
+            }
+
+            .wheel {
+                height: 340px;
+            }
+
+            .dog-item {
+                width: 230px;
+                height: 300px;
+                margin: -150px 0 0 -115px;
+            }
+
+            .dog-card {
+                border-width: 5px;
+                outline-width: 3px;
+            }
+
+            .dog-name {
+                font-size: 15px;
+                bottom: 16px;
+                padding: 6px 12px;
+                border-width: 2.5px;
+                box-shadow: 3px 3px 0 #1a120c;
+            }
+
+            .woof-bubble {
+                font-size: 12px;
+                padding: 6px 10px;
+                top: 12px;
+                right: 10px;
+            }
+
+            .nav-arrows {
+                bottom: 32px;
+            }
+
+            .nav-btn {
+                width: 50px;
+                height: 50px;
+            }
+
+            .hint {
+                font-size: 8px;
+            }
+
+            .sun {
+                width: 54px;
+                height: 54px;
+                top: 5%;
+                right: 7%;
+            }
+
+            .tree-1, .tree-2, .tree-3 {
+                transform: scale(0.7);
+            }
+        }
+    </style>
+    <meta name="theme-color" content="#35582d">
+    <link rel="stylesheet" href="css/site.css">
+
+    <style>
+        /* =====================================================
+           OUR DOGS: ONE-SCREEN LAYOUT
+           Header, title, carousel and hint always fit the
+           visible screen, on desktop, iPhone and Android.
+           (dvh follows the phone's moving address bar.)
+        ===================================================== */
+
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            display: flex !important;
+            flex-direction: column;
+            height: 100vh !important;
+            height: 100dvh !important;
+            min-height: 0 !important;
+            overflow: hidden !important;
+            overscroll-behavior: none;
+        }
+
+        body > header {
+            flex: none;
+        }
+
+        .page-title {
+            flex: none;
+            padding: clamp(16px, 4vh, 56px) 20px 0 !important;
+        }
+
+        .page-title .eyebrow {
+            margin-bottom: clamp(10px, 2vh, 22px) !important;
+        }
+
+        .page-title h1 {
+            font-size: clamp(38px, min(6.4vw, 8vh), 92px) !important;
+        }
+
+        .wheel-stage {
+            flex: 1 1 auto;
+            min-height: 0;
+            height: auto !important;
+            margin: 0 !important;
+        }
+
+        .wheel {
+            height: 100% !important;
+            max-width: none !important;
+            transform-origin: 50% 50%;
+        }
+
+        /* Arrows sit either side of the front card.
+           --card-w is the front card's on-screen width (set by the script). */
+        .nav-arrows {
+            position: absolute !important;
+            inset: 0 !important;
+            bottom: auto !important;
+            transform: none !important;
+            height: 100%;
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+            gap: calc(var(--card-w, 300px) + 2 * clamp(12px, 3vw, 28px)) !important;
+            z-index: 300 !important;
+            pointer-events: none;
+        }
+
+        .nav-arrows .nav-btn {
+            pointer-events: auto;
+            width: 48px !important;
+            height: 48px !important;
+            background: rgba(255, 253, 248, 0.88) !important;
+            box-shadow: 0 6px 18px rgba(43, 33, 22, 0.12) !important;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .nav-arrows .nav-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .hint {
+            position: static !important;
+            transform: none !important;
+            flex: none;
+            text-align: center;
+            padding: 8px 20px max(20px, env(safe-area-inset-bottom)) !important;
+        }
+
+        /* Phones and tablets: swipe instead of keys or wheel */
+        @media (hover: none) {
+            .hint {
+                visibility: hidden;
+                padding-top: 0 !important;
+            }
+        }
+
+        /* Phones held sideways and other short screens */
+        @media (max-height: 520px) {
+            :root { --header-h: 56px; }
+
+            .page-title { padding-top: 8px !important; }
+            .page-title .eyebrow { display: none !important; }
+            .page-title h1 { font-size: 28px !important; }
+            .hint { display: none !important; }
+        }
+
+        @media (max-width: 700px) {
+            .nav-arrows .nav-btn {
+                width: 44px !important;
+                height: 44px !important;
+            }
+        }
+
+        /* Keep the page exactly as wide as the screen on phones:
+           the side cards of the carousel must never widen it */
+        html {
+            overflow: hidden !important;
+            overflow: clip !important;
+            max-width: 100%;
+        }
+
+        /* Slim footer at the bottom of this one-screen page,
+           with the ANPC badge at its legal size (250 × 50) */
+        .hint {
+            padding-bottom: 6px !important;
+        }
+
+        body > footer.footer-compact {
+            position: relative;
+            z-index: 20;
+            flex: none;
+            margin: 0 auto !important;
+            padding: 10px 0 max(12px, env(safe-area-inset-bottom)) !important;
+            row-gap: 6px !important;
+        }
+
+        body > footer.footer-compact span,
+        body > footer.footer-compact .footer-link {
+            font-size: 13px !important;
+        }
+
+        @media (max-width: 720px) {
+            body > footer.footer-compact {
+                flex-direction: row !important;
+                flex-wrap: wrap !important;
+                justify-content: center !important;
+                align-items: center !important;
+                column-gap: 16px !important;
+                padding-top: 8px !important;
+            }
+
+            /* On phones only the essentials: privacy link and the badge */
+            body > footer.footer-compact > span {
+                display: none !important;
+            }
+
+            body > footer.footer-compact .footer-anpc {
+                margin: 0 !important;
+            }
+        }
+
+        @media (max-height: 520px) {
+            body > footer.footer-compact > span,
+            body > footer.footer-compact .footer-link {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- =========================================================
+         COMIC BACKGROUND – ALIVE DOG SHELTER BACKYARD
+    ========================================================= -->
+
+    <div class="comic-background">
+
+        <div class="sun"></div>
+
+        <div class="tree tree-1">
+            <div class="tree-top"></div>
+            <div class="tree-trunk"></div>
+        </div>
+        <div class="tree tree-2">
+            <div class="tree-top"></div>
+            <div class="tree-trunk"></div>
+        </div>
+        <div class="tree tree-3">
+            <div class="tree-top"></div>
+            <div class="tree-trunk"></div>
+        </div>
+
+        <div class="bush bush-1"></div>
+        <div class="bush bush-2"></div>
+        <div class="bush bush-3"></div>
+
+        <div class="fence">
+            <div class="fence-post"></div>
+            <div class="fence-post"></div>
+            <div class="fence-post"></div>
+            <div class="fence-post"></div>
+            <div class="fence-post"></div>
+            <div class="fence-post"></div>
+            <div class="fence-post"></div>
+            <div class="fence-rail top"></div>
+            <div class="fence-rail bottom"></div>
+        </div>
+
+        <div class="grass"></div>
+
+        <div class="toy toy-ball"></div>
+        <div class="toy toy-bone"></div>
+        <div class="toy toy-ball-2"></div>
+        <div class="toy toy-frisbee"></div>
+        <div class="toy toy-ball-3"></div>
+
+    </div>
+
+
+    <!-- =========================================================
+         LANGUAGE SELECTOR
+    ========================================================= -->
+
+    <div
+        class="language-selector"
+    >
+        <button class="flag-btn" data-lang="en" aria-label="Engleză">
+            <img src="assets/en.png" alt="EN">
+        </button>
+        <button class="flag-btn active" data-lang="ro" aria-label="Română">
+            <img src="assets/ro.png" alt="RO">
+        </button>
+        <button class="flag-btn" data-lang="de" aria-label="Germană">
+            <img src="assets/de.png" alt="DE">
+        </button>
+    </div>
+
+
+    <!-- =========================================================
+         PAW PRINTS
+    ========================================================= -->
+
+    <div class="background-paws" aria-hidden="true">
+        <span class="paw" style="left:4%; top:18%; transform:rotate(-22deg) scale(.72);"></span>
+        <span class="paw" style="left:19%; top:48%; transform:rotate(17deg) scale(.55);"></span>
+        <span class="paw" style="left:47%; top:17%; transform:rotate(-15deg) scale(.75);"></span>
+        <span class="paw" style="left:76%; top:22%; transform:rotate(23deg) scale(.58);"></span>
+        <span class="paw" style="left:91%; top:47%; transform:rotate(-14deg) scale(.62);"></span>
+        <span class="paw" style="left:7%; top:73%; transform:rotate(14deg) scale(.62);"></span>
+        <span class="paw" style="left:29%; top:79%; transform:rotate(-18deg) scale(.5);"></span>
+        <span class="paw" style="left:69%; top:72%; transform:rotate(18deg) scale(.7);"></span>
+    </div>
+
+
+    <!-- =========================================================
+         HEADER
+    ========================================================= -->
+
+    <header>
+        <a href="index.html" class="header-brand">
+            <img src="assets/logo.jpeg" alt="Second Life Association">
+            <span>Second Life Association</span>
+        </a>
+
+        <a href="index.html" class="back-link" data-i18n="back-to-map">Înapoi la Sanctuar</a>
+    </header>
+
+
+    <!-- =========================================================
+         PAGE TITLE
+    ========================================================= -->
+
+    <div class="page-title">
+        <span class="eyebrow" data-i18n="eyebrow">Cunoaște-i</span>
+        <h1 data-i18n="title">Cățeii <span>Noștri</span></h1>
+    </div>
+
+
+    <!-- =========================================================
+         DOG CAROUSEL
+    ========================================================= -->
+
+    <div class="wheel-stage" id="wheelStage">
+        <div class="wheel" id="wheel"></div>
+
+        <div class="nav-arrows">
+            <button class="nav-btn" id="prevBtn" type="button" aria-label="Câinele anterior">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+            </button>
+            <button class="nav-btn" id="nextBtn" type="button" aria-label="Câinele următor">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+            </button>
+        </div>
+    </div>
+
+
+    <!-- =========================================================
+         NAVIGATION
+    ========================================================= -->
+
+
+
+    <div class="hint" data-i18n="hint">Folosește ← → sau scroll</div>
+
+    <footer class="footer-compact">
+        <span>Second Life Association</span>
+        <span data-sla="motto">Salvare • Recuperare • Adopție</span>
+        <a class="footer-link" href="privacy.html" data-sla="privacy-link">Politica de confidențialitate</a>
+        <a class="footer-anpc" href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener noreferrer" aria-label="ANPC – Soluționarea alternativă a litigiilor">
+            <img src="assets/anpc-sal.png" srcset="assets/anpc-sal.png 1x, assets/anpc-sal@2x.png 2x" alt="ANPC – Soluționarea alternativă a litigiilor" width="250" height="50">
+        </a>
+    </footer>
+
+
+    <!-- =========================================================
+         GSAP
+    ========================================================= -->
+
+    <script src="js/vendor/gsap.min.js"></script>
+
+
+    <!-- =========================================================
+         DOG CAROUSEL SCRIPT
+    ========================================================= -->
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const dogs = [
+                { name: "Wolf",   img: "assets/wolf.jpeg" },
+                { name: "Fold",   img: "assets/fold.jpeg" },
+                { name: "Lili",   img: "assets/lili.jpeg" },
+                { name: "Ariel",  img: "assets/ariel.jpeg" },
+                { name: "Blanca", img: "assets/blanca.jpeg" },
+                { name: "Lisa",   img: "assets/lisa.jpeg" },
+                { name: "Sonia",  img: "assets/sonia.jpeg" },
+                { name: "Julie",  img: "assets/julie.jpeg" },
+                { name: "Mara",   img: "assets/mara.jpeg" },
+                { name: "Nelly",  img: "assets/nelly.jpeg" },
+                { name: "Laica",  img: "assets/laica.jpeg" },
+                { name: "Copo",   img: "assets/copo.jpeg" },
+                { name: "Lilith", img: "assets/lilith.jpeg" }
+            ];
+
+            const wheel = document.getElementById("wheel");
+            const wheelStage = document.getElementById("wheelStage");
+            const total = dogs.length;
+            let current = 0;
+            let isAnimating = false;
+
+            dogs.forEach((dog, i) => {
+                const item = document.createElement("div");
+                item.className = "dog-item";
+                item.innerHTML = `
+                    <div class="dog-card">
+                        <img src="${dog.img}" alt="${dog.name}" draggable="false">
+                        <div class="dog-name">${dog.name}</div>
+                        <div class="woof-bubble">Woof!</div>
+                    </div>
+                `;
+
+                item.addEventListener("click", () => {
+                    if (i !== current) goTo(i);
+                });
+
+                wheel.appendChild(item);
+            });
+
+            const items = wheel.querySelectorAll(".dog-item");
+
+            function updatePositions(animate = true) {
+                const isMobile = window.innerWidth < 700;
+                const radius = isMobile ? 320 : 460;
+
+                items.forEach((item, i) => {
+                    let offset = i - current;
+                    if (offset > total / 2) offset -= total;
+                    if (offset < -total / 2) offset += total;
+                    const absOffset = Math.abs(offset);
+
+                    if (offset === 0) {
+                        const transform = `translateX(0px) translateZ(180px) rotateY(0deg) scale(1)`;
+                        if (animate) {
+                            gsap.to(item, {
+                                duration: 0.75,
+                                ease: "power3.out",
+                                css: { transform, opacity: 1, zIndex: 200 }
+                            });
+                        } else {
+                            gsap.set(item, { transform, opacity: 1, zIndex: 200 });
+                        }
+                        return;
+                    }
+
+                    const angle = offset * (Math.PI / (total * 0.55));
+                    const x = Math.sin(angle) * radius;
+                    const z = Math.cos(angle) * radius - radius;
+                    const scale = Math.max(0.42, 0.85 - absOffset * 0.18);
+                    const opacity = Math.max(0.18, 0.7 - absOffset * 0.22);
+                    const rotY = offset * -28;
+                    const transform = `translateX(${x}px) translateZ(${z}px) rotateY(${rotY}deg) scale(${scale})`;
+
+                    if (animate) {
+                        gsap.to(item, {
+                            duration: 0.75,
+                            ease: "power3.out",
+                            css: { transform, opacity, zIndex: 100 - absOffset * 10 }
+                        });
+                    } else {
+                        gsap.set(item, { transform, opacity, zIndex: 100 - absOffset * 10 });
+                    }
+                });
+            }
+
+            function goTo(index) {
+                if (isAnimating) return;
+                isAnimating = true;
+                current = (index + total) % total;
+                updatePositions(true);
+                setTimeout(() => { isAnimating = false; }, 780);
+            }
+
+            function next() { goTo(current + 1); }
+            function prev() { goTo(current - 1); }
+
+            document.getElementById("nextBtn").addEventListener("click", next);
+            document.getElementById("prevBtn").addEventListener("click", prev);
+
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "ArrowRight") next();
+                if (e.key === "ArrowLeft") prev();
+            });
+
+            let wheelTimeout;
+            document.addEventListener("wheel", (e) => {
+                e.preventDefault();
+                clearTimeout(wheelTimeout);
+                wheelTimeout = setTimeout(() => {
+                    if (e.deltaY > 0) next();
+                    else prev();
+                }, 40);
+            }, { passive: false });
+
+            let touchStartX = 0, touchStartY = 0, touchEndX = 0, touchEndY = 0;
+            const minSwipeDistance = 50;
+
+            wheelStage.addEventListener("touchstart", (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+                touchStartY = e.changedTouches[0].screenY;
+            }, { passive: true });
+
+            wheelStage.addEventListener("touchend", (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                touchEndY = e.changedTouches[0].screenY;
+                handleSwipe();
+            }, { passive: true });
+
+            function handleSwipe() {
+                const diffX = touchEndX - touchStartX;
+                const diffY = touchEndY - touchStartY;
+                if (Math.abs(diffX) < minSwipeDistance) return;
+                if (Math.abs(diffX) < Math.abs(diffY)) return;
+                if (diffX < 0) next();
+                else prev();
+            }
+
+            // Fit the carousel into the space between title and hint
+            const isMobileWidth = () => window.innerWidth < 700;
+
+            function fitStage() {
+                const cardW = isMobileWidth() ? 230 : 300;
+                const cardH = isMobileWidth() ? 300 : 390;
+                const arrows = isMobileWidth() ? 2 * (44 + 12) : 2 * (48 + 28);
+                const room = wheelStage.getBoundingClientRect();
+                const scale = Math.min(
+                    1,
+                    (room.height - 24) / cardH,
+                    (room.width - arrows - 16) / cardW
+                );
+                const s = Math.max(0.4, scale);
+                wheel.style.scale = String(s);
+                wheelStage.style.setProperty("--card-w", (cardW * s) + "px");
+            }
+
+            fitStage();
+            window.addEventListener("resize", fitStage);
+            window.addEventListener("orientationchange", () => setTimeout(fitStage, 250));
+
+            updatePositions(false);
+
+            gsap.from("header", { y: -25, opacity: 0, duration: 0.9, ease: "power3.out" });
+            gsap.from(".page-title > *", { y: 30, opacity: 0, duration: 0.9, stagger: 0.1, ease: "power3.out", delay: 0.1 });
+            gsap.from(".nav-arrows", { y: 20, opacity: 0, duration: 0.8, ease: "power3.out", delay: 0.5 });
+            gsap.from(".hint", { opacity: 0, duration: 1, delay: 1.2 });
+
+
+            window.addEventListener("resize", () => updatePositions(false));
+        });
+    </script>
+
+
+    <!-- =========================================================
+         TRANSLATIONS
+    ========================================================= -->
+
+    <script>
+        (function () {
+            const translations = {
+                en: {
+                    "back-to-map": "Back to Sanctuary",
+                    "eyebrow": "Meet them",
+                    "title": "Our <span>Dogs</span>",
+                    "hint": "Use ← → or scroll"
+                },
+                ro: {
+                    "back-to-map": "Înapoi la Sanctuar",
+                    "eyebrow": "Cunoaște-i",
+                    "title": "Cățeii <span>Noștri</span>",
+                    "hint": "Folosește ← → sau scroll"
+                },
+                de: {
+                    "back-to-map": "Zurück zum Tierheim",
+                    "eyebrow": "Lerne sie kennen",
+                    "title": "Unsere <span>Hunde</span>",
+                    "hint": "Nutze ← → oder Scrollen"
+                }
+            };
+
+            function translatePage(lang) {
+                document.querySelectorAll("[data-i18n]").forEach((el) => {
+                    const key = el.getAttribute("data-i18n");
+                    if (translations[lang] && translations[lang][key]) {
+                        el.innerHTML = translations[lang][key];
+                    }
+                });
+            }
+
+            document.querySelectorAll(".flag-btn").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    document.querySelector(".flag-btn.active")?.classList.remove("active");
+                    btn.classList.add("active");
+                    const lang = btn.getAttribute("data-lang");
+                    translatePage(lang);
+                    sessionStorage.setItem("userLanguage", lang);
+                });
+            });
+
+            const saved = sessionStorage.getItem("userLanguage") || "ro";
+            const activeFlag = document.querySelector(`.flag-btn[data-lang="${saved}"]`);
+            if (activeFlag) {
+                document.querySelector(".flag-btn.active")?.classList.remove("active");
+                activeFlag.classList.add("active");
+            }
+            translatePage(saved);
+        })();
+    </script>
+
+
+    <script src="js/site.js"></script>
+</body>
+
+</html>
