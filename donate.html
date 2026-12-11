@@ -792,6 +792,49 @@
             color: #fff;
         }
 
+        /* Formular 230 card: full width under the donation cards */
+        .give-card--tax {
+            margin-top: 20px;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: 28px;
+        }
+
+        .give-card--tax .tax-text {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .give-card--tax p {
+            max-width: 60ch;
+        }
+
+        .give-chip--tax {
+            background: var(--green);
+        }
+
+        .give-card.give-card--tax .give-btn {
+            flex: none;
+            width: auto;
+            margin-top: 0;
+            padding-left: 24px;
+            padding-right: 24px;
+        }
+
+        @media (max-width: 900px) {
+            .give-card--tax {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .give-card.give-card--tax .give-btn {
+                width: 100%;
+            }
+        }
+
         .give > .form-note {
             margin-top: 26px !important;
         }
@@ -915,7 +958,7 @@
             <article class="give-card give-card--bank">
                 <span class="give-chip give-chip--ing">ING</span>
                 <h3 data-i18n="ing-title">Transfer bancar</h3>
-                <p data-i18n="ing-text">Deschide scanerul din aplicația ING și scanează codul. Din altă bancă, copiază IBAN-ul de mai jos.</p>
+                <p data-i18n="ing-text">Deschide scanerul din aplicația ING și scanează codul pentru o donație în lei. Din altă bancă sau în euro, copiază IBAN-ul potrivit de mai jos.</p>
 
                 <div class="bank-body">
                     <figure class="bank-qr">
@@ -928,10 +971,19 @@
                             <dd>Asociația Second Life</dd>
                         </div>
                         <div class="bank-row">
-                            <dt>IBAN</dt>
+                            <dt data-i18n="ing-iban-ron">IBAN lei (RON)</dt>
                             <dd class="bank-value">
                                 <span class="bank-iban">RO82 INGB 0000 9999 1243 2895</span>
                                 <button type="button" class="copy-btn" data-copy="RO82INGB0000999912432895" aria-label="Copiază IBAN">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg><span class="copy-label" data-i18n="copy">Copiază</span>
+                                </button>
+                            </dd>
+                        </div>
+                        <div class="bank-row">
+                            <dt data-i18n="ing-iban-eur">IBAN euro (EUR)</dt>
+                            <dd class="bank-value">
+                                <span class="bank-iban">RO96 INGB 0000 9999 1243 2934</span>
+                                <button type="button" class="copy-btn" data-copy="RO96INGB0000999912432934" aria-label="Copiază IBAN EUR">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg><span class="copy-label" data-i18n="copy">Copiază</span>
                                 </button>
                             </dd>
@@ -950,6 +1002,19 @@
             </article>
 
         </div>
+
+        <!-- Formular 230: redirect part of the income tax, at no cost -->
+        <article class="give-card give-card--tax">
+            <div class="tax-text">
+                <span class="give-chip give-chip--tax" data-i18n="tax-chip">Formularul 230</span>
+                <h3 data-i18n="tax-title">Redirecționează până la 3,5% din impozit</h3>
+                <p data-i18n="tax-text">Dacă ești salariat în România, poți trimite asociației o parte din impozitul pe venit pe care îl plătești oricum. Nu te costă nimic: completezi formularul online, în câteva minute.</p>
+            </div>
+            <a class="paypal-btn give-btn" href="https://redirectioneaza.ro/second-life" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="tax-btn">Completează pe redirectioneaza.ro</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+            </a>
+        </article>
 
         <p class="form-note" data-sla="donate-note">Plata se face direct la PayPal, Revolut sau la banca ta. Noi nu vedem și nu păstrăm datele cardului. <a href="privacy.html">Confidențialitate</a></p>
     </section>
@@ -1135,6 +1200,13 @@
         (function () {
             const t = {
                 en: {
+                    "ing-text": "Open the scanner inside the ING app and scan the code to give in lei. From another bank, or to give in euros, copy the matching IBAN below.",
+                    "ing-iban-ron": "IBAN lei (RON)",
+                    "ing-iban-eur": "IBAN euro (EUR)",
+                    "tax-chip": "Form 230",
+                    "tax-title": "Redirect up to 3.5% of your income tax",
+                    "tax-text": "If you are employed in Romania, you can send the association part of the income tax you pay anyway. It costs you nothing: fill in the form online in a few minutes.",
+                    "tax-btn": "Fill it in on redirectioneaza.ro",
                     "give-heading": "Choose how to give",
                     "give-sub": "You pick the amount yourself, right in the payment app.",
                     "paypal-title": "Card or PayPal account",
@@ -1144,7 +1216,6 @@
                     "revolut-text": "Arrives straight away if you use Revolut; any card works too.",
                     "revolut-btn": "Give with Revolut",
                     "ing-title": "Bank transfer",
-                    "ing-text": "Open the scanner inside the ING app and scan the code. From another bank, copy the IBAN below.",
                     "ing-beneficiary": "Beneficiary",
                     "ing-details": "Payment reference",
                     "copy": "Copy",
@@ -1163,6 +1234,13 @@
                     "impact3-text": "Warm beds, clean kennels, toys and a safe environment while they wait for home."
                 },
                 ro: {
+                    "ing-text": "Deschide scanerul din aplicația ING și scanează codul pentru o donație în lei. Din altă bancă sau în euro, copiază IBAN-ul potrivit de mai jos.",
+                    "ing-iban-ron": "IBAN lei (RON)",
+                    "ing-iban-eur": "IBAN euro (EUR)",
+                    "tax-chip": "Formularul 230",
+                    "tax-title": "Redirecționează până la 3,5% din impozit",
+                    "tax-text": "Dacă ești salariat în România, poți trimite asociației o parte din impozitul pe venit pe care îl plătești oricum. Nu te costă nimic: completezi formularul online, în câteva minute.",
+                    "tax-btn": "Completează pe redirectioneaza.ro",
                     "give-heading": "Alege cum donezi",
                     "give-sub": "Suma o alegi tu, direct în aplicația de plată.",
                     "paypal-title": "Card sau cont PayPal",
@@ -1172,7 +1250,6 @@
                     "revolut-text": "Banii ajung pe loc dacă ai Revolut; poți plăti și cu orice card.",
                     "revolut-btn": "Donează prin Revolut",
                     "ing-title": "Transfer bancar",
-                    "ing-text": "Deschide scanerul din aplicația ING și scanează codul. Din altă bancă, copiază IBAN-ul de mai jos.",
                     "ing-beneficiary": "Beneficiar",
                     "ing-details": "Detalii plată",
                     "copy": "Copiază",
@@ -1191,6 +1268,13 @@
                     "impact3-text": "Paturi calde, cuști curate, jucării și un mediu sigur până găsesc o casă."
                 },
                 de: {
+                    "ing-text": "Öffne den Scanner in der ING-App und scanne den Code, um in Lei zu spenden. Von einer anderen Bank oder in Euro kopierst du die passende IBAN unten.",
+                    "ing-iban-ron": "IBAN Lei (RON)",
+                    "ing-iban-eur": "IBAN Euro (EUR)",
+                    "tax-chip": "Formular 230",
+                    "tax-title": "Bis zu 3,5 % der Einkommensteuer umleiten",
+                    "tax-text": "Wenn du in Rumänien angestellt bist, kannst du dem Verein einen Teil der Einkommensteuer zukommen lassen, die du ohnehin zahlst. Es kostet dich nichts: Du füllst das Formular in wenigen Minuten online aus.",
+                    "tax-btn": "Auf redirectioneaza.ro ausfüllen",
                     "give-heading": "So kannst du spenden",
                     "give-sub": "Den Betrag wählst du selbst, direkt in der Zahlungs-App.",
                     "paypal-title": "Karte oder PayPal-Konto",
@@ -1200,7 +1284,6 @@
                     "revolut-text": "Kommt sofort an, wenn du Revolut nutzt; jede Karte geht auch.",
                     "revolut-btn": "Mit Revolut spenden",
                     "ing-title": "Banküberweisung",
-                    "ing-text": "Öffne den Scanner in der ING-App und scanne den Code. Von einer anderen Bank kopierst du die IBAN unten.",
                     "ing-beneficiary": "Empfänger",
                     "ing-details": "Verwendungszweck",
                     "copy": "Kopieren",
