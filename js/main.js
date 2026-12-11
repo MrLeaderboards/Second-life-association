@@ -200,7 +200,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
 
                 const onSign =
-                    !!target.closest(".world-icon");
+                    !!target.closest(".world-icon, .about-trigger");
 
                 // The central logo opens the association's Facebook page
                 const onFacebook =
@@ -536,6 +536,21 @@ document.addEventListener("DOMContentLoaded", function () {
     const translations = {
 
         en: {
+            "about-trigger": "About us",
+            "about-trigger-sub": "Read our story",
+            "about-kicker": "About us",
+            "about-title": "The Second Life story",
+            "about-p1": "Second Life Association was founded just over four years ago, but my story in animal rescue began almost eight years ago. After a few years of volunteering, I decided to set out alone on this harsh and difficult road.",
+            "about-p2": "I have loved animals since I was a child. The inspiration to start this mission came from following the work of the Kola Kariola Association. I saw how many hardships these people went through, but also their joy whenever a rescued soul got a new chance at life.",
+            "about-p3": "Today we live that same reality. Long days, sleepless nights, debts and enormous costs. We never know what tomorrow will bring.",
+            "about-p4": "But once you set out on this road, you can't give up. It isn't a job you can resign from. Behind you are dozens of souls who depend on you, and abandonments far outnumber adoptions.",
+            "about-p5": "Our life has no holidays or days off. It doesn't matter whether it's Sunday or Monday, minus 15 or plus 30 degrees outside, whether we're tired or ill. The animals don't know any of that. They need us every single day.",
+            "about-question": "What gives us the strength to keep going?",
+            "about-p6": "You, the people who support us, and those souls we first met tormented, starving and frightened, and today see running around happy.",
+            "about-p7": "This is our reward.",
+            "about-p8": "Second Life is not just an association. It is the life we chose to live, so that others can have a second chance.",
+            "about-role": "Founder – Second Life Association",
+            "about-back": "Back to the map",
 
             "privacy-link":
                 "Privacy",
@@ -575,9 +590,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
             "icon-adopt":
                 "ADOPT",
-
-            "icon-dogs":
-                "MEET THE<br>DOGS",
 
             "icon-foster":
                 "FOSTER",
@@ -664,6 +676,21 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
         ro: {
+            "about-trigger": "Despre noi",
+            "about-trigger-sub": "Citește povestea",
+            "about-kicker": "Despre noi",
+            "about-title": "Povestea Second Life",
+            "about-p1": "Asociația Second Life a luat ființă în urmă cu puțin peste patru ani, însă povestea mea în salvarea animalelor a început acum aproape opt ani. După câțiva ani de voluntariat, am decis să pornesc singur pe acest drum crud și anevoios.",
+            "about-p2": "Iubesc animalele de când eram copil. Inspirația de a începe această misiune a venit urmărind activitatea Asociației Kola Kariola. Vedeam prin câte greutăți trec acești oameni, dar și bucuria lor atunci când un suflet salvat primea o nouă șansă la viață.",
+            "about-p3": "Astăzi trăim aceeași realitate. Zile lungi, nopți nedormite, datorii și costuri colosale. Nu știm niciodată ce ne rezervă ziua de mâine.",
+            "about-p4": "Dar odată pornit pe acest drum, nu mai poți renunța. Nu este un loc de muncă de unde îți poți da demisia. În urma ta rămân zeci de suflete care depind de tine, iar abandonul depășește cu mult numărul adopțiilor.",
+            "about-p5": "Viața noastră nu are concedii sau zile libere. Nu contează dacă este duminică sau luni, dacă afară sunt minus 15 sau plus 30 de grade, dacă suntem obosiți sau bolnavi. Animalele nu știu toate acestea. Ele au nevoie de noi în fiecare zi.",
+            "about-question": "Ce ne dă puterea să mergem mai departe?",
+            "about-p6": "Dumneavoastră, cei care ne susțineți, și acele suflete pe care le-am cunoscut chinuite, înfometate și speriate, iar astăzi le vedem alergând fericite.",
+            "about-p7": "Aceasta este răsplata noastră.",
+            "about-p8": "Second Life nu este doar o asociație. Este viața pe care am ales să o trăim pentru a le oferi altora o a doua șansă.",
+            "about-role": "Fondator – Asociația Second Life",
+            "about-back": "Înapoi la hartă",
 
             "privacy-link":
                 "Confidențialitate",
@@ -703,9 +730,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
             "icon-adopt":
                 "ADOPTĂ",
-
-            "icon-dogs":
-                "CĂȚEII<br>NOȘTRI",
 
             "icon-foster":
                 "PLASAMENT",
@@ -792,6 +816,21 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
         de: {
+            "about-trigger": "Über uns",
+            "about-trigger-sub": "Unsere Geschichte",
+            "about-kicker": "Über uns",
+            "about-title": "Die Geschichte von Second Life",
+            "about-p1": "Die Second Life Association wurde vor etwas mehr als vier Jahren gegründet, doch meine Geschichte in der Tierrettung begann vor fast acht Jahren. Nach einigen Jahren als Freiwilliger beschloss ich, diesen harten und mühsamen Weg allein zu gehen.",
+            "about-p2": "Ich liebe Tiere, seit ich ein Kind war. Die Inspiration für diese Mission kam, als ich die Arbeit des Vereins Kola Kariola verfolgte. Ich sah, durch wie viele Schwierigkeiten diese Menschen gehen, aber auch ihre Freude, wenn eine gerettete Seele eine neue Chance auf ein Leben bekam.",
+            "about-p3": "Heute leben wir dieselbe Realität. Lange Tage, schlaflose Nächte, Schulden und gewaltige Kosten. Wir wissen nie, was der nächste Tag bringt.",
+            "about-p4": "Doch wer diesen Weg einmal eingeschlagen hat, kann nicht mehr aufgeben. Es ist keine Stelle, die man einfach kündigen kann. Hinter dir bleiben Dutzende Seelen, die von dir abhängen, und es werden weit mehr Tiere ausgesetzt als adoptiert.",
+            "about-p5": "Unser Leben kennt keinen Urlaub und keine freien Tage. Es spielt keine Rolle, ob Sonntag oder Montag ist, ob draußen minus 15 oder plus 30 Grad herrschen, ob wir müde oder krank sind. Die Tiere wissen das alles nicht. Sie brauchen uns jeden einzelnen Tag.",
+            "about-question": "Was gibt uns die Kraft weiterzumachen?",
+            "about-p6": "Sie, die uns unterstützen, und jene Seelen, die wir gequält, ausgehungert und verängstigt kennengelernt haben und die wir heute glücklich herumrennen sehen.",
+            "about-p7": "Das ist unser Lohn.",
+            "about-p8": "Second Life ist nicht nur ein Verein. Es ist das Leben, das wir gewählt haben, um anderen eine zweite Chance zu geben.",
+            "about-role": "Gründer – Second Life Association",
+            "about-back": "Zurück zur Karte",
 
             "privacy-link":
                 "Datenschutz",
@@ -831,9 +870,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
             "icon-adopt":
                 "ADOPTIEREN",
-
-            "icon-dogs":
-                "UNSERE<br>HUNDE",
 
             "icon-foster":
                 "PFLEGESTELLE",
@@ -1006,6 +1042,7 @@ document.addEventListener("DOMContentLoaded", function () {
         { en: "Contact", ro: "Contact", de: "Kontakt" },
         { en: "Customer reviews", ro: "Recenzii", de: "Bewertungen" },
         { en: "Zoom", ro: "Zoom", de: "Zoom" },
+        { en: "Close", ro: "Închide", de: "Schließen" },
         { en: "Zoom in", ro: "Mărește", de: "Vergrößern" },
         { en: "Zoom out", ro: "Micșorează", de: "Verkleinern" }
     ];
@@ -2026,6 +2063,27 @@ document.addEventListener("DOMContentLoaded", function () {
                 "-=0.55"
             )
 
+            // The About us badge pops in last, like one more sign
+            .from(
+                ".about-trigger",
+                {
+
+                    opacity:
+                        0,
+
+                    scale:
+                        0.6,
+
+                    duration:
+                        0.65,
+
+                    ease:
+                        "back.out(1.5)"
+
+                },
+                "-=0.45"
+            )
+
             .from(
                 ".map-label, .map-coordinate",
                 {
@@ -2116,8 +2174,10 @@ document.addEventListener("DOMContentLoaded", function () {
         hasGSAP
     ) {
 
+        // The About us speech bubble floats with the logo,
+        // so its tail stays on the mouth
         gsap.to(
-            ".central-logo",
+            ".central-logo, .about-trigger",
             {
 
                 y:
@@ -2256,9 +2316,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
         "icon-adopt":
             "adopt.html",
-
-        "icon-dogs":
-            "dogs.html",
 
         "icon-foster":
             "foster.html",
@@ -2658,6 +2715,67 @@ document.addEventListener("DOMContentLoaded", function () {
         document.addEventListener("keydown", function (event) {
             if (event.key === "Escape") {
                 closeWelcome();
+            }
+        });
+
+    }
+
+    /* ==================================================
+       ABOUT US WINDOW
+       Opened from the badge beside the central logo.
+    ================================================== */
+
+    const aboutOverlay = document.getElementById("aboutOverlay");
+    const aboutOpen = document.getElementById("aboutOpen");
+
+    if (aboutOverlay && aboutOpen) {
+
+        const aboutClose = document.getElementById("aboutClose");
+        const aboutBack = document.getElementById("aboutBack");
+        const aboutBody = aboutOverlay.querySelector(".about-body");
+
+        function openAbout() {
+            aboutOverlay.hidden = false;
+            if (aboutBody) {
+                aboutBody.scrollTop = 0;
+            }
+            requestAnimationFrame(function () {
+                requestAnimationFrame(function () {
+                    aboutOverlay.classList.add("show");
+                    aboutClose.focus({ preventScroll: true });
+                });
+            });
+        }
+
+        function closeAbout() {
+            if (aboutOverlay.hidden) {
+                return;
+            }
+            aboutOverlay.classList.remove("show");
+            setTimeout(function () {
+                aboutOverlay.hidden = true;
+                aboutOpen.focus({ preventScroll: true });
+            }, reducedMotion ? 0 : 450);
+        }
+
+        aboutOpen.addEventListener("click", function (event) {
+            event.preventDefault();
+            event.stopPropagation();
+            openAbout();
+        });
+
+        aboutClose.addEventListener("click", closeAbout);
+        aboutBack.addEventListener("click", closeAbout);
+
+        aboutOverlay.addEventListener("click", function (event) {
+            if (event.target === aboutOverlay) {
+                closeAbout();
+            }
+        });
+
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") {
+                closeAbout();
             }
         });
 
