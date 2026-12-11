@@ -741,11 +741,6 @@ body::-webkit-scrollbar,
     top: 1220px;
 }
 
-.icon-stories {
-    left: 540px;
-    top: 990px;
-}
-
 .icon-contact {
     left: 1120px;
     top: 590px;
@@ -804,12 +799,11 @@ body::-webkit-scrollbar,
 
 /*
    DOGS / FOSTER / VOLUNTEER /
-   STORIES / CONTACT — GRAY
+   CONTACT — GRAY
 */
 
 .icon-foster,
 .icon-volunteer,
-.icon-stories,
 .icon-contact {
     background: #6c757d !important;
 
@@ -822,8 +816,6 @@ body::-webkit-scrollbar,
 .icon-foster .sign-icon svg path,
 .icon-volunteer .sign-icon svg ellipse,
 .icon-volunteer .sign-icon svg path,
-.icon-stories .sign-icon svg ellipse,
-.icon-stories .sign-icon svg path,
 .icon-contact .sign-icon svg ellipse,
 .icon-contact .sign-icon svg path {
     fill: #ffffff !important;
@@ -858,7 +850,6 @@ body::-webkit-scrollbar,
 
 .icon-foster .sign-number,
 .icon-volunteer .sign-number,
-.icon-stories .sign-number,
 .icon-contact .sign-number,
 .icon-reviews .sign-number,
 .icon-donate .sign-number,
@@ -2404,4 +2395,28 @@ body {
     .about-ripple {
         animation: none;
     }
+}
+
+
+
+/* ==================================================
+   COMPUTERS: SCROLL ONLY
+   No zoom on mouse / trackpad screens, so the + and −
+   buttons are hidden. Phones and tablets keep them.
+================================================== */
+
+.map-scroll .zoom-controls {
+    display: none !important;
+}
+
+
+
+/* ==================================================
+   SIGNS WITHOUT NUMBERS
+   The number badges were removed from the signs; this
+   hides any that are left over.
+================================================== */
+
+.world-icon .sign-number {
+    display: none !important;
 }
