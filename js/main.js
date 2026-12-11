@@ -75,6 +75,34 @@ document.addEventListener("DOMContentLoaded", function () {
     let panLocked = false;
 
 
+    /* Computers (mouse or trackpad): no dragging and no zoom. The map
+       stays at its standard size and the wheel / trackpad scrolls it
+       up and down. Phones and tablets keep pan + pinch zoom. */
+    const scrollMap = !touchMap;
+
+    if (scrollMap) {
+
+        document.documentElement.classList.add("map-scroll");
+
+        const dragHint = document.querySelector('[data-i18n="intro-hint-drag"]');
+        if (dragHint) {
+            dragHint.setAttribute("data-i18n", "intro-hint-scroll");
+            dragHint.textContent = "Derulați în sus și în jos pentru a explora harta";
+        }
+
+        const zoomHint = document.querySelector('[data-i18n="intro-hint-zoom"]');
+        if (zoomHint && zoomHint.closest("li")) {
+            zoomHint.closest("li").remove();
+        }
+
+        const statusHint = document.querySelector('[data-i18n="status-hint"]');
+        if (statusHint) {
+            statusHint.setAttribute("data-i18n", "status-hint-scroll");
+            statusHint.textContent = "Derulați pentru a explora · Apăsați un indicator";
+        }
+    }
+
+
     /* ==================================================
        USER / DEVICE SETTINGS
     ================================================== */
@@ -536,6 +564,12 @@ document.addEventListener("DOMContentLoaded", function () {
     const translations = {
 
         en: {
+            "intro-hint-scroll":
+                "Scroll up and down to explore the map",
+
+            "status-hint-scroll":
+                "Scroll to explore · Click a sign to visit",
+
             "about-trigger": "About us",
             "about-trigger-sub": "Read our story",
             "about-kicker": "About us",
@@ -596,9 +630,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
             "icon-volunteer":
                 "VOLUNTEER",
-
-            "icon-stories":
-                "RESCUE<br>STORIES",
 
             "icon-contact":
                 "CONTACT",
@@ -676,6 +707,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
         ro: {
+            "intro-hint-scroll":
+                "Derulați în sus și în jos pentru a explora harta",
+
+            "status-hint-scroll":
+                "Derulați pentru a explora · Apăsați un indicator",
+
             "about-trigger": "Despre noi",
             "about-trigger-sub": "Citește povestea",
             "about-kicker": "Despre noi",
@@ -736,9 +773,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
             "icon-volunteer":
                 "VOLUNTARIAT",
-
-            "icon-stories":
-                "POVEȘTI<br>DE SALVARE",
 
             "icon-contact":
                 "CONTACT",
@@ -816,6 +850,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
         de: {
+            "intro-hint-scroll":
+                "Nach oben und unten scrollen, um die Karte zu erkunden",
+
+            "status-hint-scroll":
+                "Scrollen zum Erkunden · Schild anklicken",
+
             "about-trigger": "Über uns",
             "about-trigger-sub": "Unsere Geschichte",
             "about-kicker": "Über uns",
@@ -876,9 +916,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
             "icon-volunteer":
                 "EHRENAMT",
-
-            "icon-stories":
-                "RETTUNGS<br>GESCHICHTEN",
 
             "icon-contact":
                 "KONTAKT",
@@ -1197,6 +1234,13 @@ document.addEventListener("DOMContentLoaded", function () {
             getMinimumZoom();
 
 
+        // Computers: always the standard size, no zoom
+        if (scrollMap) {
+            currentZoom = minimumZoom;
+            return;
+        }
+
+
         if (
             currentZoom <
             minimumZoom
@@ -1283,6 +1327,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Phones and tablets use the touch controller below instead
         if (touchMap) {
+            clampPan();
+            renderPan();
+            return;
+        }
+
+        // Computers scroll up and down only (see MOUSE WHEEL)
+        if (scrollMap) {
+            readPan();
+            panX = 0;
             clampPan();
             renderPan();
             return;
@@ -1735,6 +1788,64 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     /* ==================================================
+       DESKTOP SCROLL (computers only)
+       The wheel, trackpad and arrow / page keys move the
+       map up and down, eased.
+    ================================================== */
+
+    let scrollTargetY = 0;
+
+    function scrollMapBy(delta) {
+
+        if (panLocked) {
+            return;
+        }
+
+        const b = getWorldBounds();
+
+        // Start from where the map is now if no scroll is under way
+        if (!hasGSAP || !gsap.isTweening(world)) {
+            scrollTargetY = hasGSAP ? gsap.getProperty(world, "y") : panY;
+        }
+
+        scrollTargetY = Math.min(b.maxY, Math.max(b.minY, scrollTargetY - delta));
+        panY = scrollTargetY;
+
+        if (!hasGSAP) {
+            return;
+        }
+
+        gsap.to(world, {
+            y: scrollTargetY,
+            duration: reducedMotion ? 0 : 0.6,
+            ease: "power3.out",
+            overwrite: "auto"
+        });
+    }
+
+    if (scrollMap) {
+
+        document.addEventListener("keydown", function (event) {
+
+            const typing = event.target.closest && event.target.closest("input, textarea, select, [contenteditable]");
+            const dialogOpen = document.querySelector(".intro:not([hidden])");
+
+            if (typing || dialogOpen || event.altKey || event.ctrlKey || event.metaKey) {
+                return;
+            }
+
+            const step = { ArrowDown: 120, ArrowUp: -120, PageDown: viewport.clientHeight * 0.8, PageUp: -viewport.clientHeight * 0.8, " ": viewport.clientHeight * 0.8, End: 99999, Home: -99999 }[event.key];
+
+            if (step !== undefined) {
+                event.preventDefault();
+                scrollMapBy(event.shiftKey && event.key === " " ? -step : step);
+            }
+        });
+
+    }
+
+
+    /* ==================================================
        ZOOM IN
     ================================================== */
 
@@ -1827,6 +1938,12 @@ document.addEventListener("DOMContentLoaded", function () {
         function (event) {
 
             event.preventDefault();
+
+
+            if (scrollMap) {
+                scrollMapBy(event.deltaMode === 1 ? event.deltaY * 16 : event.deltaMode === 2 ? event.deltaY * viewport.clientHeight : event.deltaY);
+                return;
+            }
 
 
             if (
@@ -2323,9 +2440,6 @@ document.addEventListener("DOMContentLoaded", function () {
         "icon-volunteer":
             "volunteer.html",
 
-        "icon-stories":
-            "stories.html",
-
         "icon-contact":
             "contact.html",
 
@@ -2479,6 +2593,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (!statusBar || !statusText) {
             return;
+        }
+
+        if (scrollMap && key === "status-hint") {
+            key = "status-hint-scroll";
         }
 
         statusText.setAttribute("data-i18n", key);
