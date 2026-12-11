@@ -80,7 +80,6 @@
     <link rel="preload" as="image" href="assets/shelter-background-mobile.webp" media="(max-width: 1024px), (pointer: coarse)" fetchpriority="high">
     <link rel="preload" as="image" href="assets/shelter-background.webp" media="(min-width: 1025px) and (pointer: fine)" fetchpriority="high">
     <link rel="preload" as="image" href="assets/logo-cif.webp">
-    <link rel="preload" as="image" href="assets/dogs.webp">
     <link rel="preload" as="image" href="assets/adopt.webp">
     <link rel="preload" as="image" href="assets/foster.webp">
     <link rel="preload" as="image" href="assets/volunteer.webp">
@@ -177,6 +176,80 @@
 
             <button class="intro-btn" id="welcomeClose" type="button">
                 <span data-i18n="intro-button">Începeți explorarea</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ==================================================
+         ABOUT US WINDOW
+         Same look as the welcome window, with its own
+         language switcher.
+    ================================================== -->
+
+    <div
+        class="intro about"
+        id="aboutOverlay"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="aboutTitle"
+        hidden
+    >
+
+        <div class="intro-card about-card">
+
+            <button class="about-close" id="aboutClose" type="button" aria-label="Închide">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+
+            <div class="intro-brand">
+                <img src="assets/logo-cif.webp" alt="" width="44" height="44">
+                <span class="intro-kicker" data-i18n="about-kicker">Despre noi</span>
+            </div>
+
+            <div class="intro-lang" role="group" aria-labelledby="aboutLangLabel">
+                <span class="intro-lang-label" id="aboutLangLabel">Limba · Language · Sprache</span>
+                <div class="intro-lang-options">
+                    <button class="flag-btn intro-lang-btn active" data-lang="ro" type="button" lang="ro">
+                        <img src="assets/ro.webp" alt="" width="20" height="20">
+                        <span>Română</span>
+                    </button>
+                    <button class="flag-btn intro-lang-btn" data-lang="en" type="button" lang="en">
+                        <img src="assets/en.webp" alt="" width="20" height="20">
+                        <span>English</span>
+                    </button>
+                    <button class="flag-btn intro-lang-btn" data-lang="de" type="button" lang="de">
+                        <img src="assets/de.webp" alt="" width="20" height="20">
+                        <span>Deutsch</span>
+                    </button>
+                </div>
+            </div>
+
+            <h2 class="intro-title" id="aboutTitle" data-i18n="about-title">Povestea Second Life</h2>
+
+            <div class="about-body">
+                <p data-i18n="about-p1">Asociația Second Life a luat ființă în urmă cu puțin peste patru ani, însă povestea mea în salvarea animalelor a început acum aproape opt ani. După câțiva ani de voluntariat, am decis să pornesc singur pe acest drum crud și anevoios.</p>
+                <p data-i18n="about-p2">Iubesc animalele de când eram copil. Inspirația de a începe această misiune a venit urmărind activitatea Asociației Kola Kariola. Vedeam prin câte greutăți trec acești oameni, dar și bucuria lor atunci când un suflet salvat primea o nouă șansă la viață.</p>
+                <p data-i18n="about-p3">Astăzi trăim aceeași realitate. Zile lungi, nopți nedormite, datorii și costuri colosale. Nu știm niciodată ce ne rezervă ziua de mâine.</p>
+                <p data-i18n="about-p4">Dar odată pornit pe acest drum, nu mai poți renunța. Nu este un loc de muncă de unde îți poți da demisia. În urma ta rămân zeci de suflete care depind de tine, iar abandonul depășește cu mult numărul adopțiilor.</p>
+                <p data-i18n="about-p5">Viața noastră nu are concedii sau zile libere. Nu contează dacă este duminică sau luni, dacă afară sunt minus 15 sau plus 30 de grade, dacă suntem obosiți sau bolnavi. Animalele nu știu toate acestea. Ele au nevoie de noi în fiecare zi.</p>
+                <h3 class="about-question" data-i18n="about-question">Ce ne dă puterea să mergem mai departe?</h3>
+                <p data-i18n="about-p6">Dumneavoastră, cei care ne susțineți, și acele suflete pe care le-am cunoscut chinuite, înfometate și speriate, iar astăzi le vedem alergând fericite.</p>
+                <p class="about-reward" data-i18n="about-p7">Aceasta este răsplata noastră.</p>
+                <p class="about-closing" data-i18n="about-p8">Second Life nu este doar o asociație. Este viața pe care am ales să o trăim pentru a le oferi altora o a doua șansă.</p>
+
+                <div class="about-signature">
+                    <span class="about-name">Dragoș Alexandru Jinga</span>
+                    <span class="about-role" data-i18n="about-role">Fondator – Asociația Second Life</span>
+                </div>
+            </div>
+
+            <button class="intro-btn about-back" id="aboutBack" type="button">
+                <span data-i18n="about-back">Înapoi la hartă</span>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </button>
 
@@ -347,47 +420,33 @@
                 </span>
 
 
-                <div
-                    class="logo-caption"
-                    data-i18n="logo-caption"
-                >O A DOUA ȘANSĂ<br style="touch-action: none;">ÎNCEPE AICI</div>
 
             </a>
 
 
 
+
             <!-- ==================================================
-                 01 — DOGS
+                 ABOUT US: opens the founder's story in a window
             ================================================== -->
 
-            <a
-                href="dogs.html"
-                class="world-icon icon-dogs"
-                aria-label="Cunoaște câinii"
-            >
-
-                <div class="sign-number">
-                    01
-                </div>
-
-                <img
-                    class="custom-sign-image"
-                    src="assets/dogs.webp" width="512" height="512" decoding="async" fetchpriority="high"
-                    alt=""
-                    draggable="false"
-                >
-
-                <div
-                    class="sign-title"
-                    data-i18n="icon-dogs"
-                >CĂȚEII<br style="touch-action: none;">NOȘTRI</div>
-
-            </a>
+            <button class="about-trigger" id="aboutOpen" type="button" aria-haspopup="dialog" aria-controls="aboutOverlay">
+                <span class="about-trigger-icon" aria-hidden="true">
+                    <span class="about-ripple"></span>
+                    <span class="about-ripple about-ripple--late"></span>
+                    <svg viewBox="0 0 24 24"><path d="M12 20.6s-7.3-4.5-8.9-9.2C2 8.1 4.1 4.8 7.4 4.8c1.9 0 3.5 1 4.6 2.6 1.1-1.6 2.7-2.6 4.6-2.6 3.3 0 5.4 3.3 4.3 6.6-1.6 4.7-8.9 9.2-8.9 9.2z"/></svg>
+                </span>
+                <span class="about-trigger-text">
+                    <span class="about-trigger-title" data-i18n="about-trigger">Despre noi</span>
+                    <span class="about-trigger-sub" data-i18n="about-trigger-sub">Citește povestea</span>
+                </span>
+                <svg class="about-trigger-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
 
 
 
             <!-- ==================================================
-                 02 — ADOPTION
+                 01 — ADOPTION
             ================================================== -->
 
             <a
@@ -397,7 +456,7 @@
             >
 
                 <div class="sign-number">
-                    02
+                    01
                 </div>
 
                 <img
