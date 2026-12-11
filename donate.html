@@ -578,7 +578,7 @@
         .give {
             position: relative;
             z-index: 5;
-            width: min(1040px, calc(100% - 60px));
+            width: min(780px, calc(100% - 60px));
             margin: 0 auto 110px;
         }
 
@@ -598,17 +598,17 @@
             margin-bottom: 40px;
         }
 
+        /* One column, one card after the next, on every screen:
+           PayPal, Revolut, ING, Formular 230, Formular 177.
+           The two stacks dissolve so all five cards share one list. */
         .give-grid {
             display: grid;
-            grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
+            grid-template-columns: minmax(0, 1fr);
             gap: 20px;
-            align-items: stretch;
         }
 
-        .give-stack {
-            display: grid;
-            grid-template-rows: 1fr 1fr;
-            gap: 20px;
+        .give-grid > .give-stack {
+            display: contents;
         }
 
         .give-card {
@@ -641,7 +641,7 @@
             font-size: 15px;
             line-height: 1.6;
             color: var(--muted);
-            max-width: 46ch;
+            max-width: 62ch;
         }
 
         .give-chip {
@@ -666,8 +666,14 @@
             translate: 0 0;
         }
 
+        /* Buttons sit at the bottom of each card, so they line up
+           across the columns; never closer than 18px to the text */
         .give-card p + .give-btn {
-            margin-top: 18px;
+            margin-top: auto;
+        }
+
+        .give-card p:has(+ .give-btn) {
+            margin-bottom: 8px;
         }
 
         .give-btn svg {
@@ -685,8 +691,8 @@
         /* Bank card */
         .bank-body {
             display: grid;
-            grid-template-columns: 210px minmax(0, 1fr);
-            gap: 26px;
+            grid-template-columns: 200px minmax(0, 1fr);
+            gap: 28px;
             align-items: center;
             width: 100%;
             flex: 1;
@@ -792,61 +798,13 @@
             color: #fff;
         }
 
-        /* Formular 230 card: full width under the donation cards */
-        .give-card--tax {
-            margin-top: 20px;
-            flex-direction: row;
-            align-items: center;
-            justify-content: space-between;
-            gap: 28px;
-        }
-
-        .give-card--tax .tax-text {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 10px;
-        }
-
-        .give-card--tax p {
-            max-width: 60ch;
-        }
-
+        /* Tax cards (Formular 230 / 177): same shape as PayPal and Revolut */
         .give-chip--tax {
             background: var(--green);
         }
 
-        .give-card.give-card--tax .give-btn {
-            flex: none;
-            width: auto;
-            margin-top: 0;
-            padding-left: 24px;
-            padding-right: 24px;
-        }
-
-        @media (max-width: 900px) {
-            .give-card--tax {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-
-            .give-card.give-card--tax .give-btn {
-                width: 100%;
-            }
-        }
-
         .give > .form-note {
             margin-top: 26px !important;
-        }
-
-        @media (max-width: 900px) {
-            .give-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .give-stack {
-                grid-template-rows: none;
-            }
         }
 
         @media (max-width: 560px) {
@@ -921,7 +879,7 @@
         <p class="hero-description" data-i18n="donate-subheading">Donația ta oferă hrană, îngrijire medicală și un loc sigur pentru câinii care așteaptă o casă.</p>
     </section>
 
-    <!-- Ways to give: PayPal, Revolut, ING bank transfer -->
+    <!-- Ways to give: PayPal + Revolut | ING bank transfer | Form 230 + Form 177 -->
     <section class="give" aria-labelledby="giveHeading">
         <h2 id="giveHeading" class="give-heading" data-i18n="give-heading">Alege cum donezi</h2>
         <p class="give-sub" data-i18n="give-sub">Suma o alegi tu, direct în aplicația de plată.</p>
@@ -1001,33 +959,36 @@
                 </div>
             </article>
 
+            <!-- Tax redirection: Formular 230 (people) and 177 (companies) -->
+            <div class="give-stack give-stack--tax">
+
+                <!-- Formular 230: redirect part of the income tax, at no cost -->
+                <article class="give-card give-card--tax">
+                    <span class="give-chip give-chip--tax" data-i18n="tax-chip">Formularul 230</span>
+                    <h3 data-i18n="tax-title">Redirecționează până la 3,5% din impozit</h3>
+                    <p data-i18n="tax-text">Dacă ești salariat în România, poți trimite asociației o parte din impozitul pe venit pe care îl plătești oricum. Nu te costă nimic: completezi formularul online, în câteva minute.</p>
+                    <a class="paypal-btn give-btn" href="https://redirectioneaza.ro/second-life" target="_blank" rel="noopener noreferrer">
+                        <span data-i18n="tax-btn">Completează pe redirectioneaza.ro</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                    </a>
+                </article>
+
+                <!-- Formular 177: companies redirect up to 20% of their profit tax -->
+                <article class="give-card give-card--tax">
+                    <span class="give-chip give-chip--tax" data-i18n="profit-chip">Formularul 177</span>
+                    <h3 data-i18n="profit-title">Ai o firmă pe profit?</h3>
+                    <p data-i18n="profit-text">Ne poți ajuta redirecționând până la 20% din impozitul pe profit. Donează-l pentru o cauză bună, decât să-l ia statul! Vă mulțumim!</p>
+                    <a class="paypal-btn give-btn" href="https://static.anaf.ro/static/10/Anaf/formulare/177_A2_OPANAF_3562_2024.pdf" target="_blank" rel="noopener noreferrer">
+                        <span data-i18n="profit-btn">Descarcă formularul 177 (ANAF)</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+                    </a>
+                </article>
+
+            </div>
+
+
+
         </div>
-
-        <!-- Formular 230: redirect part of the income tax, at no cost -->
-        <article class="give-card give-card--tax">
-            <div class="tax-text">
-                <span class="give-chip give-chip--tax" data-i18n="tax-chip">Formularul 230</span>
-                <h3 data-i18n="tax-title">Redirecționează până la 3,5% din impozit</h3>
-                <p data-i18n="tax-text">Dacă ești salariat în România, poți trimite asociației o parte din impozitul pe venit pe care îl plătești oricum. Nu te costă nimic: completezi formularul online, în câteva minute.</p>
-            </div>
-            <a class="paypal-btn give-btn" href="https://redirectioneaza.ro/second-life" target="_blank" rel="noopener noreferrer">
-                <span data-i18n="tax-btn">Completează pe redirectioneaza.ro</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-            </a>
-        </article>
-
-        <!-- Formular 177: companies redirect up to 20% of their profit tax -->
-        <article class="give-card give-card--tax">
-            <div class="tax-text">
-                <span class="give-chip give-chip--tax" data-i18n="profit-chip">Formularul 177</span>
-                <h3 data-i18n="profit-title">Ai o firmă pe profit?</h3>
-                <p data-i18n="profit-text">Ne poți ajuta redirecționând până la 20% din impozitul pe profit. Donează-l pentru o cauză bună, decât să-l ia statul! Vă mulțumim!</p>
-            </div>
-            <a class="paypal-btn give-btn" href="https://static.anaf.ro/static/10/Anaf/formulare/177_A2_OPANAF_3562_2024.pdf" target="_blank" rel="noopener noreferrer">
-                <span data-i18n="profit-btn">Descarcă formularul 177 (ANAF)</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-            </a>
-        </article>
 
         <p class="form-note" data-sla="donate-note">Plata se face direct la PayPal, Revolut sau la banca ta. Noi nu vedem și nu păstrăm datele cardului. <a href="privacy.html">Confidențialitate</a></p>
     </section>
