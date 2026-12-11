@@ -613,6 +613,7 @@
         { en: "On this page", ro: "Pe această pagină", de: "Auf dieser Seite" },
         { en: "In short", ro: "Pe scurt", de: "Kurz gesagt" },
         { en: "Copy IBAN", ro: "Copiază IBAN", de: "IBAN kopieren" },
+        { en: "Copy EUR IBAN", ro: "Copiază IBAN EUR", de: "EUR-IBAN kopieren" },
         { en: "Copy payment details", ro: "Copiază detaliile plății", de: "Verwendungszweck kopieren" },
         { en: "ING QR code for a donation to Asociația Second Life", ro: "Cod QR ING pentru donație către Asociația Second Life", de: "ING-QR-Code für eine Spende an Asociația Second Life" }
     ];
